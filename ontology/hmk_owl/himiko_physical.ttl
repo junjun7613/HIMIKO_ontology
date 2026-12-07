@@ -33,7 +33,10 @@ W3C Web Annotation の語彙 (oa:TextPositionSelector / oa:TextQuoteSelector) �
 IIIF の画像アノテーションと同じ形で、テキストの範囲と画像の領域を対象として並べられる。
 
 1.x では、すべての文字を UUID の URI を持つノードとし、hmkp:next で連結していた。
-これらの語彙は非推奨として残す (owl:deprecated, dcterms:isReplacedBy)。
+2.0.0 では、そのための語彙 (hmkp:firstChar, next, uuid) と、文字ノードやアノテーション自身の値で範囲を示す語彙
+(hmkp:hasRange, startChar, endChar, start, end, annotatedText, refersToEntity) を削除した。
+置き換え先は、範囲が oa:hasTarget / oa:hasSource / oa:TextPositionSelector (oa:start, oa:end) /
+oa:TextQuoteSelector (oa:exact)、範囲が指すものが oa:hasBody である。
 
 TEI/EDCS など特定フォーマット由来の細目 (アノテーション種別・欠損理由・単位など) は、
 本コアには含めず TEI 変換プロファイル (urn:himiko:ontology:physical:tei, hmktei:) に分離する。"""@ja ;
@@ -152,85 +155,3 @@ hmkp:offset a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:comment "この Character の、テキストの版の本文中における 0 始まりの位置 (Unicode コードポイント単位)。"@ja ;
     rdfs:domain hmkp:Character ;
     rdfs:range xsd:nonNegativeInteger .
-
-#################################################################
-#    Deprecated (1.x) — 全文字のノード化と文字ノードによる範囲指定
-#################################################################
-
-hmkp:firstChar a owl:ObjectProperty , owl:FunctionalProperty ;
-    rdfs:label "first character"@en , "先頭文字"@ja ;
-    rdfs:comment "非推奨：文字の順序は位置 (hmkp:offset、アノテーションでは oa:start / oa:end) で定まるため、先頭文字への参照は用いない。1.x ではテキストの先頭にあたる Character を指した。"@ja ;
-    owl:deprecated true ;
-    rdfs:domain hmkp:Text ;
-    rdfs:range hmkp:Character .
-
-hmkp:next a owl:ObjectProperty , owl:FunctionalProperty ;
-    rdfs:label "next character"@en , "次の文字"@ja ;
-    rdfs:comment "非推奨：文字の順序は位置 (hmkp:offset) で定まるため、文字の連結は用いない。1.x では文字の連結リストにおける次の Character を指した。"@ja ;
-    owl:deprecated true ;
-    rdfs:domain hmkp:Character ;
-    rdfs:range hmkp:Character .
-
-hmkp:uuid a owl:DatatypeProperty , owl:FunctionalProperty ;
-    rdfs:label "UUID"@en , "UUID"@ja ;
-    rdfs:comment "非推奨：Character の URI はテキストの版と位置から決まるため、UUID は用いない。1.x では Character URI の生成に用いた UUID 文字列。"@ja ;
-    owl:deprecated true ;
-    rdfs:domain hmkp:Character ;
-    rdfs:range xsd:string .
-
-hmkp:hasRange a owl:ObjectProperty ;
-    rdfs:label "has range (character)"@en , "Character 範囲を持つ"@ja ;
-    rdfs:comment "非推奨：範囲は oa:hasTarget の oa:SpecificResource と、その oa:TextPositionSelector / oa:TextQuoteSelector で示す。1.x では、あるリソースがテキスト上の Character 範囲を参照することを示した。"@ja ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy oa:hasTarget ;
-    rdfs:range hmkp:Character .
-
-hmkp:startChar a owl:ObjectProperty , owl:FunctionalProperty ;
-    rdfs:label "start character"@en , "開始文字"@ja ;
-    rdfs:comment "非推奨：範囲の先頭は oa:TextPositionSelector の oa:start で示す。1.x ではアノテーション範囲の先頭にあたる Character を指した。"@ja ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy oa:start ;
-    rdfs:subPropertyOf hmkp:hasRange ;
-    rdfs:domain hmkp:Annotation ;
-    rdfs:range hmkp:Character .
-
-hmkp:endChar a owl:ObjectProperty , owl:FunctionalProperty ;
-    rdfs:label "end character"@en , "終了文字"@ja ;
-    rdfs:comment "非推奨：範囲の末尾は oa:TextPositionSelector の oa:end (排他的) で示す。1.x ではアノテーション範囲の末尾 (offset = end - 1) にあたる Character を指した。"@ja ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy oa:end ;
-    rdfs:subPropertyOf hmkp:hasRange ;
-    rdfs:domain hmkp:Annotation ;
-    rdfs:range hmkp:Character .
-
-hmkp:start a owl:DatatypeProperty , owl:FunctionalProperty ;
-    rdfs:label "start offset"@en , "開始オフセット"@ja ;
-    rdfs:comment "非推奨：oa:TextPositionSelector の oa:start を用いる。1.x ではアノテーション範囲の開始文字オフセット (含む) をアノテーションに直接付けた。"@ja ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy oa:start ;
-    rdfs:domain hmkp:Annotation ;
-    rdfs:range xsd:nonNegativeInteger .
-
-hmkp:end a owl:DatatypeProperty , owl:FunctionalProperty ;
-    rdfs:label "end offset"@en , "終了オフセット"@ja ;
-    rdfs:comment "非推奨：oa:TextPositionSelector の oa:end を用いる。1.x ではアノテーション範囲の終了文字オフセット (排他的) をアノテーションに直接付けた。"@ja ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy oa:end ;
-    rdfs:domain hmkp:Annotation ;
-    rdfs:range xsd:nonNegativeInteger .
-
-hmkp:annotatedText a owl:DatatypeProperty ;
-    rdfs:label "annotated text"@en , "対象テキスト"@ja ;
-    rdfs:comment "非推奨：oa:TextQuoteSelector の oa:exact を用いる。1.x ではアノテーションが対象とする範囲のテキスト内容。"@ja ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy oa:exact ;
-    rdfs:domain hmkp:Annotation ;
-    rdfs:range xsd:string .
-
-hmkp:refersToEntity a owl:ObjectProperty ;
-    rdfs:label "refers to entity reference"@en , "参照するエンティティ言及"@ja ;
-    rdfs:comment "非推奨：範囲が指すエンティティ言及は oa:hasBody で示す。1.x ではアノテーションが指し示す史料内在知識層のエンティティ言及 (hmki:EntityReference) を指した。"@ja ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy oa:hasBody ;
-    rdfs:domain hmkp:Annotation ;
-    rdfs:range hmki:EntityReference .

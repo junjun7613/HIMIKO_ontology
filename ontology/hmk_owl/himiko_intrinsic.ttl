@@ -23,9 +23,12 @@ EntityReference (史料中での個別の言及) として記述する。
 Statement と EntityReference がテキストのどの範囲に基づくかは、史料テキスト層のアノテーション
 (hmkp:Annotation) で表す。テキストの版の上の範囲を対象 (oa:hasTarget) とし、
 Statement / EntityReference を oa:hasBody とするアノテーションである。
-EntityReference は史料横断的な普遍的実体ではなく、あくまでその史料における一回的な言及である。"""@ja ;
+EntityReference は史料横断的な普遍的実体ではなく、あくまでその史料における一回的な言及である。
+0.5.0 で、文字ごとのノード (hmkp:Character) を直接指していた語 (Statement からの hmki:mentions、
+EntityReference からの hmki:hasRange / hmki:startChar / hmki:endChar。いずれも 0.4.0 で非推奨) を削除した。
+テキスト単位の「このテキストがこの言及を含む」は hmkp:mentions (Text → Statement / EntityReference) で表す。"""@ja ;
     dcterms:creator "HIMIKO project" ;
-    owl:versionInfo "0.4.0" ;
+    owl:versionInfo "0.5.0" ;
     owl:imports <urn:himiko:ontology:physical> .
 
 #################################################################
@@ -55,15 +58,6 @@ hmki:EntityReference a owl:Class ;
 #################################################################
 #    Object Properties  —  Statement
 #################################################################
-
-hmki:mentions a owl:ObjectProperty ;
-    rdfs:label "mentions (statement → character)"@en , "言及する (Statement → Character)"@ja ;
-    rdfs:comment """非推奨：テキスト上の根拠は、その範囲を対象とし Statement を oa:hasBody とする hmkp:Annotation で示す
-(史料テキスト層 2.0.0 で文字ごとのノードをやめたため)。0.3.0 までは Statement が指し示す史料上の Character を直接指した。"""@ja ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy oa:hasBody ;
-    rdfs:domain hmki:Statement ;
-    rdfs:range hmkp:Character .
 
 hmki:references a owl:ObjectProperty ;
     rdfs:label "references (entity reference)"@en , "参照する (エンティティ言及)"@ja ;
@@ -101,37 +95,6 @@ hmki:statementType a owl:ObjectProperty ;
 1 つの Statement に複数の種別を多重付与することを妨げない。"""@ja ;
     rdfs:domain hmki:Statement .
     # range は意図的に未指定: プロジェクト側の種別語彙の URI を自由に取れるようにする
-
-#################################################################
-#    Deprecated (0.3.0 まで) — EntityReference → Character (テキスト根拠)
-#################################################################
-
-hmki:hasRange a owl:ObjectProperty ;
-    rdfs:label "has range (character)"@en , "Character 範囲を指す"@ja ;
-    rdfs:comment """非推奨：テキスト上の位置は、その範囲を対象とし EntityReference を oa:hasBody とする hmkp:Annotation で示す
-(史料テキスト層 2.0.0 で文字ごとのノードをやめたため)。0.3.0 までは EntityReference が指し示す史料上の Character 範囲を指した。"""@ja ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy oa:hasBody ;
-    rdfs:domain hmki:EntityReference ;
-    rdfs:range hmkp:Character .
-
-hmki:startChar a owl:ObjectProperty , owl:FunctionalProperty ;
-    rdfs:label "start character"@en , "開始文字"@ja ;
-    rdfs:comment "非推奨：範囲の先頭は、アノテーションの oa:TextPositionSelector の oa:start で示す。0.3.0 までは EntityReference が指す範囲の先頭 Character を指した。"@ja ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy oa:start ;
-    rdfs:subPropertyOf hmki:hasRange ;
-    rdfs:domain hmki:EntityReference ;
-    rdfs:range hmkp:Character .
-
-hmki:endChar a owl:ObjectProperty , owl:FunctionalProperty ;
-    rdfs:label "end character"@en , "終了文字"@ja ;
-    rdfs:comment "非推奨：範囲の末尾は、アノテーションの oa:TextPositionSelector の oa:end (排他的) で示す。0.3.0 までは EntityReference が指す範囲の末尾 Character を指した。"@ja ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy oa:end ;
-    rdfs:subPropertyOf hmki:hasRange ;
-    rdfs:domain hmki:EntityReference ;
-    rdfs:range hmkp:Character .
 
 #################################################################
 #    Object Properties  —  EntityReference → 外在層への橋渡し

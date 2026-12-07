@@ -21,7 +21,6 @@
 #     values (e.g. Statement, EntityReference, EntityInContext).
 #################################################################
 
-
 #################################################################
 #  hmkp — Textual Layer (formerly "Physical Layer"; namespace unchanged)
 #################################################################
@@ -38,17 +37,7 @@ hmkp:Annotation rdfs:comment """An annotation on a range of a text version. Its 
 
 hmkp:bears rdfs:comment "The Text that a Source (physical medium) bears."@en .
 
-hmkp:firstChar rdfs:comment """Deprecated: character order is given by positions (hmkp:offset; oa:start / oa:end for annotations). Reference to the first Character in the text. Following hmkp:next from here iterates over the entire character stream."""@en .
-
 hmkp:hasAnnotation rdfs:comment """Reference to an annotation belonging to this text (for convenience of retrieval). Which version the annotation's positions refer to is given by the annotation's target (oa:hasSource)."""@en .
-
-hmkp:next rdfs:comment """Deprecated: character order is given by positions (hmkp:offset). The next Character in the character-linked list. Not set on the final character."""@en .
-
-hmkp:hasRange rdfs:comment """Deprecated: use oa:hasTarget with an oa:SpecificResource and its oa:TextPositionSelector / oa:TextQuoteSelector. Abstract reference relation indicating that some resource (Annotation, Statement, EntityReference, etc.) refers to a specific Character range in the text. The concrete range boundaries are supplied by sub-properties (hmkp:startChar / hmkp:endChar)."""@en .
-
-hmkp:startChar rdfs:comment """Deprecated: use oa:start of an oa:TextPositionSelector. The Character at the start (offset = start) of the annotation range. Sub-property of hmkp:hasRange."""@en .
-
-hmkp:endChar rdfs:comment """Deprecated: use oa:end (exclusive) of an oa:TextPositionSelector. The Character at the end of the annotation range (offset = end - 1). Since end is an exclusive boundary, this points to end-1. Sub-property of hmkp:hasRange."""@en .
 
 hmkp:mentions rdfs:comment """The Statement (event mention) or EntityReference (entity mention) that this Text refers to as part of its content. It is the text, not the medium, that mentions, so when one medium bears several texts it remains clear which text makes the mention. The link starts from the Text, whose URI does not change, rather than from a TextVersion, so it survives changes in the reading. The text range on which a Statement or EntityReference is based is expressed by an hmkp:Annotation that targets the range and has the Statement / EntityReference as its oa:hasBody. EntityReference is included in the range because some entity mentions take part in no Statement (e.g. a community that is merely named in an inscription). Up to 1.x the domain was hmkp:Source."""@en .
 
@@ -56,22 +45,11 @@ hmkp:char rdfs:comment "The actual single character that this Character represen
 
 hmkp:offset rdfs:comment """Zero-based position of this Character in the text of its text version (in Unicode code points)."""@en .
 
-hmkp:uuid rdfs:comment """Deprecated: Character URIs are derived from the text version and position. The UUID string used to construct the Character URI."""@en .
-
 hmkp:textContent rdfs:comment """The text of a text version. Annotation positions (oa:start, oa:end) and character positions (hmkp:offset) are zero-based Unicode code-point positions in this string."""@en .
-
-hmkp:start rdfs:comment """Deprecated: use oa:start of an oa:TextPositionSelector. The starting character offset of the annotation range (inclusive)."""@en .
-
-hmkp:end rdfs:comment """Deprecated: use oa:end of an oa:TextPositionSelector. The ending character offset of the annotation range (exclusive, Python-slice style)."""@en .
-
-hmkp:annotatedText rdfs:comment """Deprecated: use oa:exact of an oa:TextQuoteSelector. The textual content of the range that the annotation targets."""@en .
-
-hmkp:refersToEntity rdfs:comment """Deprecated: use oa:hasBody. The EntityReference in the intrinsic knowledge layer that the annotation points to."""@en .
 
 hmkp:sourceId rdfs:comment "An external identifier assigned to the source. A generic, database-independent property; the value should carry the prefix of the issuing scheme (e.g. \"EDCS-47400376\" for EDCS, \"HD000001\" for EDH, a Trismegistos ID for papyri). The scheme is inferred from the value prefix or from the project-defined subclass (inscription, letter, etc.)."@en .
 
 hmkp:origPlace rdfs:comment "The find-spot or place of origin of the source. Composite modern/ancient place names are allowed. May also be attached to Text."@en .
-
 
 #################################################################
 #  hmki — Intrinsic Knowledge Layer
@@ -81,15 +59,7 @@ hmki:Statement rdfs:comment """The basic unit of an event (occurrence, state, or
 
 hmki:EntityReference rdfs:comment """An individual mention of a person, place, organisation, and so on in a source. Not the cross-source universal entity itself (hmke:Entity) but a single, source-bound mention. Records the surface form in the source and the role the mention plays within the source (hmki:hasRole)."""@en .
 
-hmki:mentions rdfs:comment """Deprecated: textual evidence is given by an hmkp:Annotation that targets the range and has the Statement as oa:hasBody. The Characters (text range) in the source that this Statement points to. A Statement can mention multiple Characters at once, allowing event mentions that span several non-contiguous locations in the text."""@en .
-
 hmki:references rdfs:comment "Reference to an EntityReference that constitutes this Statement. A single Statement may reference multiple EntityReferences."@en .
-
-hmki:hasRange rdfs:comment """Deprecated: the text position is given by an hmkp:Annotation that targets the range and has the EntityReference as oa:hasBody. The Character range in the source that this EntityReference points to, giving each entity mention a Character-level textual foothold. Finer-grained boundaries (start / end) are provided by the sub-properties hmki:startChar / hmki:endChar."""@en .
-
-hmki:startChar rdfs:comment """Deprecated: use oa:start of the annotation's oa:TextPositionSelector. The first Character of the range that the EntityReference points to. Sub-property of hmki:hasRange."""@en .
-
-hmki:endChar rdfs:comment """Deprecated: use oa:end of the annotation's oa:TextPositionSelector. The last Character of the range that the EntityReference points to. Sub-property of hmki:hasRange."""@en .
 
 hmki:hasRole rdfs:comment "The role played by this in-source mention (e.g. benefactor, beneficiary, witness). Corresponds to fpo:hasRole in the FPO ontology."@en .
 
@@ -112,7 +82,6 @@ hmki:surfaceForm rdfs:comment "The form of the EntityReference as it appears in 
 hmki:normalizedForm rdfs:comment "The normalised form of the EntityReference (with abbreviations expanded and returned to standard spelling)."@en .
 
 hmki:entityType rdfs:comment "The type of entity that the EntityReference points to (person / place / organization / object / time, etc.)."@en .
-
 
 #################################################################
 #  hmke — Extrinsic Knowledge Layer
@@ -182,44 +151,15 @@ hmke:locationLabel rdfs:comment "Place name of the Location (modern and/or ancie
 
 hmke:roleLabel rdfs:comment """Name of a magistracy or social status. May be attached to either a Role or an EntityInContext. On a Role it is the canonical name of the office (e.g. 'consul', 'aedilis', 'flamen', 'patronus'). On an EntityInContext it is the designation as recorded for that particular context (e.g. 'cos. I suff.', 'imp. IV', 'trib. pot. XIX'): iteration counts and qualifiers such as suffectus or designatus are lost when normalising to a canonical name, so they are retained on the EntityInContext. Where normalisation to a controlled vocabulary or a link to an external authority is required, reference a Role resource via hmke:hasRole in addition."""@en .
 
-
 #################################################################
 #  hmkia — Interpretation Act Layer
 #################################################################
 
 hmkia:InterpretationAct rdfs:comment """A resource that materialises the interpretation act performed by a historical researcher. Knowledge resources such as Annotation, Statement, and EntityInContext are always generated from some InterpretationAct and refer to it with prov:wasGeneratedBy. Interpretation acts are described with existing vocabularies: the agent with prov:wasAssociatedWith (its role with prov:qualifiedAssociation), the time with prov:startedAtTime, the type and criterion with hico:hasInterpretationType / hico:hasInterpretationCriterion, the materials relied on with prov:used, and support or critique of other acts with cito:agreesWith / cito:disagreesWith. Following the PROV uniqueness of generation, each resource (version or value) is generated by exactly one interpretation act."""@en .
 
-hmkia:Agent rdfs:comment "Deprecated: use prov:Agent. The agent that carried out the interpretation act (a researcher, research team, machine-learning model, etc.)."@en .
-
-hmkia:generated rdfs:comment """Deprecated: use prov:generated. The data resource that this interpretation act produced (Annotation, Statement, EntityReference, EntityInContext, Entity, and so on). The inverse is hmkia:generatedBy."""@en .
-
-hmkia:generatedBy rdfs:comment """Deprecated: use prov:wasGeneratedBy. The interpretation act (hmkia:InterpretationAct) that generated a data resource (Annotation, Statement, EntityReference, EntityInContext, Entity, Event, and so on). Unifies the per-layer generatedBy properties (previously split across the physical, intrinsic, and extrinsic layers) into a single property, since they express the same relation. The inverse is hmkia:generated; the domain is left open (symmetric with the inverse) so it applies to data resources in any layer."""@en .
-
-hmkia:associatedWith rdfs:comment "Deprecated: use prov:wasAssociatedWith. The agent (Agent) that performed this interpretation act. Corresponds to prov:wasAssociatedWith in PROV-O."@en .
-
-hmkia:basedOn rdfs:comment "Deprecated: use prov:used. The materials this interpretation act relied on (primary sources, secondary literature, translations, and so on). Corresponds to hico:isExtractedFrom in HiCO."@en .
-
-hmkia:supports rdfs:comment "Deprecated: use cito:agreesWith. Indicates that this interpretation act supports another interpretation act. Corresponds to cito:supports in CiTO."@en .
-
-hmkia:critiques rdfs:comment "Deprecated: use cito:disagreesWith. Indicates that this interpretation act critiques (raises objections to) another interpretation act. Corresponds to cito:disagreesWith in CiTO."@en .
-
 hmkia:revises rdfs:comment "Indicates that this interpretation act revises another interpretation act (inheriting from it while introducing changes)."@en .
 
-hmkia:derivedFrom rdfs:comment "Deprecated: use prov:wasInformedBy. Indicates that this interpretation act is derived from another interpretation act. Common super-relation for revision, support, and critique."@en .
-
-hmkia:hasType rdfs:comment "Deprecated: use hico:hasInterpretationType (whose value is a resource, not a string). Type of the interpretation act (e.g. 'transcription', 'restoration', 'identification', 'dating')."@en .
-
-hmkia:hasCriterion rdfs:comment "Deprecated: use hico:hasInterpretationCriterion (whose value is a resource, not a string). Description of the criterion or methodology applied in the interpretation (e.g. 'paleographic analysis', 'prosopographic comparison')."@en .
-
 hmkia:confidence rdfs:comment "Confidence of the interpretation (a real number between 0.0 and 1.0, or a qualitative value 'high' / 'medium' / 'low')."@en .
-
-hmkia:hasDate rdfs:comment "Deprecated: use prov:startedAtTime (the time the act started). The date and time at which this interpretation act was carried out. ISO 8601 format is recommended."@en .
-
-hmkia:note rdfs:comment "Deprecated: use rdfs:comment. Free-form remarks about the interpretation act."@en .
-
-hmkia:agentName rdfs:comment "Deprecated: use rdfs:label. Name of the Agent (researcher name, team name, or model name)."@en .
-
-hmkia:agentType rdfs:comment "Deprecated: use the type (rdf:type), such as prov:Person or prov:SoftwareAgent. Type of the Agent (person / team / software, etc.)."@en .
 
 hmkia:AssessmentAct rdfs:comment """An interpretation act that assesses the validity of existing knowledge resources (Statements, EntityReferences, Inscriptions, and so on). Covers judgement by an LLM (type llm_judge) and checking by a person (type human_review); the type is given with hico:hasInterpretationType. The assessed resource is referenced with hmkia:assesses. It is distinguished from InterpretationCreationAct / InterpretationUpdateAct in that it neither creates nor updates resources; a human correction of a value is recorded as an InterpretationUpdateAct, not as an assessment. Corresponds to W3C EARL earl:Assertion."""@en .
 
