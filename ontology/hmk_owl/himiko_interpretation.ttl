@@ -22,10 +22,13 @@
     dcterms:description """HIMIKO (Historical Micro Knowledge and Ontology) の解釈行為層。
 三層 (史料物理層・史料内在知識層・外在知識層) すべてのデータ生成に介在する研究者の「解釈」を
 独立したリソースとして実体化し、生成コンテキスト (主体・時間) と解釈相互の関係 (支持・批判・修正) を記述する。
-Annotation・Statement・EntityInContext などは hmkia:generatedBy によって必ず InterpretationAct を参照する。
-基本的な解釈行為記述モデルは HiCO (Historical Context Ontology) を踏襲する。"""@ja ;
+Annotation・Statement・EntityInContext などは prov:wasGeneratedBy によって InterpretationAct を参照する。
+基本的な解釈行為記述モデルは HiCO (Historical Context Ontology) を踏襲する。
+解釈行為の生成・主体・時刻・種別・依拠資料・相互関係は、可能な限り既存の語彙 (PROV-O・HiCO・CiTO・RDFS) で記述する。
+本層の独自語彙は、解釈行為のクラスや確信度など、既存の語彙で表せないものに限る。
+既存の語彙で置き換えた旧来のプロパティとクラスは owl:deprecated とし、dcterms:isReplacedBy で置き換え先を示す。"""@ja ;
     dcterms:creator "HIMIKO project" ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionInfo "0.3.0" ;
     rdfs:seeAlso <http://purl.org/emmedi/hico/> ,
                  <http://purl.org/spar/cito/> .
 
@@ -37,8 +40,11 @@ hmkia:InterpretationAct a owl:Class ;
     rdfs:label "Interpretation Act"@en , "解釈行為"@ja ;
     rdfs:comment """歴史研究者による解釈行為そのものを実体化したリソース。
 Annotation・Statement・EntityInContext などの知識リソースは、必ずいずれかの InterpretationAct
-から生成される。InterpretationAct 自体は生成主体 (Agent)・生成日時 (Date) を保持し、
-他の InterpretationAct と支持・批判・修正などの関係で接続されうる。HiCO における hico:InterpretationAct を継承する。
+から生成され、prov:wasGeneratedBy によってそれを参照する。HiCO における hico:InterpretationAct を継承する。
+解釈行為の記述には既存の語彙を用いる。実施主体は prov:wasAssociatedWith (主体の役割は prov:qualifiedAssociation)、
+実行の時刻は prov:startedAtTime、解釈の種別と基準は hico:hasInterpretationType / hico:hasInterpretationCriterion、
+依拠した資料は prov:used、他の解釈行為の支持・批判は cito:agreesWith / cito:disagreesWith で記述する。
+PROV の生成の一意性に従い、一つのリソース (版・値) を生成する解釈行為は一つとする。
 サブクラスとして InterpretationCreationAct (知識リソースの初回生成) と
 InterpretationUpdateAct (既存リソースの更新) を持つ。"""@ja ;
     rdfs:subClassOf hico:InterpretationAct ,
@@ -47,44 +53,56 @@ InterpretationUpdateAct (既存リソースの更新) を持つ。"""@ja ;
 hmkia:InterpretationCreationAct a owl:Class ;
     rdfs:label "Interpretation Creation Act"@en , "解釈生成行為"@ja ;
     rdfs:comment """知識リソース (Statement, EntityReference など) を初めて生成する解釈行為。
-生成されたリソースは hmkia:generatedBy によってこの行為を参照する。"""@ja ;
+生成されたリソースは prov:wasGeneratedBy によってこの行為を参照する。"""@ja ;
     rdfs:subClassOf hmkia:InterpretationAct .
 
 hmkia:InterpretationUpdateAct a owl:Class ;
     rdfs:label "Interpretation Update Act"@en , "解釈更新行為"@ja ;
     rdfs:comment """既存の知識リソース (Statement など) を更新する解釈行為。
-UpdateAct が生成したリソースは新しい URI を持つ別インスタンスとして生成され、
-prov:wasRevisionOf によって前バージョンのリソースを参照する。
+更新の記録には二つの方式がある。版ごとに URI を与えるリソース (Statement など) では、
+UpdateAct が新しい URI の版を生成し (prov:wasGeneratedBy)、その版は prov:wasRevisionOf によって
+直前の版を参照する。URI を固定するリソース (EntityReference・EntityInContext など) では、
+置き換えられた値を prov:specializationOf で元のリソースに結ばれた prov:Entity として履歴に残し、
+その値を無効にした UpdateAct を prov:wasInvalidatedBy で示す。元のリソースは、
+自身を更新した UpdateAct を prov:wasInfluencedBy で参照する。
 UpdateAct 自身は hmkia:revises によって先行する InterpretationAct
 (CreationAct または UpdateAct) を参照する。"""@ja ;
     rdfs:subClassOf hmkia:InterpretationAct .
 
 hmkia:Agent a owl:Class ;
     rdfs:label "Agent"@en , "解釈主体"@ja ;
-    rdfs:comment "解釈行為を実施した主体 (研究者・研究チーム・機械学習モデルなど)。"@ja ;
+    rdfs:comment "非推奨：prov:Agent を用いる。解釈行為を実施した主体 (研究者・研究チーム・機械学習モデルなど)。"@ja ;
     rdfs:subClassOf prov:Agent ;
-    rdfs:seeAlso foaf:Agent .
+    rdfs:seeAlso foaf:Agent ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy prov:Agent .
 
 hmkia:HumanAgent a owl:Class ;
     rdfs:label "Human Agent"@en , "人間主体"@ja ;
-    rdfs:comment "解釈行為に関与した人間の研究者または研究チーム。学術的責任を担う主体。"@ja ;
-    rdfs:subClassOf hmkia:Agent , prov:Person .
+    rdfs:comment "非推奨：prov:Person を用いる。解釈行為に関与した人間の研究者または研究チーム。学術的責任を担う主体。"@ja ;
+    rdfs:subClassOf hmkia:Agent , prov:Person ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy prov:Person .
 
 hmkia:SoftwareAgent a owl:Class ;
     rdfs:label "Software Agent"@en , "ソフトウェア主体"@ja ;
-    rdfs:comment "解釈行為を計算的に実行したソフトウェア (LLM・スクリプトなど)。"@ja ;
-    rdfs:subClassOf hmkia:Agent , prov:SoftwareAgent .
+    rdfs:comment "非推奨：prov:SoftwareAgent を用いる。解釈行為を計算的に実行したソフトウェア (LLM・スクリプトなど)。"@ja ;
+    rdfs:subClassOf hmkia:Agent , prov:SoftwareAgent ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy prov:SoftwareAgent .
 
 hmkia:AgentRole a owl:Class ;
     rdfs:label "Agent Role"@en , "主体役割"@ja ;
-    rdfs:comment "解釈行為における主体の役割。prov:Role のサブクラス。"@ja ;
-    rdfs:subClassOf prov:Role .
+    rdfs:comment "非推奨：prov:Role を用いる。解釈行為における主体の役割。prov:Role のサブクラス。"@ja ;
+    rdfs:subClassOf prov:Role ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy prov:Role .
 
-hmkia:ExecutorRole a hmkia:AgentRole ;
+hmkia:ExecutorRole a prov:Role ;
     rdfs:label "executor"@en , "実行者"@ja ;
     rdfs:comment "解釈行為を計算的に実行したソフトウェア主体の役割。"@ja .
 
-hmkia:ResponsiblePartyRole a hmkia:AgentRole ;
+hmkia:ResponsiblePartyRole a prov:Role ;
     rdfs:label "responsible party"@en , "学術責任者"@ja ;
     rdfs:comment "解釈行為を設計・指示し、その結果に学術的責任を持つ人間主体の役割。"@ja .
 
@@ -94,33 +112,42 @@ hmkia:ResponsiblePartyRole a hmkia:AgentRole ;
 
 hmkia:associatedWith a owl:ObjectProperty ;
     rdfs:label "associated with (agent)"@en , "実施主体"@ja ;
-    rdfs:comment "この解釈行為を実施した主体 (Agent)。PROV-O の prov:wasAssociatedWith と対応する。"@ja ;
+    rdfs:comment "非推奨：prov:wasAssociatedWith を用いる。この解釈行為を実施した主体 (Agent)。PROV-O の prov:wasAssociatedWith と対応する。"@ja ;
     rdfs:domain hmkia:InterpretationAct ;
     rdfs:range hmkia:Agent ;
-    rdfs:subPropertyOf prov:wasAssociatedWith .
+    rdfs:subPropertyOf prov:wasAssociatedWith ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy prov:wasAssociatedWith .
 
 hmkia:generated a owl:ObjectProperty ;
     rdfs:label "generated"@en , "生成したリソース"@ja ;
-    rdfs:comment """この解釈行為が生成したデータリソース (Annotation, Statement, EntityReference,
+    rdfs:comment """非推奨：prov:generated を用いる。この解釈行為が生成したデータリソース (Annotation, Statement, EntityReference,
 EntityInContext, Entity など)。逆方向は hmkia:generatedBy が担う。"""@ja ;
     rdfs:domain hmkia:InterpretationAct ;
-    rdfs:subPropertyOf prov:generated .
+    rdfs:subPropertyOf prov:generated ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy prov:generated .
 
 hmkia:generatedBy a owl:ObjectProperty ;
     rdfs:label "generated by (interpretation act)"@en , "解釈行為による生成"@ja ;
-    rdfs:comment """データリソース (Annotation, Statement, EntityReference, EntityInContext,
+    rdfs:comment """非推奨：prov:wasGeneratedBy を用いる。一つのリソース (版・値) を生成する解釈行為は一つとし、URI を固定したリソースを後から更新した行為は prov:wasInfluencedBy で示す。
+データリソース (Annotation, Statement, EntityReference, EntityInContext,
 Entity, Event など) を生成した解釈行為 (hmkia:InterpretationAct)。物理・intrinsic・extrinsic の
 各層に分かれていた層別 generatedBy を、意味的に同一の関係として本プロパティに統一した。
 逆方向は hmkia:generated。domain は限定せず (逆方向と対称) 全層のデータリソースに適用できる。"""@ja ;
     owl:inverseOf hmkia:generated ;
     rdfs:range hmkia:InterpretationAct ;
-    rdfs:subPropertyOf prov:wasGeneratedBy .
+    rdfs:subPropertyOf prov:wasGeneratedBy ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy prov:wasGeneratedBy .
 
 hmkia:basedOn a owl:ObjectProperty ;
     rdfs:label "based on"@en , "依拠した資料"@ja ;
-    rdfs:comment """この解釈行為が依拠した資料 (原資料・二次研究文献・翻訳など)。HiCO の hico:isExtractedFrom と対応する。"""@ja ;
+    rdfs:comment """非推奨：prov:used を用いる。この解釈行為が依拠した資料 (原資料・二次研究文献・翻訳など)。HiCO の hico:isExtractedFrom と対応する。"""@ja ;
     rdfs:domain hmkia:InterpretationAct ;
-    rdfs:seeAlso hico:isExtractedFrom .
+    rdfs:seeAlso hico:isExtractedFrom ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy prov:used .
 
 #################################################################
 #    Object Properties  —  解釈行為間の関係 (CiTO ベース)
@@ -128,17 +155,21 @@ hmkia:basedOn a owl:ObjectProperty ;
 
 hmkia:supports a owl:ObjectProperty ;
     rdfs:label "supports"@en , "支持する"@ja ;
-    rdfs:comment "この解釈行為が他の解釈行為を支持することを示す。CiTO の cito:supports に対応する。"@ja ;
+    rdfs:comment "非推奨：cito:agreesWith を用いる。この解釈行為が他の解釈行為を支持することを示す。CiTO の cito:supports に対応する。"@ja ;
     rdfs:domain hmkia:InterpretationAct ;
     rdfs:range hmkia:InterpretationAct ;
-    rdfs:subPropertyOf cito:agreesWith .
+    rdfs:subPropertyOf cito:agreesWith ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy cito:agreesWith .
 
 hmkia:critiques a owl:ObjectProperty ;
     rdfs:label "critiques"@en , "批判する"@ja ;
-    rdfs:comment "この解釈行為が他の解釈行為を批判 (異議申し立て) することを示す。CiTO の cito:disagreesWith に対応する。"@ja ;
+    rdfs:comment "非推奨：cito:disagreesWith を用いる。この解釈行為が他の解釈行為を批判 (異議申し立て) することを示す。CiTO の cito:disagreesWith に対応する。"@ja ;
     rdfs:domain hmkia:InterpretationAct ;
     rdfs:range hmkia:InterpretationAct ;
-    rdfs:subPropertyOf cito:disagreesWith .
+    rdfs:subPropertyOf cito:disagreesWith ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy cito:disagreesWith .
 
 hmkia:revises a owl:ObjectProperty ;
     rdfs:label "revises"@en , "修正する"@ja ;
@@ -151,10 +182,12 @@ InterpretationUpdateAct が InterpretationCreationAct または先行する Inte
 
 hmkia:derivedFrom a owl:ObjectProperty ;
     rdfs:label "derived from (interpretation)"@en , "派生元の解釈行為"@ja ;
-    rdfs:comment "この解釈行為が他の解釈行為から派生していることを示す。修正・支持・批判の共通上位関係。"@ja ;
+    rdfs:comment "非推奨：prov:wasInformedBy を用いる。この解釈行為が他の解釈行為から派生していることを示す。修正・支持・批判の共通上位関係。"@ja ;
     rdfs:domain hmkia:InterpretationAct ;
     rdfs:range hmkia:InterpretationAct ;
-    rdfs:subPropertyOf prov:wasDerivedFrom .
+    rdfs:subPropertyOf prov:wasInformedBy ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy prov:wasInformedBy .
 
 #################################################################
 #    Datatype Properties
@@ -162,23 +195,29 @@ hmkia:derivedFrom a owl:ObjectProperty ;
 
 hmkia:hasDate a owl:DatatypeProperty ;
     rdfs:label "date"@en , "解釈日時"@ja ;
-    rdfs:comment "この解釈行為が実施された日時。ISO 8601 形式を推奨。"@ja ;
+    rdfs:comment "非推奨：prov:startedAtTime (xsd:dateTime) を用いる。値は解釈行為の実行を開始した時刻とする。この解釈行為が実施された日時。ISO 8601 形式を推奨。"@ja ;
     rdfs:domain hmkia:InterpretationAct ;
-    rdfs:range xsd:dateTime .
+    rdfs:range xsd:dateTime ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy prov:startedAtTime .
 
 hmkia:hasCriterion a owl:DatatypeProperty ;
     rdfs:label "interpretation criterion"@en , "解釈基準"@ja ;
-    rdfs:comment "解釈に用いた基準・方法論の記述 (例: 'paleographic analysis', 'prosopographic comparison')。"@ja ;
+    rdfs:comment "非推奨：hico:hasInterpretationCriterion を用いる。値は文字列ではなく基準を表すリソース (hico:InterpretationCriterion) とする。解釈に用いた基準・方法論の記述 (例: 'paleographic analysis', 'prosopographic comparison')。"@ja ;
     rdfs:domain hmkia:InterpretationAct ;
     rdfs:range xsd:string ;
-    rdfs:seeAlso hico:hasInterpretationCriterion .
+    rdfs:seeAlso hico:hasInterpretationCriterion ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy hico:hasInterpretationCriterion .
 
 hmkia:hasType a owl:DatatypeProperty ;
     rdfs:label "interpretation type"@en , "解釈種別"@ja ;
-    rdfs:comment "解釈行為の種別 (例: 'transcription', 'restoration', 'identification', 'dating')。"@ja ;
+    rdfs:comment "非推奨：hico:hasInterpretationType を用いる。値は文字列ではなく種別を表すリソース (hico:InterpretationType) とする。解釈行為の種別 (例: 'transcription', 'restoration', 'identification', 'dating')。"@ja ;
     rdfs:domain hmkia:InterpretationAct ;
     rdfs:range xsd:string ;
-    rdfs:seeAlso hico:hasInterpretationType .
+    rdfs:seeAlso hico:hasInterpretationType ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy hico:hasInterpretationType .
 
 hmkia:confidence a owl:DatatypeProperty ;
     rdfs:label "confidence"@en , "確信度"@ja ;
@@ -187,9 +226,11 @@ hmkia:confidence a owl:DatatypeProperty ;
 
 hmkia:note a owl:DatatypeProperty ;
     rdfs:label "note"@en , "備考"@ja ;
-    rdfs:comment "解釈行為に関する自由記述の備考。"@ja ;
+    rdfs:comment "非推奨：rdfs:comment を用いる。解釈行為に関する自由記述の備考。"@ja ;
     rdfs:domain hmkia:InterpretationAct ;
-    rdfs:range xsd:string .
+    rdfs:range xsd:string ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy rdfs:comment .
 
 #################################################################
 #    Agent metadata
@@ -197,15 +238,19 @@ hmkia:note a owl:DatatypeProperty ;
 
 hmkia:agentName a owl:DatatypeProperty ;
     rdfs:label "agent name"@en , "主体名"@ja ;
-    rdfs:comment "Agent の名前 (研究者名・チーム名・モデル名)。"@ja ;
+    rdfs:comment "非推奨：rdfs:label を用いる。Agent の名前 (研究者名・チーム名・モデル名)。"@ja ;
     rdfs:domain hmkia:Agent ;
-    rdfs:seeAlso foaf:name .
+    rdfs:seeAlso foaf:name ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy rdfs:label .
 
 hmkia:agentType a owl:DatatypeProperty ;
     rdfs:label "agent type"@en , "主体種別"@ja ;
-    rdfs:comment "Agent の種別 (person / team / software など)。"@ja ;
+    rdfs:comment "非推奨：prov:Person・prov:SoftwareAgent などの型 (rdf:type) で表す。Agent の種別 (person / team / software など)。"@ja ;
     rdfs:domain hmkia:Agent ;
-    rdfs:range xsd:string .
+    rdfs:range xsd:string ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy rdf:type .
 
 #################################################################
 #    Assessment  —  抽出結果の評価と評価状態
@@ -214,7 +259,7 @@ hmkia:agentType a owl:DatatypeProperty ;
 hmkia:AssessmentAct a owl:Class ;
     rdfs:label "Assessment Act"@en , "評価行為"@ja ;
     rdfs:comment """既存の知識リソース (Statement, EntityReference, Inscription など) の妥当性を評価する解釈行為。
-LLM による判定 (hmkia:hasType "llm_judge") と人による確認 (hmkia:hasType "human_review") を含む。
+LLM による判定 (種別 llm_judge) と人による確認 (種別 human_review) を含む。種別は hico:hasInterpretationType で記述する。
 評価対象は hmkia:assesses で参照する。評価そのものはリソースを生成も更新もしない点で
 InterpretationCreationAct / InterpretationUpdateAct と区別される。人による値の修正は
 InterpretationUpdateAct として記録し、評価行為には含めない。W3C EARL の earl:Assertion に対応する。"""@ja ;

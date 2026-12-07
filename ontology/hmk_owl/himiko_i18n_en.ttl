@@ -26,7 +26,7 @@
 #  hmkp — Physical Layer
 #################################################################
 
-hmkp:Source rdfs:comment """The material embodiment of the source itself (the stone of an inscription, papyrus, or the paper/codex of a manuscript). Represents the physical medium that carries textual information. A Source bears a Text via hmkp:bears, and it is also directly connected to Statements (event mentions) in the intrinsic knowledge layer via hmkp:mentions."""@en .
+hmkp:Source rdfs:comment """The material embodiment of the source itself (the stone of an inscription, papyrus, or the paper/codex of a manuscript). Represents the physical medium that carries textual information. A Source bears a Text via hmkp:bears, and it is also directly connected to Statements (event mentions) and EntityReferences (entity mentions) in the intrinsic knowledge layer via hmkp:mentions."""@en .
 
 hmkp:Text rdfs:comment "The whole text corresponding to a single inscription or letter. It bundles the concatenated character list together with the annotations laid over it."@en .
 
@@ -48,7 +48,7 @@ hmkp:startChar rdfs:comment "The Character at the start (offset = start) of the 
 
 hmkp:endChar rdfs:comment "The Character at the end of the annotation range (offset = end - 1). Since end is an exclusive boundary, this points to end-1. Sub-property of hmkp:hasRange."@en .
 
-hmkp:mentions rdfs:comment """The Statement (event mention) that this Source refers to as part of its content. This is an abstract relation showing that a source connects, at the physical level, to semantic content (a Statement in the intrinsic knowledge layer). The specific Character range that a Statement occupies is expressed at the Statement level via hmki:mentions."""@en .
+hmkp:mentions rdfs:comment """The Statement (event mention) or EntityReference (entity mention) that this Source refers to as part of its content. This is an abstract relation showing that a source connects, at the physical level, to semantic content (the intrinsic knowledge layer). The specific Character range that a Statement occupies is expressed at the Statement level via hmki:mentions (a multi-valued relation, since a Statement may point to several Characters). EntityReference is included in the range because some entity mentions take part in no Statement (e.g. a community that is merely named in an inscription); such mentions cannot be connected to the source through a Statement. The Character range an EntityReference points to is expressed on the EntityReference side via hmki:hasRange."""@en .
 
 hmkp:char rdfs:comment "The actual single character that this Character represents."@en .
 
@@ -100,6 +100,8 @@ hmki:relatedTo rdfs:comment """A recursive connection between Statements. Sub-pr
 hmki:precedes rdfs:comment "Indicates that this Statement chronologically precedes another Statement."@en .
 
 hmki:causedBy rdfs:comment "Indicates that this Statement was caused by another Statement."@en .
+
+hmki:mentionedBefore rdfs:comment """Indicates that this Statement is mentioned before another Statement within the same text (not necessarily immediately before). Independent of chronological ordering (hmki:precedes): the order of mention need not match the order of events. When Statements are linked to Characters via hmki:mentions, the order derived from the character sequence (hmkp:next) takes precedence; this property is used to record the order of mention directly when character-level evidence is lacking."""@en .
 
 hmki:surfaceForm rdfs:comment "The form of the EntityReference as it appears in the source (verbatim spelling). Records variant forms and abbreviated forms as-is."@en .
 
@@ -181,41 +183,41 @@ hmke:roleLabel rdfs:comment """Name of a magistracy or social status. May be att
 #  hmkia — Interpretation Act Layer
 #################################################################
 
-hmkia:InterpretationAct rdfs:comment """A resource that materialises the interpretation act performed by a historical researcher. Knowledge resources such as Annotation, Statement, and EntityInContext are always generated from some InterpretationAct. Interpretation acts are recursively linked to one another (supports, critiques, revises, etc.), enabling scholarly dialogue and reasoning to be captured as a graph."""@en .
+hmkia:InterpretationAct rdfs:comment """A resource that materialises the interpretation act performed by a historical researcher. Knowledge resources such as Annotation, Statement, and EntityInContext are always generated from some InterpretationAct and refer to it with prov:wasGeneratedBy. Interpretation acts are described with existing vocabularies: the agent with prov:wasAssociatedWith (its role with prov:qualifiedAssociation), the time with prov:startedAtTime, the type and criterion with hico:hasInterpretationType / hico:hasInterpretationCriterion, the materials relied on with prov:used, and support or critique of other acts with cito:agreesWith / cito:disagreesWith. Following the PROV uniqueness of generation, each resource (version or value) is generated by exactly one interpretation act."""@en .
 
-hmkia:Agent rdfs:comment "The agent that carried out the interpretation act (a researcher, research team, machine-learning model, etc.)."@en .
+hmkia:Agent rdfs:comment "Deprecated: use prov:Agent. The agent that carried out the interpretation act (a researcher, research team, machine-learning model, etc.)."@en .
 
-hmkia:generated rdfs:comment """The data resource that this interpretation act produced (Annotation, Statement, EntityReference, EntityInContext, Entity, and so on). The inverse is hmkia:generatedBy."""@en .
+hmkia:generated rdfs:comment """Deprecated: use prov:generated. The data resource that this interpretation act produced (Annotation, Statement, EntityReference, EntityInContext, Entity, and so on). The inverse is hmkia:generatedBy."""@en .
 
-hmkia:generatedBy rdfs:comment """The interpretation act (hmkia:InterpretationAct) that generated a data resource (Annotation, Statement, EntityReference, EntityInContext, Entity, Event, and so on). Unifies the per-layer generatedBy properties (previously split across the physical, intrinsic, and extrinsic layers) into a single property, since they express the same relation. The inverse is hmkia:generated; the domain is left open (symmetric with the inverse) so it applies to data resources in any layer."""@en .
+hmkia:generatedBy rdfs:comment """Deprecated: use prov:wasGeneratedBy. The interpretation act (hmkia:InterpretationAct) that generated a data resource (Annotation, Statement, EntityReference, EntityInContext, Entity, Event, and so on). Unifies the per-layer generatedBy properties (previously split across the physical, intrinsic, and extrinsic layers) into a single property, since they express the same relation. The inverse is hmkia:generated; the domain is left open (symmetric with the inverse) so it applies to data resources in any layer."""@en .
 
-hmkia:associatedWith rdfs:comment "The agent (Agent) that performed this interpretation act. Corresponds to prov:wasAssociatedWith in PROV-O."@en .
+hmkia:associatedWith rdfs:comment "Deprecated: use prov:wasAssociatedWith. The agent (Agent) that performed this interpretation act. Corresponds to prov:wasAssociatedWith in PROV-O."@en .
 
-hmkia:basedOn rdfs:comment "The materials this interpretation act relied on (primary sources, secondary literature, translations, and so on). Corresponds to hico:isExtractedFrom in HiCO."@en .
+hmkia:basedOn rdfs:comment "Deprecated: use prov:used. The materials this interpretation act relied on (primary sources, secondary literature, translations, and so on). Corresponds to hico:isExtractedFrom in HiCO."@en .
 
-hmkia:supports rdfs:comment "Indicates that this interpretation act supports another interpretation act. Corresponds to cito:supports in CiTO."@en .
+hmkia:supports rdfs:comment "Deprecated: use cito:agreesWith. Indicates that this interpretation act supports another interpretation act. Corresponds to cito:supports in CiTO."@en .
 
-hmkia:critiques rdfs:comment "Indicates that this interpretation act critiques (raises objections to) another interpretation act. Corresponds to cito:disagreesWith in CiTO."@en .
+hmkia:critiques rdfs:comment "Deprecated: use cito:disagreesWith. Indicates that this interpretation act critiques (raises objections to) another interpretation act. Corresponds to cito:disagreesWith in CiTO."@en .
 
 hmkia:revises rdfs:comment "Indicates that this interpretation act revises another interpretation act (inheriting from it while introducing changes)."@en .
 
-hmkia:derivedFrom rdfs:comment "Indicates that this interpretation act is derived from another interpretation act. Common super-relation for revision, support, and critique."@en .
+hmkia:derivedFrom rdfs:comment "Deprecated: use prov:wasInformedBy. Indicates that this interpretation act is derived from another interpretation act. Common super-relation for revision, support, and critique."@en .
 
-hmkia:hasType rdfs:comment "Type of the interpretation act (e.g. 'transcription', 'restoration', 'identification', 'dating')."@en .
+hmkia:hasType rdfs:comment "Deprecated: use hico:hasInterpretationType (whose value is a resource, not a string). Type of the interpretation act (e.g. 'transcription', 'restoration', 'identification', 'dating')."@en .
 
-hmkia:hasCriterion rdfs:comment "Description of the criterion or methodology applied in the interpretation (e.g. 'paleographic analysis', 'prosopographic comparison')."@en .
+hmkia:hasCriterion rdfs:comment "Deprecated: use hico:hasInterpretationCriterion (whose value is a resource, not a string). Description of the criterion or methodology applied in the interpretation (e.g. 'paleographic analysis', 'prosopographic comparison')."@en .
 
 hmkia:confidence rdfs:comment "Confidence of the interpretation (a real number between 0.0 and 1.0, or a qualitative value 'high' / 'medium' / 'low')."@en .
 
-hmkia:hasDate rdfs:comment "The date and time at which this interpretation act was carried out. ISO 8601 format is recommended."@en .
+hmkia:hasDate rdfs:comment "Deprecated: use prov:startedAtTime (the time the act started). The date and time at which this interpretation act was carried out. ISO 8601 format is recommended."@en .
 
-hmkia:note rdfs:comment "Free-form remarks about the interpretation act."@en .
+hmkia:note rdfs:comment "Deprecated: use rdfs:comment. Free-form remarks about the interpretation act."@en .
 
-hmkia:agentName rdfs:comment "Name of the Agent (researcher name, team name, or model name)."@en .
+hmkia:agentName rdfs:comment "Deprecated: use rdfs:label. Name of the Agent (researcher name, team name, or model name)."@en .
 
-hmkia:agentType rdfs:comment "Type of the Agent (person / team / software, etc.)."@en .
+hmkia:agentType rdfs:comment "Deprecated: use the type (rdf:type), such as prov:Person or prov:SoftwareAgent. Type of the Agent (person / team / software, etc.)."@en .
 
-hmkia:AssessmentAct rdfs:comment """An interpretation act that assesses the validity of existing knowledge resources (Statements, EntityReferences, Inscriptions, and so on). Covers judgement by an LLM (hmkia:hasType "llm_judge") and checking by a person (hmkia:hasType "human_review"). The assessed resource is referenced with hmkia:assesses. It is distinguished from InterpretationCreationAct / InterpretationUpdateAct in that it neither creates nor updates resources; a human correction of a value is recorded as an InterpretationUpdateAct, not as an assessment. Corresponds to W3C EARL earl:Assertion."""@en .
+hmkia:AssessmentAct rdfs:comment """An interpretation act that assesses the validity of existing knowledge resources (Statements, EntityReferences, Inscriptions, and so on). Covers judgement by an LLM (type llm_judge) and checking by a person (type human_review); the type is given with hico:hasInterpretationType. The assessed resource is referenced with hmkia:assesses. It is distinguished from InterpretationCreationAct / InterpretationUpdateAct in that it neither creates nor updates resources; a human correction of a value is recorded as an InterpretationUpdateAct, not as an assessment. Corresponds to W3C EARL earl:Assertion."""@en .
 
 hmkia:AssessmentStatus rdfs:comment """The level to which the current value of a resource has been assessed. A derived value computed from the record of assessment acts; when a value changes after assessment it falls back to a lower level. From highest: human_corrected > human_reviewed > llm_judged > unassessed."""@en .
 
