@@ -14,61 +14,85 @@
 #################################################################
 
 <urn:himiko:ontology:physical> a owl:Ontology ;
-    dcterms:title "HIMIKO Physical Layer (史料物理層) — ATAG-style Standoff Text Annotation Ontology"@en ;
-    dcterms:title "HIMIKO 史料物理層 — ATAG風スタンドオフ・テキストアノテーション・オントロジー"@ja ;
-    dcterms:description """HIMIKO (Historical Micro Knowledge and Ontology) の史料物理層。
-史料テキストを 1 文字 = 1 ノード (hmkp:Character) に分解し、その文字列上に
-オフセットベースのアノテーション (hmkp:Annotation) を載せるスタンドオフ方式を規定する、
-史料種別・入力フォーマットに依存しない抽象的枠組み。
-ATAG (Annotated Text and Graphs) の考え方に基づく。
+    dcterms:title "HIMIKO Textual Layer (史料テキスト層) — Standoff Text Annotation on Versioned Texts"@en ;
+    dcterms:title "HIMIKO 史料テキスト層 — 版つきテキスト上のスタンドオフ・アノテーション"@ja ;
+    dcterms:description """HIMIKO (Historical Micro Knowledge and Ontology) の史料テキスト層。
+(1.x までの呼称は「史料物理層」。名前空間 urn:himiko:ontology:physical: と接頭辞 hmkp: は、既存データとの互換のため変えない。)
+この層の中心は、史料が担うテキストとその本文の上の位置である。テキストを担う媒体 (hmkp:Source) と、
+文字の字形や画像上の領域といった媒体上の見え方も、テキストの担い手とその痕跡としてこの層で扱う。
+史料のテキストを版つきで識別し (hmkp:TextVersion)、その版の本文上の範囲を
+W3C Web Annotation の語彙 (oa:TextPositionSelector / oa:TextQuoteSelector) で指す
+スタンドオフ方式を規定する、史料種別・入力フォーマットに依存しない抽象的枠組み。
+
+文字は最小の「アドレス単位」である。どの文字からどの文字までを指すかは、テキストの版と
+0 始まりの位置 (Unicode コードポイント単位) の区間で一意に定まり、文字ごとのノードは要しない。
+字形の記述や画像上の領域との対応など、その文字そのものに記述が付く場合にだけ、
+文字を hmkp:Character のリソースとして作る (URI はテキストの版と位置から決まる)。
+
+範囲の指定と、範囲に何を結ぶか (oa:hasBody) を Web Annotation の語彙で書くことで、
+IIIF の画像アノテーションと同じ形で、テキストの範囲と画像の領域を対象として並べられる。
+
+1.x では、すべての文字を UUID の URI を持つノードとし、hmkp:next で連結していた。
+これらの語彙は非推奨として残す (owl:deprecated, dcterms:isReplacedBy)。
+
 TEI/EDCS など特定フォーマット由来の細目 (アノテーション種別・欠損理由・単位など) は、
 本コアには含めず TEI 変換プロファイル (urn:himiko:ontology:physical:tei, hmktei:) に分離する。"""@ja ;
     dcterms:creator "HIMIKO project" ;
-    owl:versionInfo "1.2.0" .
+    owl:versionInfo "2.0.0" .
 
 #################################################################
 #    Classes
 #################################################################
 
-hmkp:Text a owl:Class ;
-    rdfs:label "Text"@en , "テキスト"@ja ;
-    rdfs:comment "1 つの碑文または書簡に相当するテキスト全体。連結された文字列と、その上に載るアノテーションを束ねる。"@ja .
-
-hmkp:Character a owl:Class ;
-    rdfs:label "Character"@en , "文字"@ja ;
-    rdfs:comment "テキストを構成する 1 文字。URI は UUID ベース (urn:himiko:resource:char:<uuid>) で、テキスト編集に対して安定した参照を提供する。hmkp:next で次の文字へ連結する。"@ja .
-
-hmkp:Annotation a owl:Class ;
-    rdfs:label "Annotation"@en , "アノテーション"@ja ;
-    rdfs:comment "文字範囲 [start, end) に対する注釈。種別ごとの下位クラス (欠損 hmktei:Gap、略号 hmktei:Abbr など) は TEI 変換プロファイル (hmktei:) 側で hmkp:Annotation のサブクラスとして定義される。欠損理由など種別固有の細目プロパティも hmktei: 側で付与される。"@ja ;
-    rdfs:seeAlso oa:Annotation .
-
 hmkp:Source a owl:Class ;
     rdfs:label "Source"@en , "史料"@ja ;
     rdfs:comment """史料そのものが有する物質的実体 (碑文の石材、パピルス、写本の紙・冊子など)。
 テキスト情報を担う物理的な媒体を表現する。1 つの Source は hmkp:bears によって Text を担う。
-また、hmkp:mentions によって史料内在知識層の Statement (イベント言及) および
-EntityReference (エンティティ言及) に直接接続される。"""@ja .
+1 つの媒体が複数のテキストを担うこと (両面の碑文、刻み直し、パリンプセストなど) もある。
+史料内在知識層への接続は、媒体ではなくテキストが持つ (hmkp:mentions は hmkp:Text から伸びる)。"""@ja .
+
+hmkp:Text a owl:Class ;
+    rdfs:label "Text"@en , "テキスト"@ja ;
+    rdfs:comment """1 つの碑文または書簡に相当するテキスト。本文の読みが改まっても同じ URI を保つ。
+本文そのもの (hmkp:textContent) は、その時々の版 (hmkp:TextVersion) が持つ。
+テキストが言及するイベントとエンティティ (史料内在知識層) へは hmkp:mentions で結ぶ。"""@ja ;
+    rdfs:subClassOf prov:Entity .
+
+hmkp:TextVersion a owl:Class ;
+    rdfs:label "Text Version"@en , "テキストの版"@ja ;
+    rdfs:comment """ある時点のテキストの本文。URI は本文の内容のハッシュを含む
+(例: urn:himiko:resource:text:EDCS-00000007/v/3fa9c2e1)。同じ本文からは常に同じ URI が得られる。
+元のテキストには prov:specializationOf で、直前の版には prov:wasRevisionOf で結ぶ。
+アノテーションの位置は常にいずれかの版の本文上の位置であり、本文が改まっても古い範囲指定の意味は変わらない。
+現在の版は、他のいかなる版からも prov:wasRevisionOf で参照されていない版である。"""@ja ;
+    rdfs:subClassOf prov:Entity .
+
+hmkp:Annotation a owl:Class ;
+    rdfs:label "Annotation"@en , "アノテーション"@ja ;
+    rdfs:comment """テキストの版の上の範囲に対する注釈。対象は oa:hasTarget で oa:SpecificResource を指し、
+その oa:hasSource にテキストの版を、oa:hasSelector に oa:TextPositionSelector (oa:start, oa:end) と
+oa:TextQuoteSelector (oa:exact) を置く。範囲が何を指すか (エンティティ言及、イベント言及など) は oa:hasBody で示す。
+アノテーション・対象・指定には空白ノードではなく、アノテーションの URI から決まる URI を与える
+(<annotation>/target, <annotation>/position, <annotation>/quote)。
+種別ごとの下位クラス (欠損 hmktei:Gap、略号 hmktei:Abbr など) は TEI 変換プロファイル (hmktei:) 側で定義する。"""@ja ;
+    rdfs:subClassOf oa:Annotation .
+
+hmkp:Character a owl:Class ;
+    rdfs:label "Character"@en , "文字"@ja ;
+    rdfs:comment """テキストの版を構成する 1 文字のうち、その文字そのものに記述が付くもの
+(字形、文字ごとの読みの確かさ、画像上の領域との対応など)。すべての文字に作るのではなく、記述があるときにだけ作る。
+URI はテキストの版と位置から決まる (<テキストの版>/char/<位置>)。dcterms:isPartOf で版を、
+hmkp:offset で位置を、hmkp:char で文字そのものを示す。
+画像上の領域との対応は、この文字と IIIF の画像の領域 (oa:FragmentSelector, xywh) を対象とする oa:Annotation で記述する。
+テキストの版が改まったときは、新しい版の対応する文字を作り、prov:wasDerivedFrom で旧版の文字を指して記述を引き継ぐ。"""@ja .
 
 #################################################################
-#    Object Properties  (structural links)
+#    Object Properties
 #################################################################
-
-hmkp:firstChar a owl:ObjectProperty , owl:FunctionalProperty ;
-    rdfs:label "first character"@en , "先頭文字"@ja ;
-    rdfs:comment "テキストの先頭にあたる Character への参照。ここから hmkp:next を辿ると全文字を走査できる。"@ja ;
-    rdfs:domain hmkp:Text ;
-    rdfs:range hmkp:Character .
-
-hmkp:next a owl:ObjectProperty , owl:FunctionalProperty ;
-    rdfs:label "next character"@en , "次の文字"@ja ;
-    rdfs:comment "文字の連結リストにおける次の Character。最後の文字には付与されない。"@ja ;
-    rdfs:domain hmkp:Character ;
-    rdfs:range hmkp:Character .
 
 hmkp:hasAnnotation a owl:ObjectProperty ;
     rdfs:label "has annotation"@en , "アノテーションを持つ"@ja ;
-    rdfs:comment "テキストに属するアノテーションへの参照。"@ja ;
+    rdfs:comment "テキストに属するアノテーションへの参照 (検索の便宜のため)。アノテーションの範囲がどの版の上の位置かは、アノテーションの対象 (oa:hasSource) が示す。"@ja ;
     rdfs:domain hmkp:Text ;
     rdfs:range hmkp:Annotation .
 
@@ -79,55 +103,27 @@ hmkp:bears a owl:ObjectProperty ;
     rdfs:range hmkp:Text .
 
 hmkp:mentions a owl:ObjectProperty ;
-    rdfs:label "mentions (source → statement / entity reference)"@en , "言及する"@ja ;
-    rdfs:comment """Source がその内容として言及するイベント (Statement) またはエンティティ言及 (EntityReference)。
-史料が物理的レベルで意味的内容 (史料内在知識層) に接続することを示す抽象的関係。
-Statement が実際にどの Character 範囲を指しているかは、Statement 側の hmki:mentions
-プロパティで表現される (Statement は複数の Character を指すため多重関係)。
+    rdfs:label "mentions (text → statement / entity reference)"@en , "言及する"@ja ;
+    rdfs:comment """テキスト (Text) がその内容として言及するイベント (Statement) またはエンティティ言及 (EntityReference)。
+史料のテキストが意味的内容 (史料内在知識層) に接続することを示す。言及するのは媒体ではなくテキストであり、
+1 つの媒体が複数のテキストを担う場合にも、どのテキストの言及かが区別される。
+版 (TextVersion) ではなく URI の変わらない Text から結ぶので、本文の読みが改まってもこの接続は保たれる。
+Statement や EntityReference がテキストのどの範囲に基づくかは、その範囲を対象とし、
+Statement / EntityReference を oa:hasBody とする hmkp:Annotation で表現する。
 range に EntityReference を含めるのは、いかなる Statement にも参加しないエンティティ言及
-(例: 碑文中で単に名を挙げられるだけの共同体) が存在するためで、そうした言及は
-Statement 経由では史料に接続できない。EntityReference がどの Character 範囲を指すかは
-EntityReference 側の hmki:hasRange で表現される。"""@ja ;
-    rdfs:domain hmkp:Source ;
+(例: 碑文中で単に名を挙げられるだけの共同体) が存在するためである。
+1.x では domain を hmkp:Source としていた。"""@ja ;
+    rdfs:domain hmkp:Text ;
     rdfs:range [ a owl:Class ; owl:unionOf ( hmki:Statement hmki:EntityReference ) ] .
 
-hmkp:hasRange a owl:ObjectProperty ;
-    rdfs:label "has range (character)"@en , "Character 範囲を持つ"@ja ;
-    rdfs:comment """あるリソース (Annotation、Statement、EntityReference など) がテキスト上の
-特定の Character 範囲を参照することを示す抽象的な参照関係。
-具体的な範囲指定は subPropertyOf として定義される startChar / endChar によって表現される。"""@ja ;
-    rdfs:range hmkp:Character .
-
-hmkp:startChar a owl:ObjectProperty , owl:FunctionalProperty ;
-    rdfs:label "start character"@en , "開始文字"@ja ;
-    rdfs:comment "アノテーション範囲の先頭 (offset = start) にあたる Character。hmkp:hasRange のサブプロパティ。"@ja ;
-    rdfs:subPropertyOf hmkp:hasRange ;
-    rdfs:domain hmkp:Annotation ;
-    rdfs:range hmkp:Character .
-
-hmkp:endChar a owl:ObjectProperty , owl:FunctionalProperty ;
-    rdfs:label "end character"@en , "終了文字"@ja ;
-    rdfs:comment "アノテーション範囲の末尾 (offset = end - 1) にあたる Character。end は排他的境界のため end-1 を指す。hmkp:hasRange のサブプロパティ。"@ja ;
-    rdfs:subPropertyOf hmkp:hasRange ;
-    rdfs:domain hmkp:Annotation ;
-    rdfs:range hmkp:Character .
-
-hmkp:refersToEntity a owl:ObjectProperty ;
-    rdfs:label "refers to entity reference"@en , "参照するエンティティ言及"@ja ;
-    rdfs:comment """アノテーションが指し示す史料内在知識層のエンティティ言及 (hmki:EntityReference)。
-テキスト範囲 (hmkp:start/end/startChar/endChar) と外部エンティティを結ぶ Annotation で使用する。
-このアノテーションを生成した解釈行為の記述は prov:wasGeneratedBy によって hmkia:InterpretationAct に接続する。"""@ja ;
-    rdfs:domain hmkp:Annotation ;
-    rdfs:range hmki:EntityReference .
-
 #################################################################
-#    Datatype Properties  —  hmkp:Text
+#    Datatype Properties
 #################################################################
 
 hmkp:textContent a owl:DatatypeProperty , owl:FunctionalProperty ;
-    rdfs:label "text content"@en , "全文テキスト"@ja ;
-    rdfs:comment "テキストの連結全文。hmkp:Character 列と同一内容を表す冗長コピー。"@ja ;
-    rdfs:domain hmkp:Text ;
+    rdfs:label "text content"@en , "本文"@ja ;
+    rdfs:comment "テキストの版の本文。アノテーションの位置 (oa:start, oa:end) と文字の位置 (hmkp:offset) は、この文字列の 0 始まりの Unicode コードポイント位置である。"@ja ;
+    rdfs:domain hmkp:TextVersion ;
     rdfs:range xsd:string .
 
 hmkp:sourceId a owl:DatatypeProperty , owl:FunctionalProperty ;
@@ -139,19 +135,11 @@ EDH 由来なら "HD000001"、パピルスなら Trismegistos ID など)。
     rdfs:domain hmkp:Text ;
     rdfs:range xsd:string .
 
-#################################################################
-#    Datatype Properties  —  hmkp:Source
-#################################################################
-
 hmkp:origPlace a owl:DatatypeProperty ;
     rdfs:label "place of origin"@en , "出土地"@ja ;
     rdfs:comment "史料の出土地・原来地 (現代地名 / 古代地名などの複合表記も許容)。Text にも付与されうる。"@ja ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( hmkp:Source hmkp:Text ) ] ;
     rdfs:range xsd:string .
-
-#################################################################
-#    Datatype Properties  —  hmkp:Character
-#################################################################
 
 hmkp:char a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "character value"@en , "文字値"@ja ;
@@ -160,42 +148,89 @@ hmkp:char a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:range xsd:string .
 
 hmkp:offset a owl:DatatypeProperty , owl:FunctionalProperty ;
-    rdfs:label "offset"@en , "オフセット"@ja ;
-    rdfs:comment "全文テキスト中における 0 始まりの文字位置。"@ja ;
+    rdfs:label "offset"@en , "位置"@ja ;
+    rdfs:comment "この Character の、テキストの版の本文中における 0 始まりの位置 (Unicode コードポイント単位)。"@ja ;
     rdfs:domain hmkp:Character ;
     rdfs:range xsd:nonNegativeInteger .
 
+#################################################################
+#    Deprecated (1.x) — 全文字のノード化と文字ノードによる範囲指定
+#################################################################
+
+hmkp:firstChar a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "first character"@en , "先頭文字"@ja ;
+    rdfs:comment "非推奨：文字の順序は位置 (hmkp:offset、アノテーションでは oa:start / oa:end) で定まるため、先頭文字への参照は用いない。1.x ではテキストの先頭にあたる Character を指した。"@ja ;
+    owl:deprecated true ;
+    rdfs:domain hmkp:Text ;
+    rdfs:range hmkp:Character .
+
+hmkp:next a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "next character"@en , "次の文字"@ja ;
+    rdfs:comment "非推奨：文字の順序は位置 (hmkp:offset) で定まるため、文字の連結は用いない。1.x では文字の連結リストにおける次の Character を指した。"@ja ;
+    owl:deprecated true ;
+    rdfs:domain hmkp:Character ;
+    rdfs:range hmkp:Character .
+
 hmkp:uuid a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "UUID"@en , "UUID"@ja ;
-    rdfs:comment "Character URI の生成に用いた UUID 文字列。"@ja ;
+    rdfs:comment "非推奨：Character の URI はテキストの版と位置から決まるため、UUID は用いない。1.x では Character URI の生成に用いた UUID 文字列。"@ja ;
+    owl:deprecated true ;
     rdfs:domain hmkp:Character ;
     rdfs:range xsd:string .
 
-#################################################################
-#    Datatype Properties  —  hmkp:Annotation
-#################################################################
-#
-#  注: アノテーションの種別 (下位クラス hmktei:Gap / Abbr / … ) や、TEI/EDCS の
-#  要素・属性に由来する細目 (reason / extent / quantity / unit / sic / n など) は、
-#  抽象的枠組みである物理層コアには含めず、TEI 変換プロファイル himiko_physical_tei.ttl
-#  (名前空間 hmktei:) に分離して定義する。種別は hmkp:Annotation のサブクラスとして
-#  表現される。ここには史料種別・入力フォーマットに依存しない範囲指定
-#  (start / end / startChar / endChar / annotatedText) のみを置く。
+hmkp:hasRange a owl:ObjectProperty ;
+    rdfs:label "has range (character)"@en , "Character 範囲を持つ"@ja ;
+    rdfs:comment "非推奨：範囲は oa:hasTarget の oa:SpecificResource と、その oa:TextPositionSelector / oa:TextQuoteSelector で示す。1.x では、あるリソースがテキスト上の Character 範囲を参照することを示した。"@ja ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy oa:hasTarget ;
+    rdfs:range hmkp:Character .
+
+hmkp:startChar a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "start character"@en , "開始文字"@ja ;
+    rdfs:comment "非推奨：範囲の先頭は oa:TextPositionSelector の oa:start で示す。1.x ではアノテーション範囲の先頭にあたる Character を指した。"@ja ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy oa:start ;
+    rdfs:subPropertyOf hmkp:hasRange ;
+    rdfs:domain hmkp:Annotation ;
+    rdfs:range hmkp:Character .
+
+hmkp:endChar a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "end character"@en , "終了文字"@ja ;
+    rdfs:comment "非推奨：範囲の末尾は oa:TextPositionSelector の oa:end (排他的) で示す。1.x ではアノテーション範囲の末尾 (offset = end - 1) にあたる Character を指した。"@ja ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy oa:end ;
+    rdfs:subPropertyOf hmkp:hasRange ;
+    rdfs:domain hmkp:Annotation ;
+    rdfs:range hmkp:Character .
 
 hmkp:start a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "start offset"@en , "開始オフセット"@ja ;
-    rdfs:comment "アノテーション範囲の開始文字オフセット (含む)。"@ja ;
+    rdfs:comment "非推奨：oa:TextPositionSelector の oa:start を用いる。1.x ではアノテーション範囲の開始文字オフセット (含む) をアノテーションに直接付けた。"@ja ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy oa:start ;
     rdfs:domain hmkp:Annotation ;
     rdfs:range xsd:nonNegativeInteger .
 
 hmkp:end a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "end offset"@en , "終了オフセット"@ja ;
-    rdfs:comment "アノテーション範囲の終了文字オフセット (排他的、Python スライス終端風)。"@ja ;
+    rdfs:comment "非推奨：oa:TextPositionSelector の oa:end を用いる。1.x ではアノテーション範囲の終了文字オフセット (排他的) をアノテーションに直接付けた。"@ja ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy oa:end ;
     rdfs:domain hmkp:Annotation ;
     rdfs:range xsd:nonNegativeInteger .
 
 hmkp:annotatedText a owl:DatatypeProperty ;
     rdfs:label "annotated text"@en , "対象テキスト"@ja ;
-    rdfs:comment "アノテーションが対象とする範囲のテキスト内容。"@ja ;
+    rdfs:comment "非推奨：oa:TextQuoteSelector の oa:exact を用いる。1.x ではアノテーションが対象とする範囲のテキスト内容。"@ja ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy oa:exact ;
     rdfs:domain hmkp:Annotation ;
     rdfs:range xsd:string .
+
+hmkp:refersToEntity a owl:ObjectProperty ;
+    rdfs:label "refers to entity reference"@en , "参照するエンティティ言及"@ja ;
+    rdfs:comment "非推奨：範囲が指すエンティティ言及は oa:hasBody で示す。1.x ではアノテーションが指し示す史料内在知識層のエンティティ言及 (hmki:EntityReference) を指した。"@ja ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy oa:hasBody ;
+    rdfs:domain hmkp:Annotation ;
+    rdfs:range hmki:EntityReference .

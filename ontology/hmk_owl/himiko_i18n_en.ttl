@@ -23,46 +23,50 @@
 
 
 #################################################################
-#  hmkp — Physical Layer
+#  hmkp — Textual Layer (formerly "Physical Layer"; namespace unchanged)
 #################################################################
 
-hmkp:Source rdfs:comment """The material embodiment of the source itself (the stone of an inscription, papyrus, or the paper/codex of a manuscript). Represents the physical medium that carries textual information. A Source bears a Text via hmkp:bears, and it is also directly connected to Statements (event mentions) and EntityReferences (entity mentions) in the intrinsic knowledge layer via hmkp:mentions."""@en .
+hmkp:Source rdfs:comment """The material embodiment of the source itself (the stone of an inscription, papyrus, or the paper/codex of a manuscript), i.e. the physical medium that carries textual information. A Source bears one or more Texts via hmkp:bears (e.g. an opisthograph or a re-inscribed stone bears several). The connection to the intrinsic knowledge layer is made by the Text, not by the medium (hmkp:mentions starts from hmkp:Text)."""@en .
 
-hmkp:Text rdfs:comment "The whole text corresponding to a single inscription or letter. It bundles the concatenated character list together with the annotations laid over it."@en .
+hmkp:TextVersion rdfs:comment """The text of a text at a given moment. Its URI contains a hash of the text (e.g. urn:himiko:resource:text:EDCS-00000007/v/3fa9c2e1), so the same text always yields the same URI. It points to its text with prov:specializationOf and to the preceding version with prov:wasRevisionOf. Annotation positions always refer to the text of some version, so older range specifications keep their meaning when the text changes. The current version is the one not referenced by any other version via prov:wasRevisionOf."""@en .
 
-hmkp:Character rdfs:comment "A single character constituting the text. Its URI is UUID-based (urn:himiko:resource:char:<uuid>), providing a stable reference across edits of the text. hmkp:next links to the following character."@en .
+hmkp:Text rdfs:comment """A text corresponding to a single inscription or letter. It keeps the same URI when the reading of the text changes; the text itself (hmkp:textContent) is held by its successive versions (hmkp:TextVersion). The events and entities the text mentions (intrinsic knowledge layer) are linked with hmkp:mentions."""@en .
 
-hmkp:Annotation rdfs:comment "An annotation over a character range [start, end). Kind-specific subclasses (e.g. hmktei:Gap for lacunae, hmktei:Abbr for abbreviations) are defined in the TEI conversion profile (hmktei:) as subclasses of hmkp:Annotation, along with kind-specific detail properties such as the gap reason."@en .
+hmkp:Character rdfs:comment """A character of a text version that carries a description of its own (letter form, per-character certainty of the reading, correspondence to an image region, etc.). Created only when there is such a description, not for every character. Its URI is derived from the text version and the position (<text version>/char/<position>); dcterms:isPartOf points to the version, hmkp:offset gives the position, hmkp:char the character itself. Correspondence to an image region is described by an oa:Annotation targeting this character and a IIIF image region (oa:FragmentSelector, xywh). When the text version changes, the corresponding character of the new version is created and points to the old one with prov:wasDerivedFrom, carrying the descriptions over."""@en .
+
+hmkp:Annotation rdfs:comment """An annotation on a range of a text version. Its target (oa:hasTarget) is an oa:SpecificResource whose oa:hasSource is the text version and whose oa:hasSelector are an oa:TextPositionSelector (oa:start, oa:end) and an oa:TextQuoteSelector (oa:exact). What the range stands for (an entity mention, an event mention, etc.) is given by oa:hasBody. The annotation, its target and selectors receive URIs derived from the annotation URI rather than blank nodes (<annotation>/target, <annotation>/position, <annotation>/quote). Kind-specific subclasses (e.g. hmktei:Gap for lacunae, hmktei:Abbr for abbreviations) are defined in the TEI conversion profile (hmktei:)."""@en .
 
 hmkp:bears rdfs:comment "The Text that a Source (physical medium) bears."@en .
 
-hmkp:firstChar rdfs:comment "Reference to the first Character in the text. Following hmkp:next from here iterates over the entire character stream."@en .
+hmkp:firstChar rdfs:comment """Deprecated: character order is given by positions (hmkp:offset; oa:start / oa:end for annotations). Reference to the first Character in the text. Following hmkp:next from here iterates over the entire character stream."""@en .
 
-hmkp:hasAnnotation rdfs:comment "Reference to an annotation attached to this text."@en .
+hmkp:hasAnnotation rdfs:comment """Reference to an annotation belonging to this text (for convenience of retrieval). Which version the annotation's positions refer to is given by the annotation's target (oa:hasSource)."""@en .
 
-hmkp:next rdfs:comment "The next Character in the character-linked list. Not set on the final character."@en .
+hmkp:next rdfs:comment """Deprecated: character order is given by positions (hmkp:offset). The next Character in the character-linked list. Not set on the final character."""@en .
 
-hmkp:hasRange rdfs:comment """Abstract reference relation indicating that some resource (Annotation, Statement, EntityReference, etc.) refers to a specific Character range in the text. The concrete range boundaries are supplied by sub-properties (hmkp:startChar / hmkp:endChar)."""@en .
+hmkp:hasRange rdfs:comment """Deprecated: use oa:hasTarget with an oa:SpecificResource and its oa:TextPositionSelector / oa:TextQuoteSelector. Abstract reference relation indicating that some resource (Annotation, Statement, EntityReference, etc.) refers to a specific Character range in the text. The concrete range boundaries are supplied by sub-properties (hmkp:startChar / hmkp:endChar)."""@en .
 
-hmkp:startChar rdfs:comment "The Character at the start (offset = start) of the annotation range. Sub-property of hmkp:hasRange."@en .
+hmkp:startChar rdfs:comment """Deprecated: use oa:start of an oa:TextPositionSelector. The Character at the start (offset = start) of the annotation range. Sub-property of hmkp:hasRange."""@en .
 
-hmkp:endChar rdfs:comment "The Character at the end of the annotation range (offset = end - 1). Since end is an exclusive boundary, this points to end-1. Sub-property of hmkp:hasRange."@en .
+hmkp:endChar rdfs:comment """Deprecated: use oa:end (exclusive) of an oa:TextPositionSelector. The Character at the end of the annotation range (offset = end - 1). Since end is an exclusive boundary, this points to end-1. Sub-property of hmkp:hasRange."""@en .
 
-hmkp:mentions rdfs:comment """The Statement (event mention) or EntityReference (entity mention) that this Source refers to as part of its content. This is an abstract relation showing that a source connects, at the physical level, to semantic content (the intrinsic knowledge layer). The specific Character range that a Statement occupies is expressed at the Statement level via hmki:mentions (a multi-valued relation, since a Statement may point to several Characters). EntityReference is included in the range because some entity mentions take part in no Statement (e.g. a community that is merely named in an inscription); such mentions cannot be connected to the source through a Statement. The Character range an EntityReference points to is expressed on the EntityReference side via hmki:hasRange."""@en .
+hmkp:mentions rdfs:comment """The Statement (event mention) or EntityReference (entity mention) that this Text refers to as part of its content. It is the text, not the medium, that mentions, so when one medium bears several texts it remains clear which text makes the mention. The link starts from the Text, whose URI does not change, rather than from a TextVersion, so it survives changes in the reading. The text range on which a Statement or EntityReference is based is expressed by an hmkp:Annotation that targets the range and has the Statement / EntityReference as its oa:hasBody. EntityReference is included in the range because some entity mentions take part in no Statement (e.g. a community that is merely named in an inscription). Up to 1.x the domain was hmkp:Source."""@en .
 
 hmkp:char rdfs:comment "The actual single character that this Character represents."@en .
 
-hmkp:offset rdfs:comment "Zero-based character position within the whole text."@en .
+hmkp:offset rdfs:comment """Zero-based position of this Character in the text of its text version (in Unicode code points)."""@en .
 
-hmkp:uuid rdfs:comment "The UUID string used to construct the Character URI."@en .
+hmkp:uuid rdfs:comment """Deprecated: Character URIs are derived from the text version and position. The UUID string used to construct the Character URI."""@en .
 
-hmkp:textContent rdfs:comment "The concatenated full text. A redundant copy carrying the same content as the hmkp:Character sequence."@en .
+hmkp:textContent rdfs:comment """The text of a text version. Annotation positions (oa:start, oa:end) and character positions (hmkp:offset) are zero-based Unicode code-point positions in this string."""@en .
 
-hmkp:start rdfs:comment "The starting character offset of the annotation range (inclusive)."@en .
+hmkp:start rdfs:comment """Deprecated: use oa:start of an oa:TextPositionSelector. The starting character offset of the annotation range (inclusive)."""@en .
 
-hmkp:end rdfs:comment "The ending character offset of the annotation range (exclusive, Python-slice style)."@en .
+hmkp:end rdfs:comment """Deprecated: use oa:end of an oa:TextPositionSelector. The ending character offset of the annotation range (exclusive, Python-slice style)."""@en .
 
-hmkp:annotatedText rdfs:comment "The textual content of the range that the annotation targets."@en .
+hmkp:annotatedText rdfs:comment """Deprecated: use oa:exact of an oa:TextQuoteSelector. The textual content of the range that the annotation targets."""@en .
+
+hmkp:refersToEntity rdfs:comment """Deprecated: use oa:hasBody. The EntityReference in the intrinsic knowledge layer that the annotation points to."""@en .
 
 hmkp:sourceId rdfs:comment "An external identifier assigned to the source. A generic, database-independent property; the value should carry the prefix of the issuing scheme (e.g. \"EDCS-47400376\" for EDCS, \"HD000001\" for EDH, a Trismegistos ID for papyri). The scheme is inferred from the value prefix or from the project-defined subclass (inscription, letter, etc.)."@en .
 
@@ -73,19 +77,19 @@ hmkp:origPlace rdfs:comment "The find-spot or place of origin of the source. Com
 #  hmki — Intrinsic Knowledge Layer
 #################################################################
 
-hmki:Statement rdfs:comment """The basic unit of an event (occurrence, state, or relation) mentioned in a source. Called MicroKnowledge in the accompanying papers. Not restricted to \"events\": it also covers continuous states and attributes of entities, and continuous relations between entities. A Statement holds its textual evidence by mentioning Characters directly, and takes EntityReferences as its constituents."""@en .
+hmki:Statement rdfs:comment """The basic unit of an event (occurrence, state, or relation) mentioned in a source. Called MicroKnowledge in the accompanying papers. Not restricted to \"events\": it also covers continuous states and attributes of entities, and continuous relations between entities. Its textual evidence is given by an hmkp:Annotation that targets the text range and has the Statement as oa:hasBody; it takes EntityReferences as its constituents."""@en .
 
 hmki:EntityReference rdfs:comment """An individual mention of a person, place, organisation, and so on in a source. Not the cross-source universal entity itself (hmke:Entity) but a single, source-bound mention. Records the surface form in the source and the role the mention plays within the source (hmki:hasRole)."""@en .
 
-hmki:mentions rdfs:comment """The Characters (text range) in the source that this Statement points to. A Statement can mention multiple Characters at once, allowing event mentions that span several non-contiguous locations in the text."""@en .
+hmki:mentions rdfs:comment """Deprecated: textual evidence is given by an hmkp:Annotation that targets the range and has the Statement as oa:hasBody. The Characters (text range) in the source that this Statement points to. A Statement can mention multiple Characters at once, allowing event mentions that span several non-contiguous locations in the text."""@en .
 
 hmki:references rdfs:comment "Reference to an EntityReference that constitutes this Statement. A single Statement may reference multiple EntityReferences."@en .
 
-hmki:hasRange rdfs:comment """The Character range in the source that this EntityReference points to, giving each entity mention a Character-level textual foothold. Finer-grained boundaries (start / end) are provided by the sub-properties hmki:startChar / hmki:endChar."""@en .
+hmki:hasRange rdfs:comment """Deprecated: the text position is given by an hmkp:Annotation that targets the range and has the EntityReference as oa:hasBody. The Character range in the source that this EntityReference points to, giving each entity mention a Character-level textual foothold. Finer-grained boundaries (start / end) are provided by the sub-properties hmki:startChar / hmki:endChar."""@en .
 
-hmki:startChar rdfs:comment "The first Character of the range that the EntityReference points to. Sub-property of hmki:hasRange."@en .
+hmki:startChar rdfs:comment """Deprecated: use oa:start of the annotation's oa:TextPositionSelector. The first Character of the range that the EntityReference points to. Sub-property of hmki:hasRange."""@en .
 
-hmki:endChar rdfs:comment "The last Character of the range that the EntityReference points to. Sub-property of hmki:hasRange."@en .
+hmki:endChar rdfs:comment """Deprecated: use oa:end of the annotation's oa:TextPositionSelector. The last Character of the range that the EntityReference points to. Sub-property of hmki:hasRange."""@en .
 
 hmki:hasRole rdfs:comment "The role played by this in-source mention (e.g. benefactor, beneficiary, witness). Corresponds to fpo:hasRole in the FPO ontology."@en .
 
@@ -101,7 +105,7 @@ hmki:precedes rdfs:comment "Indicates that this Statement chronologically preced
 
 hmki:causedBy rdfs:comment "Indicates that this Statement was caused by another Statement."@en .
 
-hmki:mentionedBefore rdfs:comment """Indicates that this Statement is mentioned before another Statement within the same text (not necessarily immediately before). Independent of chronological ordering (hmki:precedes): the order of mention need not match the order of events. When Statements are linked to Characters via hmki:mentions, the order derived from the character sequence (hmkp:next) takes precedence; this property is used to record the order of mention directly when character-level evidence is lacking."""@en .
+hmki:mentionedBefore rdfs:comment """Indicates that this Statement is mentioned before another Statement within the same text (not necessarily immediately before). Independent of chronological ordering (hmki:precedes): the order of mention need not match the order of events. When Statements are linked to text ranges by annotations, the order derived from the range positions (oa:start) takes precedence; this property is used to record the order of mention directly when textual evidence is lacking."""@en .
 
 hmki:surfaceForm rdfs:comment "The form of the EntityReference as it appears in the source (verbatim spelling). Records variant forms and abbreviated forms as-is."@en .
 

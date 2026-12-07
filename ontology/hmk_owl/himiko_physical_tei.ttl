@@ -11,12 +11,12 @@
 #################################################################
 
 <urn:himiko:ontology:physical:tei> a owl:Ontology ;
-    dcterms:title "HIMIKO Physical Layer — TEI Conversion Profile"@en ;
-    dcterms:title "HIMIKO 史料物理層 — TEI 変換プロファイル"@ja ;
-    dcterms:description """HIMIKO 史料物理層 (urn:himiko:ontology:physical) の付属プロファイル。
+    dcterms:title "HIMIKO Textual Layer — TEI Conversion Profile"@en ;
+    dcterms:title "HIMIKO 史料テキスト層 — TEI 変換プロファイル"@ja ;
+    dcterms:description """HIMIKO 史料テキスト層 (urn:himiko:ontology:physical、旧称「史料物理層」) の付属プロファイル。
 TEI/EDCS の要素・属性に由来する、アノテーションの細目プロパティを定義する。
 これらは特定の入力フォーマット (TEI Guidelines) の語彙に対応するものであり、
-史料種別に依存しない抽象的枠組みである物理層コアからは意図的に分離してある。
+史料種別に依存しない抽象的枠組みであるテキスト層コアからは意図的に分離してある。
 各プロパティは hmkp:Annotation を domain とし、対応する TEI の要素・属性を
 rdfs:seeAlso で示す。値そのものは元 TEI の属性値をそのまま保持する。"""@ja ;
     dcterms:creator "HIMIKO project" ;

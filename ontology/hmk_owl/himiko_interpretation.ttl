@@ -20,7 +20,7 @@
     dcterms:title "HIMIKO Interpretation Act Layer (解釈行為層)"@en ;
     dcterms:title "HIMIKO 解釈行為層"@ja ;
     dcterms:description """HIMIKO (Historical Micro Knowledge and Ontology) の解釈行為層。
-三層 (史料物理層・史料内在知識層・外在知識層) すべてのデータ生成に介在する研究者の「解釈」を
+三層 (史料テキスト層・史料内在知識層・外在知識層) すべてのデータ生成に介在する研究者の「解釈」を
 独立したリソースとして実体化し、生成コンテキスト (主体・時間) と解釈相互の関係 (支持・批判・修正) を記述する。
 Annotation・Statement・EntityInContext などは prov:wasGeneratedBy によって InterpretationAct を参照する。
 基本的な解釈行為記述モデルは HiCO (Historical Context Ontology) を踏襲する。
