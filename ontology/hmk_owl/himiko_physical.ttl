@@ -39,9 +39,13 @@ IIIF の画像アノテーションと同じ形で、テキストの範囲と画
 oa:TextQuoteSelector (oa:exact)、範囲が指すものが oa:hasBody である。
 
 TEI/EDCS など特定フォーマット由来の細目 (アノテーション種別・欠損理由・単位など) は、
-本コアには含めず TEI 変換プロファイル (urn:himiko:ontology:physical:tei, hmktei:) に分離する。"""@ja ;
+本コアには含めず TEI 変換プロファイル (urn:himiko:ontology:physical:tei, hmktei:) に分離する。
+
+2.1.0 では、oa:Annotation の下位クラスとしていた hmkp:Annotation を削除し、アノテーションには
+oa:Annotation をそのまま用いることにした。hmkp:Annotation は oa:Annotation に何も付け加えていなかったためである。
+テキストの範囲を対象とするアノテーションであることは、その対象 (oa:hasSource が版を指すこと) から分かる。"""@ja ;
     dcterms:creator "HIMIKO project" ;
-    owl:versionInfo "2.0.0" .
+    owl:versionInfo "2.1.0" .
 
 #################################################################
 #    Classes
@@ -70,16 +74,6 @@ hmkp:TextVersion a owl:Class ;
 現在の版は、他のいかなる版からも prov:wasRevisionOf で参照されていない版である。"""@ja ;
     rdfs:subClassOf prov:Entity .
 
-hmkp:Annotation a owl:Class ;
-    rdfs:label "Annotation"@en , "アノテーション"@ja ;
-    rdfs:comment """テキストの版の上の範囲に対する注釈。対象は oa:hasTarget で oa:SpecificResource を指し、
-その oa:hasSource にテキストの版を、oa:hasSelector に oa:TextPositionSelector (oa:start, oa:end) と
-oa:TextQuoteSelector (oa:exact) を置く。範囲が何を指すか (エンティティ言及、イベント言及など) は oa:hasBody で示す。
-アノテーション・対象・指定には空白ノードではなく、アノテーションの URI から決まる URI を与える
-(<annotation>/target, <annotation>/position, <annotation>/quote)。
-種別ごとの下位クラス (欠損 hmktei:Gap、略号 hmktei:Abbr など) は TEI 変換プロファイル (hmktei:) 側で定義する。"""@ja ;
-    rdfs:subClassOf oa:Annotation .
-
 hmkp:Character a owl:Class ;
     rdfs:label "Character"@en , "文字"@ja ;
     rdfs:comment """テキストの版を構成する 1 文字のうち、その文字そのものに記述が付くもの
@@ -95,9 +89,15 @@ hmkp:offset で位置を、hmkp:char で文字そのものを示す。
 
 hmkp:hasAnnotation a owl:ObjectProperty ;
     rdfs:label "has annotation"@en , "アノテーションを持つ"@ja ;
-    rdfs:comment "テキストに属するアノテーションへの参照 (検索の便宜のため)。アノテーションの範囲がどの版の上の位置かは、アノテーションの対象 (oa:hasSource) が示す。"@ja ;
+    rdfs:comment """テキストに属するアノテーション (oa:Annotation) への参照 (検索の便宜のため)。
+アノテーションの対象は oa:hasTarget で oa:SpecificResource を指し、その oa:hasSource にテキストの版を、
+oa:hasSelector に oa:TextPositionSelector (oa:start, oa:end) と oa:TextQuoteSelector (oa:exact) を置く。
+範囲が何を指すか (エンティティ言及、イベント言及など) は oa:hasBody で示す。
+アノテーション・対象・指定には空白ノードではなく、アノテーションの URI から決まる URI を与える
+(<annotation>/target, <annotation>/position, <annotation>/quote)。
+アノテーションの範囲がどの版の上の位置かは、アノテーションの対象 (oa:hasSource) が示す。"""@ja ;
     rdfs:domain hmkp:Text ;
-    rdfs:range hmkp:Annotation .
+    rdfs:range oa:Annotation .
 
 hmkp:bears a owl:ObjectProperty ;
     rdfs:label "bears (source → text)"@en , "テキストを担う"@ja ;
@@ -112,7 +112,7 @@ hmkp:mentions a owl:ObjectProperty ;
 1 つの媒体が複数のテキストを担う場合にも、どのテキストの言及かが区別される。
 版 (TextVersion) ではなく URI の変わらない Text から結ぶので、本文の読みが改まってもこの接続は保たれる。
 Statement や EntityReference がテキストのどの範囲に基づくかは、その範囲を対象とし、
-Statement / EntityReference を oa:hasBody とする hmkp:Annotation で表現する。
+Statement / EntityReference を oa:hasBody とする oa:Annotation で表現する。
 range に EntityReference を含めるのは、いかなる Statement にも参加しないエンティティ言及
 (例: 碑文中で単に名を挙げられるだけの共同体) が存在するためである。
 1.x では domain を hmkp:Source としていた。"""@ja ;

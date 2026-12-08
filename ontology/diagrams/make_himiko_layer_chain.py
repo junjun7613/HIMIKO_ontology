@@ -1,4 +1,4 @@
-"""HIMIKO: テキスト層から解釈層までのつながりのモデル概念図 (テキスト層 2.0.0 / 内在知識層 0.4.0)。
+"""HIMIKO: テキスト層から解釈層までのつながりのモデル概念図 (テキスト層 2.1.0 / 内在知識層 0.5.0)。
 
 出力: himiko_layer_chain.png (同じフォルダ)
 """
@@ -64,7 +64,7 @@ def B(b):  return (b["x"], b["y"] - b["h"] / 2)
 
 ax.text(0.1, 10.6, "HIMIKO：史料のテキストから解釈行為までのつながり", fontsize=15, weight="bold",
         color=INK, va="center")
-ax.text(0.1, 10.22, "史料テキスト層 2.0.0（旧称：史料物理層。接頭辞 hmkp: は不変）／ 内在知識層 0.4.0 ／ 解釈層 0.3.0。太字の黒矢印は HIMIKO の語彙、灰色の矢印は既存の語彙"
+ax.text(0.1, 10.22, "史料テキスト層 2.1.0（旧称：史料物理層。接頭辞 hmkp: は不変）／ 内在知識層 0.5.0 ／ 解釈層 0.4.0。太字の黒矢印は HIMIKO の語彙、灰色の矢印は既存の語彙"
         "（W3C Web Annotation の oa:、PROV-O の prov:、HiCO の hico:）。\n破線の箱は記述があるときだけ作るリソース。",
         fontsize=8.8, color=GREY, va="center")
 
@@ -86,7 +86,7 @@ reg = box(1.15, 3.5, 1.95, 0.72, "IIIF 画像の領域", "phys", "oa:FragmentSel
 tgt = box(4.05, 4.75, 2.0, 0.8, "oa:SpecificResource", "phys", "<annotation>/target", tsize=9.6)
 pos = box(3.3, 3.5, 2.05, 0.72, "oa:TextPositionSelector", "phys", None, ["oa:start, oa:end"], tsize=8.6)
 quo = box(5.5, 3.5, 2.05, 0.72, "oa:TextQuoteSelector", "phys", None, ["oa:exact"], tsize=8.6)
-ann = box(6.75, 4.75, 1.8, 0.8, "hmkp:Annotation", "phys", "oa:Annotation の下位クラス", tsize=9.6)
+ann = box(6.75, 4.75, 1.8, 0.8, "oa:Annotation", "phys", "版の本文の範囲への注釈", tsize=9.6)
 
 edge(R(src), L(txt), "hmkp:bears", INK, ly=8.37)
 edge(T(ver), B(txt), "prov:specializationOf", EXT, lx=4.05, ly=7.4)

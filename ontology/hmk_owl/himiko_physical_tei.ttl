@@ -1,5 +1,6 @@
 @prefix hmktei: <urn:himiko:ontology:physical:tei:> .
 @prefix hmkp:   <urn:himiko:ontology:physical:> .
+@prefix oa:     <http://www.w3.org/ns/oa#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:    <http://www.w3.org/2002/07/owl#> .
@@ -17,72 +18,73 @@
 TEI/EDCS の要素・属性に由来する、アノテーションの細目プロパティを定義する。
 これらは特定の入力フォーマット (TEI Guidelines) の語彙に対応するものであり、
 史料種別に依存しない抽象的枠組みであるテキスト層コアからは意図的に分離してある。
-各プロパティは hmkp:Annotation を domain とし、対応する TEI の要素・属性を
-rdfs:seeAlso で示す。値そのものは元 TEI の属性値をそのまま保持する。"""@ja ;
+各プロパティは oa:Annotation を domain とし、対応する TEI の要素・属性を
+rdfs:seeAlso で示す。値そのものは元 TEI の属性値をそのまま保持する。
+0.2.0 で、種別のクラスの上位クラスと各プロパティの domain を、削除された hmkp:Annotation から oa:Annotation に改めた。"""@ja ;
     dcterms:creator "HIMIKO project" ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionInfo "0.2.0" ;
     owl:imports <urn:himiko:ontology:physical> ;
     rdfs:seeAlso <http://www.tei-c.org/ns/1.0> .
 
 #################################################################
-#    Classes  —  アノテーション種別 (hmkp:Annotation のサブクラス)
+#    Classes  —  アノテーション種別 (oa:Annotation のサブクラス)
 #################################################################
 #
-#  TEI の各要素に対応するアノテーション種別を、hmkp:Annotation の下位クラスとして
-#  定義する。データ側では各アノテーションに `a hmkp:Annotation, hmktei:Gap` のように
+#  TEI の各要素に対応するアノテーション種別を、oa:Annotation の下位クラスとして
+#  定義する。データ側では各アノテーションに `a oa:Annotation, hmktei:Gap` のように
 #  コア型と種別型の双方を付与する (無推論エンドポイントでも両クエリが成立するため)。
 #  移行期は互換のため hmktei:kind (文字列) も併記されるが、正準は本サブクラス階層。
 
 hmktei:Line a owl:Class ;
-    rdfs:subClassOf hmkp:Annotation ;
+    rdfs:subClassOf oa:Annotation ;
     rdfs:label "Line"@en , "行"@ja ;
     rdfs:comment "行の開始を示す構造マーカー (TEI <lb>)。テキストスパンではなく行頭位置を表し、hmktei:n に行番号を持つ。"@ja ;
     rdfs:seeAlso <http://www.tei-c.org/ns/1.0#lb> .
 
 hmktei:Expan a owl:Class ;
-    rdfs:subClassOf hmkp:Annotation ;
+    rdfs:subClassOf oa:Annotation ;
     rdfs:label "Expansion"@en , "略語展開"@ja ;
     rdfs:comment "略号とその展開の全体 (TEI <expan>)。内側に略号形 (abbr) と補われた文字 (ex) を含む。"@ja ;
     rdfs:seeAlso <http://www.tei-c.org/ns/1.0#expan> .
 
 hmktei:Abbr a owl:Class ;
-    rdfs:subClassOf hmkp:Annotation ;
+    rdfs:subClassOf oa:Annotation ;
     rdfs:label "Abbreviation"@en , "略号形"@ja ;
     rdfs:comment "実際に刻まれた略号形 (TEI <abbr>)。"@ja ;
     rdfs:seeAlso <http://www.tei-c.org/ns/1.0#abbr> .
 
 hmktei:Ex a owl:Class ;
-    rdfs:subClassOf hmkp:Annotation ;
+    rdfs:subClassOf oa:Annotation ;
     rdfs:label "Expansion characters"@en , "補われた展開文字"@ja ;
     rdfs:comment "略号を展開する際に編者が補った文字 (TEI <ex>)。"@ja ;
     rdfs:seeAlso <http://www.tei-c.org/ns/1.0#ex> .
 
 hmktei:Supplied a owl:Class ;
-    rdfs:subClassOf hmkp:Annotation ;
+    rdfs:subClassOf oa:Annotation ;
     rdfs:label "Supplied"@en , "補完"@ja ;
     rdfs:comment "原文で失われ編者が補った文字 (TEI <supplied>)。hmktei:reason に補完理由を持つ。"@ja ;
     rdfs:seeAlso <http://www.tei-c.org/ns/1.0#supplied> .
 
 hmktei:Gap a owl:Class ;
-    rdfs:subClassOf hmkp:Annotation ;
+    rdfs:subClassOf oa:Annotation ;
     rdfs:label "Gap"@en , "欠損"@ja ;
     rdfs:comment "判読不能または失われた箇所 (TEI <gap>)。hmktei:reason / extent / quantity / unit を持ちうる。"@ja ;
     rdfs:seeAlso <http://www.tei-c.org/ns/1.0#gap> .
 
 hmktei:Choice a owl:Class ;
-    rdfs:subClassOf hmkp:Annotation ;
+    rdfs:subClassOf oa:Annotation ;
     rdfs:label "Choice"@en , "訂正"@ja ;
     rdfs:comment "原文の読み (sic) と編者の訂正 (corr) の対 (TEI <choice>)。本文には corr を採り、元の読みを hmktei:sic に記録する。"@ja ;
     rdfs:seeAlso <http://www.tei-c.org/ns/1.0#choice> .
 
 hmktei:Surplus a owl:Class ;
-    rdfs:subClassOf hmkp:Annotation ;
+    rdfs:subClassOf oa:Annotation ;
     rdfs:label "Surplus"@en , "余剰"@ja ;
     rdfs:comment "刻まれているが削除すべき余分な文字 (TEI <surplus>)。"@ja ;
     rdfs:seeAlso <http://www.tei-c.org/ns/1.0#surplus> .
 
 hmktei:Del a owl:Class ;
-    rdfs:subClassOf hmkp:Annotation ;
+    rdfs:subClassOf oa:Annotation ;
     rdfs:label "Deletion"@en , "削除"@ja ;
     rdfs:comment "古代に削除された文字 (TEI <del>)。"@ja ;
     rdfs:seeAlso <http://www.tei-c.org/ns/1.0#del> .
@@ -90,19 +92,19 @@ hmktei:Del a owl:Class ;
 # 以下は書簡 (letter) TEI 由来の構造ブロック。EDCS 碑文には現れないが将来用に予約定義する。
 
 hmktei:Seg a owl:Class ;
-    rdfs:subClassOf hmkp:Annotation ;
+    rdfs:subClassOf oa:Annotation ;
     rdfs:label "Segment"@en , "セグメント"@ja ;
     rdfs:comment "任意の意味的・構造的テキスト区分 (TEI <seg>)。主に書簡で用いる。"@ja ;
     rdfs:seeAlso <http://www.tei-c.org/ns/1.0#seg> .
 
 hmktei:Opener a owl:Class ;
-    rdfs:subClassOf hmkp:Annotation ;
+    rdfs:subClassOf oa:Annotation ;
     rdfs:label "Opener"@en , "冒頭部"@ja ;
     rdfs:comment "書簡の冒頭挨拶ブロック (TEI <opener>)。"@ja ;
     rdfs:seeAlso <http://www.tei-c.org/ns/1.0#opener> .
 
 hmktei:Closer a owl:Class ;
-    rdfs:subClassOf hmkp:Annotation ;
+    rdfs:subClassOf oa:Annotation ;
     rdfs:label "Closer"@en , "結尾部"@ja ;
     rdfs:comment "書簡の結尾挨拶ブロック (TEI <closer>)。"@ja ;
     rdfs:seeAlso <http://www.tei-c.org/ns/1.0#closer> .
@@ -120,7 +122,7 @@ hmktei:kind a owl:DatatypeProperty , owl:FunctionalProperty ;
 line, expan / abbr / ex, supplied, gap, choice, surplus, del,
 seg / opener / closer。対応する下位クラスは同名 (先頭大文字) の hmktei: クラス。"""@ja ;
     owl:deprecated true ;
-    rdfs:domain hmkp:Annotation ;
+    rdfs:domain oa:Annotation ;
     rdfs:range xsd:string ;
     rdfs:seeAlso <http://www.tei-c.org/ns/1.0> .
 

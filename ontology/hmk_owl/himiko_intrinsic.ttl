@@ -21,7 +21,7 @@
 Statement (イベント言及) として表現し、その構成要素となる人物・場所・組織などを
 EntityReference (史料中での個別の言及) として記述する。
 Statement と EntityReference がテキストのどの範囲に基づくかは、史料テキスト層のアノテーション
-(hmkp:Annotation) で表す。テキストの版の上の範囲を対象 (oa:hasTarget) とし、
+(oa:Annotation) で表す。テキストの版の上の範囲を対象 (oa:hasTarget) とし、
 Statement / EntityReference を oa:hasBody とするアノテーションである。
 EntityReference は史料横断的な普遍的実体ではなく、あくまでその史料における一回的な言及である。
 0.5.0 で、文字ごとのノード (hmkp:Character) を直接指していた語 (Statement からの hmki:mentions、
@@ -41,7 +41,7 @@ hmki:Statement a owl:Class ;
 論文中では MicroKnowledge とも呼ばれる。「出来事」に限定されず、エンティティに付随する
 継続的な状態・属性やエンティティ間の継続的な関係性も含む。
 Statement 同士は時系列・因果などの意味的関係性によって再帰的に接続されうる。
-テキスト上の根拠は、その範囲を対象とし、この Statement を oa:hasBody とする hmkp:Annotation で示す。
+テキスト上の根拠は、その範囲を対象とし、この Statement を oa:hasBody とする oa:Annotation で示す。
 複数箇所にまたがるイベント言及は、複数のアノテーション (または複数の対象を持つアノテーション) で表す。
 InterpretationUpdateAct によって更新された Statement は新しい URI を持つ別インスタンスとして生成され、
 prov:wasRevisionOf によって前バージョンの Statement を参照する。
@@ -53,7 +53,7 @@ hmki:EntityReference a owl:Class ;
     rdfs:comment """史料中における人物・場所・組織などへの個別の言及。
 史料横断的で普遍的な実体そのもの (hmke:Entity) ではなく、あくまでその史料における一回的な言及として記述される。
 史料上での表記や、史料内での役割 (hmki:hasRole) など、史料固有の情報を保持する。
-テキスト上の位置は、その範囲を対象とし、この EntityReference を oa:hasBody とする hmkp:Annotation で示す。"""@ja .
+テキスト上の位置は、その範囲を対象とし、この EntityReference を oa:hasBody とする oa:Annotation で示す。"""@ja .
 
 #################################################################
 #    Object Properties  —  Statement
