@@ -43,9 +43,14 @@ TEI/EDCS など特定フォーマット由来の細目 (アノテーション種
 
 2.1.0 では、oa:Annotation の下位クラスとしていた hmkp:Annotation を削除し、アノテーションには
 oa:Annotation をそのまま用いることにした。hmkp:Annotation は oa:Annotation に何も付け加えていなかったためである。
-テキストの範囲を対象とするアノテーションであることは、その対象 (oa:hasSource が版を指すこと) から分かる。"""@ja ;
+テキストの範囲を対象とするアノテーションであることは、その対象 (oa:hasSource が版を指すこと) から分かる。
+
+2.2.0 では、アノテーションの用途を Web Annotation の oa:motivatedBy で書き分けることにした。
+校訂やテキスト構造 (行・省略の展開・欠損・補いなど) のアノテーションは oa:describing、
+範囲をイベント言及・エンティティ言及 (oa:hasBody) に結ぶアノテーションは oa:identifying、
+文字と画像の領域の対応は oa:linking とする。"""@ja ;
     dcterms:creator "HIMIKO project" ;
-    owl:versionInfo "2.1.0" .
+    owl:versionInfo "2.2.0" .
 
 #################################################################
 #    Classes
@@ -80,7 +85,7 @@ hmkp:Character a owl:Class ;
 (字形、文字ごとの読みの確かさ、画像上の領域との対応など)。すべての文字に作るのではなく、記述があるときにだけ作る。
 URI はテキストの版と位置から決まる (<テキストの版>/char/<位置>)。dcterms:isPartOf で版を、
 hmkp:offset で位置を、hmkp:char で文字そのものを示す。
-画像上の領域との対応は、この文字と IIIF の画像の領域 (oa:FragmentSelector, xywh) を対象とする oa:Annotation で記述する。
+画像上の領域との対応は、この文字と IIIF の画像の領域 (oa:FragmentSelector, xywh) を対象とする oa:Annotation (oa:motivatedBy oa:linking) で記述する。
 テキストの版が改まったときは、新しい版の対応する文字を作り、prov:wasDerivedFrom で旧版の文字を指して記述を引き継ぐ。"""@ja .
 
 #################################################################
@@ -93,6 +98,7 @@ hmkp:hasAnnotation a owl:ObjectProperty ;
 アノテーションの対象は oa:hasTarget で oa:SpecificResource を指し、その oa:hasSource にテキストの版を、
 oa:hasSelector に oa:TextPositionSelector (oa:start, oa:end) と oa:TextQuoteSelector (oa:exact) を置く。
 範囲が何を指すか (エンティティ言及、イベント言及など) は oa:hasBody で示す。
+用途は oa:motivatedBy で示す: 校訂・テキスト構造は oa:describing、言及への紐付けは oa:identifying。
 アノテーション・対象・指定には空白ノードではなく、アノテーションの URI から決まる URI を与える
 (<annotation>/target, <annotation>/position, <annotation>/quote)。
 アノテーションの範囲がどの版の上の位置かは、アノテーションの対象 (oa:hasSource) が示す。"""@ja ;
