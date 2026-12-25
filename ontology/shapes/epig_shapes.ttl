@@ -1,0 +1,160 @@
+@prefix epigsh: <https://epigratlas.com/shapes#> .
+@prefix epig:   <https://epigratlas.com/ontology#> .
+@prefix hmkp:   <urn:himiko:ontology:physical:> .
+@prefix hmki:   <urn:himiko:ontology:intrinsic:> .
+@prefix hmkia:  <urn:himiko:ontology:interpretation:> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+
+# epig データの SHACL shapes。
+# 対象は、inscription_llm が出力する TriG 1 ファイルの全名前付きグラフの和に、
+# オントロジーの rdfs:subClassOf と rdf:type を加えたもの。
+# sh:Violation は構造の誤り、sh:Warning は人が確認すべき値。
+# atag の TextVersion と entity_in_context の実体は別データにあるので、型は検査しない。
+
+<https://epigratlas.com/shapes> a owl:Ontology ;
+    rdfs:label "epig SHACL shapes"@en ;
+    sh:declare [ sh:prefix "epig" ; sh:namespace "https://epigratlas.com/ontology#"^^xsd:anyURI ] ,
+               [ sh:prefix "prov" ; sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ] .
+
+#### 史料とテキスト ####
+
+epigsh:Inscription a sh:NodeShape ;
+    sh:targetClass epig:Inscription ;
+    sh:property [ sh:path epig:edcsId ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^EDCS-[0-9]+$" ;
+        sh:message "碑文は EDCS-数字 の形の edcsId をちょうど一つ持つ" ] ;
+    sh:property [ sh:path hmkp:bears ; sh:minCount 1 ; sh:maxCount 1 ; sh:class hmkp:Text ;
+        sh:message "碑文は hmkp:Text をちょうど一つ担う" ] ;
+    sh:property [ sh:path epig:datingFrom ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+        sh:message "datingFrom は整数で高々一つ" ] ;
+    sh:property [ sh:path epig:datingTo ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+        sh:message "datingTo は整数で高々一つ" ] ;
+    sh:property [ sh:path epig:datingFrom ; sh:lessThanOrEquals epig:datingTo ;
+        sh:message "datingFrom は datingTo 以下" ] .
+
+# TextVersion の型は atag 側にあるので、hmkp:isReadingOf を持つことで確かめる。
+epigsh:MentionSource a sh:NodeShape ;
+    sh:targetSubjectsOf hmkp:mentions ;
+    sh:property [ sh:path hmkp:isReadingOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class hmkp:Text ;
+        sh:message "hmkp:mentions の主語は、Text の読みである TextVersion" ] .
+
+#### 言及 ####
+
+epigsh:EntityReference a sh:NodeShape ;
+    sh:targetClass hmki:EntityReference ;
+    sh:property [ sh:path hmki:surfaceForm ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "言及は surfaceForm をちょうど一つ持つ" ] ;
+    sh:property epigsh:generatedByOneAct .
+
+# 置き換えた旧値 (history グラフの prov:Entity) は対象にしない
+epigsh:AgeAtDeath a sh:NodeShape ;
+    sh:targetClass epig:PersonReference ;
+    sh:property [ sh:path epig:ageAtDeath ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ;
+        sh:message "享年は 0 以上の整数で高々一つ" ] ;
+    sh:property [ sh:path epig:ageAtDeath ; sh:maxInclusive 120 ; sh:severity sh:Warning ;
+        sh:message "享年が 120 を超える（欠損記号を数字に読んでいないか確認）" ] .
+
+epigsh:ReferenceTarget a sh:NodeShape ;
+    sh:targetObjectsOf hmki:references ;
+    sh:class hmki:EntityReference ;
+    sh:message "hmki:references の先の言及が存在しない" .
+
+#### 言明 ####
+
+epigsh:Statement a sh:NodeShape ;
+    sh:targetClass epig:CareerStatement , epig:BenefactionStatement ,
+                   epig:RelationshipStatement , epig:SocialStatusStatement ;
+    sh:property epigsh:generatedByOneAct .
+
+epigsh:CareerStatement a sh:NodeShape ;
+    sh:targetClass epig:CareerStatement ;
+    sh:property [ sh:path epig:subject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class epig:PersonReference ;
+        sh:message "経歴の subject は、存在する人物言及ちょうど一つ" ] ;
+    sh:property [ sh:path epig:order ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+        sh:message "order は整数で高々一つ" ] ;
+    sh:property [ sh:path epig:positionType ; sh:class epig:PositionType ;
+        sh:message "positionType は定義済みの PositionType" ] ;
+    sh:property [ sh:path epig:positionCanonical ; sh:maxCount 1 ; sh:class epig:Position ;
+        sh:message "positionCanonical は定義済みの Position で高々一つ" ] ;
+    sh:property [ sh:path epig:positionTier ; sh:maxCount 1 ; sh:class epig:PositionTier ;
+        sh:message "positionTier は定義済みの PositionTier で高々一つ" ] .
+
+# epig:careerMentionedBefore の注記にある、OWL では表現できない制約。
+epigsh:CareerMentionedBefore a sh:NodeShape ;
+    sh:targetSubjectsOf epig:careerMentionedBefore ;
+    sh:sparql [ sh:prefixes <https://epigratlas.com/shapes> ;
+        sh:message "careerMentionedBefore は同じ subject を持つ経歴だけを結ぶ" ;
+        sh:select """SELECT $this ?value WHERE {
+            $this epig:careerMentionedBefore ?value .
+            FILTER NOT EXISTS { $this epig:subject ?p . ?value epig:subject ?p } }""" ] ;
+    sh:sparql [ sh:prefixes <https://epigratlas.com/shapes> ;
+        sh:message "careerMentionedBefore は order の小さい方から大きい方へ結ぶ" ;
+        sh:select """SELECT $this ?value WHERE {
+            $this epig:careerMentionedBefore ?value ; epig:order ?a .
+            ?value epig:order ?b . FILTER (?a >= ?b) }""" ] .
+
+epigsh:RelationshipStatement a sh:NodeShape ;
+    sh:targetClass epig:RelationshipStatement ;
+    sh:property [ sh:path epig:source ; sh:minCount 1 ; sh:maxCount 1 ; sh:class hmki:EntityReference ;
+        sh:message "関係の source は、存在する言及ちょうど一つ" ] ;
+    sh:property [ sh:path epig:target ; sh:maxCount 1 ; sh:class hmki:EntityReference ;
+        sh:message "関係の target は、存在する言及で高々一つ" ] ;
+    # 共同体の奉献では、相手が人物でない (神殿など) ことがあり、target を省ける
+    sh:or ( [ sh:path epig:target ; sh:minCount 1 ]
+            [ sh:path epig:source ; sh:class epig:CommunityReference ] ) ;
+    sh:message "target を省けるのは、source が共同体のときだけ" .
+
+epigsh:BenefactionStatement a sh:NodeShape ;
+    sh:targetClass epig:BenefactionStatement ;
+    sh:property [ sh:path epig:agent ; sh:class hmki:EntityReference ;
+        sh:message "恵与の agent は、存在する言及" ] ;
+    sh:property [ sh:path epig:recipient ; sh:class hmki:EntityReference ;
+        sh:message "恵与の recipient は、存在する言及" ] ;
+    sh:property [ sh:path epig:fundingType ; sh:class epig:FundingType ;
+        sh:message "fundingType は定義済みの FundingType" ] .
+
+epigsh:ObjectCategory a sh:NodeShape ;
+    sh:targetSubjectsOf epig:objectCategory ;
+    sh:property [ sh:path epig:objectCategory ; sh:maxCount 1 ; sh:class epig:ObjectCategory ;
+        sh:message "objectCategory は定義済みの ObjectCategory で高々一つ" ] .
+
+# epig_ontology.ttl の定義域をそのまま写したもの。
+epigsh:ObjectTextDomain a sh:NodeShape ;
+    sh:targetSubjectsOf epig:objectText , epig:objectType ;
+    sh:or ( [ sh:class epig:BenefactionStatement ] [ sh:class epig:BenefactionObjectStatement ] ) ;
+    sh:message "objectText / objectType の定義域は BenefactionStatement か BenefactionObjectStatement" .
+
+epigsh:SocialStatusStatement a sh:NodeShape ;
+    sh:targetClass epig:SocialStatusStatement ;
+    sh:property [ sh:path epig:socialStatusCategory ; sh:minCount 1 ; sh:maxCount 1 ; sh:class epig:SocialStatus ;
+        sh:message "socialStatusCategory は定義済みの SocialStatus ちょうど一つ" ] ;
+    sh:property [ sh:path [ sh:inversePath epig:hasSocialStatusStatement ] ; sh:minCount 1 ;
+        sh:message "社会的地位の言明は人物言及から指される" ] .
+
+#### 来歴 ####
+
+epigsh:generatedByOneAct a sh:PropertyShape ;
+    sh:path prov:wasGeneratedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class hmkia:InterpretationAct ;
+    sh:message "wasGeneratedBy は、存在する解釈行為ちょうど一つ" .
+
+epigsh:Revision a sh:NodeShape ;
+    sh:targetSubjectsOf prov:wasRevisionOf ;
+    sh:property [ sh:path prov:wasRevisionOf ; sh:maxCount 1 ;
+        sh:message "前の版は高々一つ" ] ;
+    sh:sparql [ sh:prefixes <https://epigratlas.com/shapes> ;
+        sh:message "前の版が存在し、同じ型である" ;
+        sh:select """SELECT $this ?value WHERE {
+            $this prov:wasRevisionOf ?value .
+            FILTER NOT EXISTS { $this a ?t . ?value a ?t } }""" ] .
+
+epigsh:InterpretationAct a sh:NodeShape ;
+    sh:targetClass hmkia:InterpretationAct ;
+    sh:property [ sh:path prov:startedAtTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+        sh:message "解釈行為は startedAtTime (xsd:dateTime) をちょうど一つ持つ" ] ;
+    sh:property [ sh:path epig:activityType ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "解釈行為は activityType をちょうど一つ持つ" ] ;
+    sh:property [ sh:path hmkia:revises ; sh:class hmkia:InterpretationAct ;
+        sh:message "hmkia:revises の先の解釈行為が存在しない" ] .
