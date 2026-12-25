@@ -804,7 +804,7 @@ def build_html(g: Graph) -> str:
       <div class="meta-block">
         <dl>
           <dt>{bi("オントロジーIRI", "Ontology IRI")}</dt><dd><code>urn:himiko:ontology</code></dd>
-          <dt>{bi("バージョン", "Version")}</dt><dd>0.2 (2026-07-12)</dd>
+          <dt>{bi("バージョン", "Version")}</dt><dd>0.3 (2026-12-25)</dd>
           <dt>{bi("作成者", "Creator")}</dt><dd>HIMIKO project</dd>
           <dt>{bi("レイヤ", "Layers")}</dt><dd>hmkp (Textual) · hmki (Intrinsic) · hmke (Extrinsic) · hmkia (Interpretation)</dd>
         </dl>

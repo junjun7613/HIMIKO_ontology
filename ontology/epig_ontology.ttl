@@ -27,7 +27,7 @@
     dcterms:description """ローマ碑文 (EDCS) から LLM で抽出した人物・経歴・寄進・共同体・
 人物間関係を記述するオントロジー。EDCS 由来の「事実」と LLM 由来の「解釈」を
 Named Graph で分離し、生成来歴を PROV-O で追跡する。
-HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、史料物理層・
+HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、史料テキスト層・
 史料内在知識層・解釈行為層との整合を保つ。"""@ja ;
     dcterms:creator "inscription_llm pipeline" ;
     owl:versionInfo "2.0.0" ;
@@ -39,12 +39,12 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、史料物�
     rdfs:seeAlso <http://www.w3.org/ns/prov#> .
 
 #################################################################
-#    Classes  —  史料物理層
+#    Classes  —  史料テキスト層
 #################################################################
 
 epig:Inscription a owl:Class ;
     rdfs:label "Inscription"@en , "碑文"@ja ;
-    rdfs:comment "EDCS 由来の 1 碑文。hmkp:Source のサブクラスとして史料物理層に位置付けられる。"@ja ;
+    rdfs:comment "EDCS 由来の 1 碑文。hmkp:Source のサブクラスとして史料テキスト層に位置付けられる。"@ja ;
     rdfs:subClassOf hmkp:Source .
 
 #################################################################

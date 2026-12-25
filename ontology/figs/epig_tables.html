@@ -152,7 +152,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 <tr><td class="qname"><code>epig:DivinityType</code></td><td>神格タイプ</td><td class="dr"><span class="none">—</span></td><td class="def">神格化された人物の分類 (enrich divinity が生成)。</td></tr>
 <tr><td class="qname"><code>epig:ExternalDatabaseLink</code></td><td>外部DBリンク</td><td class="dr"><span class="none">—</span></td><td class="def">EDCS や SIRAR など外部データベースへの参照リソース。</td></tr>
 <tr><td class="qname"><code>epig:FundingType</code></td><td>財源種別</td><td class="dr">skos:Concept</td><td class="def">財源の抽象カテゴリを表すコントロールドボキャブラリ。epigf: 名前空間（https://epigratlas.com/ontology/funding/）下のURIとして定義。</td></tr>
-<tr><td class="qname"><code>epig:Inscription</code></td><td>碑文</td><td class="dr">hmkp:Source</td><td class="def">EDCS 由来の 1 碑文。hmkp:Source のサブクラスとして史料物理層に位置付けられる。</td></tr>
+<tr><td class="qname"><code>epig:Inscription</code></td><td>碑文</td><td class="dr">hmkp:Source</td><td class="def">EDCS 由来の 1 碑文。hmkp:Source のサブクラスとして史料テキスト層に位置付けられる。</td></tr>
 <tr><td class="qname"><code>epig:ObjectCategory</code></td><td>寄進対象カテゴリ</td><td class="dr">skos:Concept</td><td class="def">寄進対象の抽象カテゴリを表すコントロールドボキャブラリ。epigo: 名前空間（https://epigratlas.com/ontology/object/）下のURIとして定義。第1階層（9種・固定）と第2階層（拡張可能）の2階層からなり、階層関係は skos:broader で表す。第2階層の個体はすべて第1階層のいずれかを skos:broader に持つため、第1階層への集約は skos:broader を辿ることで行える。</td></tr>
 <tr><td class="qname"><code>epig:PersonReference</code></td><td>人物言及</td><td class="dr">hmki:EntityReference</td><td class="def">碑文中における人物への一回的な言及。hmki:EntityReference のサブクラス。</td></tr>
 <tr><td class="qname"><code>epig:Place</code></td><td>地名</td><td class="dr"><span class="none">—</span></td><td class="def">碑文の出土地。可能なら owl:sameAs で Pleiades に連結される。</td></tr>
