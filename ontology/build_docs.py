@@ -29,13 +29,13 @@ LAYERS = [
         "prefix": "hmkp",
         "uri": "urn:himiko:ontology:physical:",
         "file": "himiko_physical.ttl",
-        "title_ja": "史料テキスト層",
+        "title_ja": "資料テキスト層",
         "title_en": "Textual Layer",
         "color": "#3b82f6",
         "intro_ja": (
             "史料が担うテキストと、その本文の上の位置を記述する層。"
             "Source（物理的媒体）が bears によって Text（書かれたテキストそのもの）を担い、その読みによる本文は TextVersion（版）が保持する。"
-            "版は isReadingOf によって読みの対象である Text を指し、mentions によって史料内在知識層の言及に結ばれる。"
+            "版は isReadingOf によって読みの対象である Text を指し、mentions によって資料内在知識層の言及に結ばれる。"
             "本文の範囲は、文字ごとのノードではなく、版の上の位置を対象とする Web Annotation（oa:Annotation）で指定する。"
             "Character は、字形や画像上の領域など、その文字自体に記述が付く場合にだけ作る。"
             "旧称は「史料物理層」で、接頭辞 hmkp は互換のため変えていない。"
@@ -53,7 +53,7 @@ LAYERS = [
         "prefix": "hmktei",
         "uri": "urn:himiko:ontology:physical:tei:",
         "file": "himiko_physical_tei.ttl",
-        "title_ja": "史料テキスト層 — TEI 変換プロファイル",
+        "title_ja": "資料テキスト層 — TEI 変換プロファイル",
         "title_en": "Textual Layer — TEI Conversion Profile",
         "color": "#60a5fa",
         "intro_ja": (
@@ -79,14 +79,14 @@ LAYERS = [
         "prefix": "hmki",
         "uri": "urn:himiko:ontology:intrinsic:",
         "file": "himiko_intrinsic.ttl",
-        "title_ja": "史料内在知識層",
+        "title_ja": "資料内在知識層",
         "title_en": "Intrinsic Knowledge Layer",
         "color": "#f59e0b",
         "intro_ja": (
             "史料に記述された意味内容を構造化する層。Statement (イベント言及) を意味内容記述の"
             "基本単位とし、その構成要素として EntityReference を用いる。"
             "Statement と EntityReference がテキストのどの範囲に基づくかは、その範囲を対象とし、これらを oa:hasBody とする"
-            "史料テキスト層のアノテーション（oa:Annotation）で示す。"
+            "資料テキスト層のアノテーション（oa:Annotation）で示す。"
         ),
         "intro_en": (
             "Layer for structuring the semantic content described in a source. "
@@ -809,7 +809,7 @@ def build_html(g: Graph) -> str:
           <dt>{bi("レイヤ", "Layers")}</dt><dd>hmkp (Textual) · hmki (Intrinsic) · hmke (Extrinsic) · hmkia (Interpretation)</dd>
         </dl>
       </div>
-      <p data-lang="ja">HIMIKO は、歴史史料に関わる知識を「史料テキスト層」「史料内在知識層」「外在知識層」の三層に分け、それらを横断する「解釈行為 Interpretation Act」を独立リソースとして位置付けることで、史料の物理的・文字的特徴からその意味内容、外部典拠、そして知識生成に関わる解釈行為までを一貫した知識グラフとして表現する概念モデルである。本ページは、HIMIKO を実装する 4 層のオントロジー (hmkp, hmki, hmke, hmkia) の全クラス・プロパティを Turtle 定義から自動生成した参照ドキュメントである。</p>
+      <p data-lang="ja">HIMIKO は、歴史史料に関わる知識を「資料テキスト層」「資料内在知識層」「外在知識層」の三層に分け、それらを横断する「解釈行為 Interpretation Act」を独立リソースとして位置付けることで、史料の物理的・文字的特徴からその意味内容、外部典拠、そして知識生成に関わる解釈行為までを一貫した知識グラフとして表現する概念モデルである。本ページは、HIMIKO を実装する 4 層のオントロジー (hmkp, hmki, hmke, hmkia) の全クラス・プロパティを Turtle 定義から自動生成した参照ドキュメントである。</p>
       <p data-lang="en">HIMIKO is a conceptual model that partitions knowledge about historical sources into three layers—Textual, Intrinsic-Knowledge, and Extrinsic-Knowledge—and treats the researcher's Interpretation Act as an independent resource that cuts across all of them. In doing so it represents the physical and textual features of a source, its semantic content, its external references, and the interpretation acts involved in producing that knowledge as a single coherent knowledge graph. This page is a reference document auto-generated from the Turtle definitions of the four ontologies (hmkp, hmki, hmke, hmkia) that implement HIMIKO.</p>
     </section>
 

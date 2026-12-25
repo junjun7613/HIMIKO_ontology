@@ -16,9 +16,9 @@
 #################################################################
 
 <urn:himiko:ontology:physical> a owl:Ontology ;
-    dcterms:title "HIMIKO Textual Layer (史料テキスト層) — Standoff Text Annotation on Versioned Texts"@en ;
-    dcterms:title "HIMIKO 史料テキスト層 — 版つきテキスト上のスタンドオフ・アノテーション"@ja ;
-    dcterms:description """HIMIKO (Historical Micro Knowledge and Ontology) の史料テキスト層。
+    dcterms:title "HIMIKO Textual Layer (資料テキスト層) — Standoff Text Annotation on Versioned Texts"@en ;
+    dcterms:title "HIMIKO 資料テキスト層 — 版つきテキスト上のスタンドオフ・アノテーション"@ja ;
+    dcterms:description """HIMIKO (Historical Micro Knowledge and Ontology) の資料テキスト層。
 (1.x までの呼称は「史料物理層」。名前空間 urn:himiko:ontology:physical: と接頭辞 hmkp: は、既存データとの互換のため変えない。)
 この層の中心は、史料が担うテキストとその本文の上の位置である。テキストを担う媒体 (hmkp:Source) と、
 文字の字形や画像上の領域といった媒体上の見え方も、テキストの担い手とその痕跡としてこの層で扱う。
@@ -75,7 +75,7 @@ hmkp:Source a owl:Class ;
     rdfs:comment """史料そのものが有する物質的実体 (碑文の石材、パピルス、写本の紙・冊子など)。
 テキスト情報を担う物理的な媒体を表現する。1 つの Source は hmkp:bears によって Text を担う。
 1 つの媒体が複数のテキストを担うこと (両面の碑文、刻み直し、パリンプセストなど) もある。
-史料内在知識層への接続は、媒体ではなくテキストの版が持つ (hmkp:mentions は hmkp:TextVersion から伸びる)。
+資料内在知識層への接続は、媒体ではなくテキストの版が持つ (hmkp:mentions は hmkp:TextVersion から伸びる)。
 CIDOC CRM の E22 Human-Made Object の下位クラスである。E22 はあらゆる人工物を含むので、
 テキストを担う物に限るためにこのクラスを設ける。"""@ja ;
     rdfs:subClassOf crm:E22_Human-Made_Object .
@@ -84,7 +84,7 @@ hmkp:Text a owl:Class ;
     rdfs:label "Text"@en , "テキスト"@ja ;
     rdfs:comment """担い手 (Source) の上に書かれた (刻まれた) テキストそのもの。1 つの碑文、または書簡の 1 つの証本に相当する。
 読み (版) の対象であり、読みが改まっても同じ URI を保つ。本文の読みそのもの (hmkp:textContent) は版 (hmkp:TextVersion) が持ち、
-版は hmkp:isReadingOf でこのテキストを指す。テキストが言及するイベントとエンティティ (史料内在知識層) へは、版から hmkp:mentions で結ぶ。
+版は hmkp:isReadingOf でこのテキストを指す。テキストが言及するイベントとエンティティ (資料内在知識層) へは、版から hmkp:mentions で結ぶ。
 CRMtex の TX1 Written Text (担い手の上の、言語の単位に体系的に対応する目に見える痕跡) の下位クラスである。
 TX1 には文字列の一部 (TX7 Written Text Segment) や個々の字形 (TX9 Glyph) も含まれるので、
 テキストの全体として読みの対象となるものに限るためにこのクラスを設ける。
@@ -157,7 +157,7 @@ CRMtex で、読みの行為 (TX5 Text Recognition) が書かれたテキスト�
 hmkp:mentions a owl:ObjectProperty ;
     rdfs:label "mentions (text version → statement / entity reference)"@en , "言及する"@ja ;
     rdfs:comment """テキストの版 (TextVersion) がその内容として言及するイベント (Statement) またはエンティティ言及 (EntityReference)。
-史料のテキストが意味的内容 (史料内在知識層) に接続することを示す。言及するのは媒体ではなくテキストであり、
+史料のテキストが意味的内容 (資料内在知識層) に接続することを示す。言及するのは媒体ではなくテキストであり、
 1 つの媒体が複数のテキストを担う場合にも、どのテキストの言及かが区別される。
 何に言及しているかは本文の読みについての判断であるから、版から結ぶ。
 同じ碑文に別の資料の読み (別の版) があれば、言及はそれぞれの読みについて区別される。

@@ -37,14 +37,14 @@ LAYERS = [
         "prefix": "hmkp",
         "uri": "urn:himiko:ontology:physical:",
         "file": "himiko_physical.ttl",
-        "title_ja": "史料テキスト層",
+        "title_ja": "資料テキスト層",
         "color": "#3b82f6",
     },
     {
         "prefix": "hmki",
         "uri": "urn:himiko:ontology:intrinsic:",
         "file": "himiko_intrinsic.ttl",
-        "title_ja": "史料内在知識層",
+        "title_ja": "資料内在知識層",
         "color": "#f59e0b",
     },
     {

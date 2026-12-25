@@ -18,7 +18,7 @@
       "inscription_llm pipeline"
     ],
     "description": {
-      "ja": "ローマ碑文 (EDCS) から LLM で抽出した人物・経歴・寄進・共同体・\n人物間関係を記述するオントロジー。EDCS 由来の「事実」と LLM 由来の「解釈」を\nNamed Graph で分離し、生成来歴を PROV-O で追跡する。\nHIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、史料テキスト層・\n史料内在知識層・解釈行為層との整合を保つ。"
+      "ja": "ローマ碑文 (EDCS) から LLM で抽出した人物・経歴・寄進・共同体・\n人物間関係を記述するオントロジー。EDCS 由来の「事実」と LLM 由来の「解釈」を\nNamed Graph で分離し、生成来歴を PROV-O で追跡する。\nHIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、資料テキスト層・\n資料内在知識層・解釈行為層との整合を保つ。"
     },
     "seeAlso": [
       "http://www.w3.org/ns/prov#"
@@ -211,7 +211,7 @@
       },
       "iri": "https://epigratlas.com/ontology#Inscription",
       "comment": {
-        "ja": "EDCS 由来の 1 碑文。hmkp:Source のサブクラスとして史料テキスト層に位置付けられる。"
+        "ja": "EDCS 由来の 1 碑文。hmkp:Source のサブクラスとして資料テキスト層に位置付けられる。"
       },
       "superClasses": [
         "class6"

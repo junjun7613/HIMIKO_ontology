@@ -14,13 +14,13 @@
 #################################################################
 
 <urn:himiko:ontology:intrinsic> a owl:Ontology ;
-    dcterms:title "HIMIKO Intrinsic Knowledge Layer (史料内在知識層)"@en ;
-    dcterms:title "HIMIKO 史料内在知識層"@ja ;
-    dcterms:description """HIMIKO (Historical Micro Knowledge and Ontology) の史料内在知識層。
+    dcterms:title "HIMIKO Intrinsic Knowledge Layer (資料内在知識層)"@en ;
+    dcterms:title "HIMIKO 資料内在知識層"@ja ;
+    dcterms:description """HIMIKO (Historical Micro Knowledge and Ontology) の資料内在知識層。
 史料に記述された意味内容そのものを構造化する層で、史料中で言及される出来事・状態・関係性を
 Statement (イベント言及) として表現し、その構成要素となる人物・場所・組織などを
 EntityReference (史料中での個別の言及) として記述する。
-Statement と EntityReference がテキストのどの範囲に基づくかは、史料テキスト層のアノテーション
+Statement と EntityReference がテキストのどの範囲に基づくかは、資料テキスト層のアノテーション
 (oa:Annotation) で表す。テキストの版の上の範囲を対象 (oa:hasTarget) とし、
 Statement / EntityReference を oa:hasBody とするアノテーションである。
 EntityReference は史料横断的な普遍的実体ではなく、あくまでその史料における一回的な言及である。

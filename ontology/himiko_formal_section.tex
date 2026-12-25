@@ -33,8 +33,8 @@ HIMIKO に基づく歴史マイクロナレッジは、ノードをクラスで�
 （Interpretation Act, \texttt{hmkia:InterpretationAct}）を加えた四つの部分に分割される。
 \[
   V \;=\;
-  \underbrace{V_{P}}_{\text{史料テキスト層}} \ \sqcup\
-  \underbrace{V_{I}}_{\text{史料内在知識層}} \ \sqcup\
+  \underbrace{V_{P}}_{\text{資料テキスト層}} \ \sqcup\
+  \underbrace{V_{I}}_{\text{資料内在知識層}} \ \sqcup\
   \underbrace{V_{E}}_{\text{外在知識層}} \ \sqcup\
   \underbrace{V_{A}}_{\text{解釈行為}}
 \]
@@ -50,9 +50,9 @@ HIMIKO に基づく歴史マイクロナレッジは、ノードをクラスで�
 〔\texttt{hmkp:TextVersion}〕の本文上の範囲として具体化し、
 Micro Knowledge を Statement〔\texttt{hmki:Statement}〕として表現する。）
 
-\subsubsection*{史料テキスト層：版つきテキストと本文上の範囲}
+\subsubsection*{資料テキスト層：版つきテキストと本文上の範囲}
 
-史料テキスト層は、史料が担うテキスト（\texttt{hmkp:Text}）と、
+資料テキスト層は、史料が担うテキスト（\texttt{hmkp:Text}）と、
 その読みによる本文を持つ版（\texttt{hmkp:TextVersion}）とを区別する。
 Unicode コードポイントの集合を $\Sigma$ とする。
 版は、読みの対象であるテキスト（\texttt{hmkp:isReadingOf}）と
@@ -100,9 +100,9 @@ Unicode コードポイントの集合を $\Sigma$ とする。
    \top \sqsubseteq \forall\,\texttt{isReadingOf}.\texttt{Text}
 \end{align*}
 
-\subsubsection*{史料内在知識層：本文の範囲に接地する言及}
+\subsubsection*{資料内在知識層：本文の範囲に接地する言及}
 
-史料内在知識層では、史料に記述される出来事・状態・関係性を
+資料内在知識層では、史料に記述される出来事・状態・関係性を
 イベント言及（Micro Knowledge / Statement, \texttt{hmki:Statement}）として表現する。
 言及を構成する人物・場所・組織などは、史料横断的な普遍的実体としてではなく、
 その史料における一回的なエンティティ言及
@@ -112,7 +112,7 @@ Unicode コードポイントの集合を $\Sigma$ とする。
 \]
 によって参照される（\texttt{hmki:references}）。
 
-これらの言及は、二つの仕方で史料テキスト層に結ばれる。
+これらの言及は、二つの仕方で資料テキスト層に結ばれる。
 第一に、版がその内容として何に言及するかを、関係
 \[
   M \subseteq \text{TextVersion} \times V_I

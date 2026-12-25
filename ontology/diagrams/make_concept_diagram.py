@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Arc, Ellipse, Rectangle
 
 T = {
- "jp": dict(font="Hiragino Sans", text="史料テキスト層", intr="史料内在知識層", extr="外在知識層", act="解釈行為",
+ "jp": dict(font="Hiragino Sans", text="資料テキスト層", intr="資料内在知識層", extr="外在知識層", act="解釈行為",
    ann="アノテーション", ver="テキストの版", txt="テキスト", src="史料", stm="イベント言及", ref="エンティティ\n言及",
    eic="コンテキスト化\nエンティティ", ent="エンティティ", bears="保持", reading="読みの対象", target="対象範囲",
    body="紐付け", mentions="言及", references="参照"),

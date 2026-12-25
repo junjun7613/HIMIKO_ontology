@@ -34,8 +34,8 @@ SCRIPT_DIR = Path(__file__).parent
 TTL_DIR = SCRIPT_DIR / "hmk_owl"
 
 LAYERS = [
-    {"prefix": "hmkp",   "uri": "urn:himiko:ontology:physical:",     "file": "himiko_physical.ttl",       "title_ja": "史料テキスト層"},
-    {"prefix": "hmki",   "uri": "urn:himiko:ontology:intrinsic:",    "file": "himiko_intrinsic.ttl",      "title_ja": "史料内在知識層"},
+    {"prefix": "hmkp",   "uri": "urn:himiko:ontology:physical:",     "file": "himiko_physical.ttl",       "title_ja": "資料テキスト層"},
+    {"prefix": "hmki",   "uri": "urn:himiko:ontology:intrinsic:",    "file": "himiko_intrinsic.ttl",      "title_ja": "資料内在知識層"},
     {"prefix": "hmke",   "uri": "urn:himiko:ontology:extrinsic:",    "file": "himiko_extrinsic.ttl",      "title_ja": "外在知識層"},
     {"prefix": "hmkia",  "uri": "urn:himiko:ontology:interpretation:","file": "himiko_interpretation.ttl", "title_ja": "解釈行為層"},
 ]

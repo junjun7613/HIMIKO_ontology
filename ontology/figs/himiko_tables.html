@@ -133,9 +133,9 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
     <th>合計</th>
   </tr></thead>
   <tbody>
-<tr><td class="name"><code>hmkp</code> — 史料テキスト層</td><td>4</td><td>4</td><td>5</td><td><strong>13</strong></td></tr>
-<tr><td class="name"><code>hmktei</code> — 史料テキスト層 — TEI 変換プロファイル</td><td>13</td><td>0</td><td>7</td><td><strong>20</strong></td></tr>
-<tr><td class="name"><code>hmki</code> — 史料内在知識層</td><td>2</td><td>9</td><td>3</td><td><strong>14</strong></td></tr>
+<tr><td class="name"><code>hmkp</code> — 資料テキスト層</td><td>4</td><td>4</td><td>5</td><td><strong>13</strong></td></tr>
+<tr><td class="name"><code>hmktei</code> — 資料テキスト層 — TEI 変換プロファイル</td><td>13</td><td>0</td><td>7</td><td><strong>20</strong></td></tr>
+<tr><td class="name"><code>hmki</code> — 資料内在知識層</td><td>2</td><td>9</td><td>3</td><td><strong>14</strong></td></tr>
 <tr><td class="name"><code>hmke</code> — 外在知識層</td><td>6</td><td>14</td><td>14</td><td><strong>34</strong></td></tr>
 <tr><td class="name"><code>hmkia</code> — 解釈行為層</td><td>6</td><td>5</td><td>3</td><td><strong>14</strong></td></tr>
 <tr style="border-top:1.5px solid var(--fg)"><td class="name"><strong>合計</strong></td><td><strong>31</strong></td><td><strong>32</strong></td><td><strong>32</strong></td><td><strong>95</strong></td></tr>
@@ -151,7 +151,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 省略形のまま表記し、詳細は本編 §名前空間を参照。
 </p>
 
-<h2 style="background:#3b82f6">史料テキスト層  <code style="background:rgba(255,255,255,0.2); color:#fff; padding:1px 6px; border-radius:2px; font-size:11px">hmkp:</code></h2>
+<h2 style="background:#3b82f6">資料テキスト層  <code style="background:rgba(255,255,255,0.2); color:#fff; padding:1px 6px; border-radius:2px; font-size:11px">hmkp:</code></h2>
 <h3>クラス (Classes) — 4 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:16%">QName</th><th style="width:14%">ラベル</th><th style="width:18%">上位クラス</th><th>定義</th></tr></thead>
@@ -165,12 +165,12 @@ hmkp:offset で位置を、hmkp:char で文字そのものを示す。
 <tr><td class="qname"><code>hmkp:Source</code></td><td>史料</td><td class="dr">http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object</td><td class="def">史料そのものが有する物質的実体 (碑文の石材、パピルス、写本の紙・冊子など)。
 テキスト情報を担う物理的な媒体を表現する。1 つの Source は hmkp:bears によって Text を担う。
 1 つの媒体が複数のテキストを担うこと (両面の碑文、刻み直し、パリンプセストなど) もある。
-史料内在知識層への接続は、媒体ではなくテキストの版が持つ (hmkp:mentions は hmkp:TextVersion から伸びる)。
+資料内在知識層への接続は、媒体ではなくテキストの版が持つ (hmkp:mentions は hmkp:TextVersion から伸びる)。
 CIDOC CRM の E22 Human-Made Object の下位クラスである。E22 はあらゆる人工物を含むので、
 テキストを担う物に限るためにこのクラスを設ける。</td></tr>
 <tr><td class="qname"><code>hmkp:Text</code></td><td>テキスト</td><td class="dr">prov:Entity, http://www.cidoc-crm.org/extensions/crmtex/TX1_Written_Text</td><td class="def">担い手 (Source) の上に書かれた (刻まれた) テキストそのもの。1 つの碑文、または書簡の 1 つの証本に相当する。
 読み (版) の対象であり、読みが改まっても同じ URI を保つ。本文の読みそのもの (hmkp:textContent) は版 (hmkp:TextVersion) が持ち、
-版は hmkp:isReadingOf でこのテキストを指す。テキストが言及するイベントとエンティティ (史料内在知識層) へは、版から hmkp:mentions で結ぶ。
+版は hmkp:isReadingOf でこのテキストを指す。テキストが言及するイベントとエンティティ (資料内在知識層) へは、版から hmkp:mentions で結ぶ。
 CRMtex の TX1 Written Text (担い手の上の、言語の単位に体系的に対応する目に見える痕跡) の下位クラスである。
 TX1 には文字列の一部 (TX7 Written Text Segment) や個々の字形 (TX9 Glyph) も含まれるので、
 テキストの全体として読みの対象となるものに限るためにこのクラスを設ける。
@@ -211,7 +211,7 @@ CRMtex で、読みの行為 (TX5 Text Recognition) が書かれたテキスト�
 その結果を記号の並びとして記録する (TXP15) 経路の近道にあたる。
 2.3.0 までは prov:specializationOf で結んでいた。</td></tr>
 <tr><td class="qname"><code>hmkp:mentions</code></td><td>言及する</td><td class="dr">hmkp:TextVersion</td><td class="dr">(hmki:Statement ∪ hmki:EntityReference)</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">テキストの版 (TextVersion) がその内容として言及するイベント (Statement) またはエンティティ言及 (EntityReference)。
-史料のテキストが意味的内容 (史料内在知識層) に接続することを示す。言及するのは媒体ではなくテキストであり、
+史料のテキストが意味的内容 (資料内在知識層) に接続することを示す。言及するのは媒体ではなくテキストであり、
 1 つの媒体が複数のテキストを担う場合にも、どのテキストの言及かが区別される。
 何に言及しているかは本文の読みについての判断であるから、版から結ぶ。
 同じ碑文に別の資料の読み (別の版) があれば、言及はそれぞれの読みについて区別される。
@@ -239,7 +239,7 @@ EDH 由来なら &quot;HD000001&quot;、パピルスなら Trismegistos ID な�
 <tr><td class="qname"><code>hmkp:textContent</code></td><td>本文</td><td class="dr">hmkp:TextVersion</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">テキストの版の本文。アノテーションの位置 (oa:start, oa:end) と文字の位置 (hmkp:offset) は、この文字列の 0 始まりの Unicode コードポイント位置である。</td></tr>
   </tbody>
 </table>
-<h2 style="background:#60a5fa">史料テキスト層 — TEI 変換プロファイル  <code style="background:rgba(255,255,255,0.2); color:#fff; padding:1px 6px; border-radius:2px; font-size:11px">hmktei:</code></h2>
+<h2 style="background:#60a5fa">資料テキスト層 — TEI 変換プロファイル  <code style="background:rgba(255,255,255,0.2); color:#fff; padding:1px 6px; border-radius:2px; font-size:11px">hmktei:</code></h2>
 <h3>クラス (Classes) — 13 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:16%">QName</th><th style="width:14%">ラベル</th><th style="width:18%">上位クラス</th><th>定義</th></tr></thead>
@@ -277,7 +277,7 @@ seg / opener / closer。対応する下位クラスは同名 (先頭大文字) �
 <tr><td class="qname"><code>hmktei:unit</code></td><td>単位</td><td class="dr">hmktei:Gap</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">Gap の @unit 属性値 (例: line, character)。</td></tr>
   </tbody>
 </table>
-<h2 style="background:#f59e0b">史料内在知識層  <code style="background:rgba(255,255,255,0.2); color:#fff; padding:1px 6px; border-radius:2px; font-size:11px">hmki:</code></h2>
+<h2 style="background:#f59e0b">資料内在知識層  <code style="background:rgba(255,255,255,0.2); color:#fff; padding:1px 6px; border-radius:2px; font-size:11px">hmki:</code></h2>
 <h3>クラス (Classes) — 2 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:16%">QName</th><th style="width:14%">ラベル</th><th style="width:18%">上位クラス</th><th>定義</th></tr></thead>
