@@ -20,9 +20,10 @@ TEI/EDCS の要素・属性に由来する、アノテーションの細目プ�
 史料種別に依存しない抽象的枠組みであるテキスト層コアからは意図的に分離してある。
 各プロパティは oa:Annotation を domain とし、対応する TEI の要素・属性を
 rdfs:seeAlso で示す。値そのものは元 TEI の属性値をそのまま保持する。
-0.2.0 で、種別のクラスの上位クラスと各プロパティの domain を、削除された hmkp:Annotation から oa:Annotation に改めた。"""@ja ;
+0.2.0 で、種別のクラスの上位クラスと各プロパティの domain を、削除された hmkp:Annotation から oa:Annotation に改めた。
+0.3.0 で、碑文の別の面・部分の始まり (EDCS の「//」、TEI <cb>) を表す hmktei:ColumnBeginning を加えた。"""@ja ;
     dcterms:creator "HIMIKO project" ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionInfo "0.3.0" ;
     owl:imports <urn:himiko:ontology:physical> ;
     rdfs:seeAlso <http://www.tei-c.org/ns/1.0> .
 
@@ -40,6 +41,12 @@ hmktei:Line a owl:Class ;
     rdfs:label "Line"@en , "行"@ja ;
     rdfs:comment "行の開始を示す構造マーカー (TEI <lb>)。テキストスパンではなく行頭位置を表し、hmktei:n に行番号を持つ。"@ja ;
     rdfs:seeAlso <http://www.tei-c.org/ns/1.0#lb> .
+
+hmktei:ColumnBeginning a owl:Class ;
+    rdfs:subClassOf oa:Annotation ;
+    rdfs:label "Column Beginning"@en , "欄の開始"@ja ;
+    rdfs:comment "碑文の別の欄・面・部分の始まりを示す構造マーカー (TEI <cb>。EDCS の「//」に当たる)。テキストスパンではなく開始位置を表し、hmktei:n に番号を持つ。"@ja ;
+    rdfs:seeAlso <http://www.tei-c.org/ns/1.0#cb> .
 
 hmktei:Expan a owl:Class ;
     rdfs:subClassOf oa:Annotation ;
