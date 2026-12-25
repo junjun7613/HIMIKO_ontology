@@ -121,6 +121,12 @@ R_{\text{rel}} \subseteq \text{Statement}\times\text{Statement},
 \qquad R_{\prec},\ R_{\text{cause}} \subseteq R_{\text{rel}}
 \quad(\texttt{precedes},\ \texttt{causedBy}).
 $$
+<p>時系列とは独立に、テキスト上の言及順を推移的な部分関係として表す（<code>hmki:mentionedBefore</code>）。言及順は原理的には文字集合と文字順から導かれ、それが得られる場合はそちらが優先する。本関係は文字への接地を欠く Statement の言及順を直接記述するために用いる。</p>
+$$
+R_{\triangleleft} \subseteq R_{\text{rel}},
+\qquad R_{\triangleleft}\circ R_{\triangleleft} \subseteq R_{\triangleleft}
+\quad(\texttt{mentionedBefore}).
+$$
 <p>版管理は森構造をなす。<code>prov:wasRevisionOf</code> が半順序を定め、<strong>最新版</strong>はその根である。</p>
 $$
 S^{\text{current}} = \big\{\, s \ \big|\ \nexists\, s'\ (s',\ \texttt{wasRevisionOf},\ s)\in E \,\big\}.

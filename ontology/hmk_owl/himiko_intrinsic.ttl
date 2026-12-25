@@ -86,6 +86,16 @@ hmki:causedBy a owl:ObjectProperty ;
     rdfs:domain hmki:Statement ;
     rdfs:range hmki:Statement .
 
+hmki:mentionedBefore a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "mentioned before"@en , "先に言及される"@ja ;
+    rdfs:comment """同一テキスト内で、この Statement が他の Statement より前に言及されることを示す。
+直前に限らない。時系列上の先後 (hmki:precedes) とは独立であり、言及順が出来事の順序と一致するとは限らない。
+Statement がアノテーションによってテキストの範囲に結ばれている場合は、範囲の位置 (oa:start) から導かれる順序が優先し、
+本プロパティはテキスト上の根拠を欠く場合に言及順を直接記述するために用いる。"""@ja ;
+    rdfs:subPropertyOf hmki:relatedTo ;
+    rdfs:domain hmki:Statement ;
+    rdfs:range hmki:Statement .
+
 hmki:statementType a owl:ObjectProperty ;
     rdfs:label "statement type"@en , "イベント言及の種別"@ja ;
     rdfs:comment """Statement の種別を示す。HIMIKO は概念モデルであり、具体的な種別語彙

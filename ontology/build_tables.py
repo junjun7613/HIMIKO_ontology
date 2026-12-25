@@ -358,7 +358,10 @@ def render_property_table(g: Graph, layer, items, kind_label: str, is_object: bo
         rng = format_dr(g, s, RDFS.range)
         sup = format_dr(g, s, RDFS.subPropertyOf)
         is_functional = (s, RDF.type, OWL.FunctionalProperty) in g
-        func_cell = '<span class="func">Func</span>' if is_functional else none_cell()
+        is_transitive = (s, RDF.type, OWL.TransitiveProperty) in g
+        attrs = (['<span class="func">Func</span>'] if is_functional else []) + \
+                (['<span class="func">Trans</span>'] if is_transitive else [])
+        func_cell = ' '.join(attrs) if attrs else none_cell()
         rows.append(
             f'<tr>'
             f'<td class="qname"><code>{esc(qn)}</code></td>'
@@ -474,7 +477,8 @@ def build_html(g: Graph) -> str:
 <p class="layer-intro">
 凡例 — <strong>QName</strong>: 修飾名 (プレフィックス:ローカル名)。
 <strong>ドメイン/レンジ</strong>: <code>(A ∪ B)</code> は <code>owl:unionOf</code> による直和。
-<strong>属性</strong>: <span class="func">Func</span> は <code>owl:FunctionalProperty</code> (関数的プロパティ) を示す。
+<strong>属性</strong>: <span class="func">Func</span> は <code>owl:FunctionalProperty</code> (関数的プロパティ)、
+<span class="func">Trans</span> は <code>owl:TransitiveProperty</code> (推移的プロパティ) を示す。
 外部語彙のプレフィックス (rdfs, owl, xsd, oa, prov, foaf, hico, cito, geo, owltime, dcterms) は
 省略形のまま表記し、詳細は本編 §名前空間を参照。
 </p>

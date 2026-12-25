@@ -300,6 +300,7 @@ def render_entity_card(g: Graph, s, kind: str, layer):
     range_html  = format_dr_html(g, s, RDFS.range)
 
     is_functional = (s, RDF.type, OWL.FunctionalProperty) in g
+    is_transitive = (s, RDF.type, OWL.TransitiveProperty) in g
 
     subs = []
     for sub_s, _, _ in g.triples((None, RDFS.subClassOf if kind == "Class" else RDFS.subPropertyOf, s)):
@@ -339,6 +340,8 @@ def render_entity_card(g: Graph, s, kind: str, layer):
     )
     if is_functional:
         lines.append('  <span class="kind-badge functional">functional</span>')
+    if is_transitive:
+        lines.append('  <span class="kind-badge functional">transitive</span>')
     lines.append(f'  <h4><code>{html.escape(qn)}</code></h4>')
 
     # Label: prefer active-language label, gracefully fall back to the other

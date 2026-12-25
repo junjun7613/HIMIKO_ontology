@@ -100,7 +100,11 @@ Reference → 𝒫(C) により文字範囲に接地する。さらに、3.2.2 �
 　　R_rel ⊆ Micro Knowledge × Micro Knowledge
 
 とし、時系列・因果はその部分関係 R_≺, R_cause ⊆ R_rel として区別する
-（hmki:precedes, hmki:causedBy ⊑ hmki:relatedTo）。
+（hmki:precedes, hmki:causedBy ⊑ hmki:relatedTo）。また、時系列とは独立にテキスト
+上の言及順を推移的な部分関係 R_◁ ⊆ R_rel（R_◁ ∘ R_◁ ⊆ R_◁）として表す
+（hmki:mentionedBefore ⊑ hmki:relatedTo）。言及順は原理的には文字範囲と文字順から
+導かれ、それが得られる場合はそちらが優先する。本関係は文字への接地を欠くイベント
+言及の言及順を直接記述するために用いる。
 
 
 ■ 外在知識層：三段階の参照構造

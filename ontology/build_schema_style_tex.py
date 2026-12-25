@@ -232,7 +232,7 @@ def range_cell(parts):
 def label_notes_cell(g: Graph, s, label: str) -> str:
     """schema.org 風「日本語ラベルなど」セル (LaTeX)。
 
-    日本語ラベル + (逆向き: … / 上位: … / 関数的プロパティ) を注記する。
+    日本語ラベル + (逆向き: … / 上位: … / 関数的・推移的プロパティ) を注記する。
     """
     main = tex_escape(label) if label else ""
     notes = []
@@ -250,6 +250,8 @@ def label_notes_cell(g: Graph, s, label: str) -> str:
 
     if (s, RDF.type, OWL.FunctionalProperty) in g:
         notes.append("関数的プロパティ")
+    if (s, RDF.type, OWL.TransitiveProperty) in g:
+        notes.append("推移的プロパティ")
 
     note = ""
     if notes:

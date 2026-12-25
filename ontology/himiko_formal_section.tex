@@ -115,6 +115,11 @@ $\mathrm{range} : \text{Entity Reference} \to \mathcal{P}(C)$ により文字範
 とし、時系列・因果はその部分関係 $R_{\prec},\,R_{\mathrm{cause}} \subseteq R_{\mathrm{rel}}$
 として区別する（\texttt{hmki:precedes}, \texttt{hmki:causedBy}
 $\sqsubseteq$ \texttt{hmki:relatedTo}）。
+また、時系列とは独立にテキスト上の言及順を推移的な部分関係
+$R_{\triangleleft} \subseteq R_{\mathrm{rel}}$（$R_{\triangleleft} \circ R_{\triangleleft} \subseteq R_{\triangleleft}$）
+として表す（\texttt{hmki:mentionedBefore} $\sqsubseteq$ \texttt{hmki:relatedTo}）。
+言及順は原理的には文字範囲と文字順から導かれ、それが得られる場合はそちらが優先する。
+本関係は文字への接地を欠くイベント言及の言及順を直接記述するために用いる。
 
 \subsubsection*{外在知識層：三段階の参照構造}
 

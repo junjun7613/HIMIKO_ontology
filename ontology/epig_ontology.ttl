@@ -1225,6 +1225,21 @@ epig:target a owl:ObjectProperty ;
     rdfs:range [ a owl:Class ; owl:unionOf ( epig:PersonReference epig:CommunityReference ) ] .
 
 #################################################################
+#    Object Properties  —  Statement → Statement
+#################################################################
+
+epig:careerMentionedBefore a owl:ObjectProperty ;
+    rdfs:label "career mentioned before"@en , "経歴中で直前に言及される"@ja ;
+    rdfs:comment """同一人物の経歴において、この役職が次の役職の直前に言及されることを示す。hmki:mentionedBefore のサブプロパティ。
+主語・目的語は同じ epig:subject を持つ CareerStatement に限る (OWL では表現できない制約のため運用で担保する)。
+epig:order で隣り合う CareerStatement 間にのみ付与し、推移的ではない。経歴中の任意の前後関係は
+SPARQL のプロパティパス (epig:careerMentionedBefore+) で、テキスト全体での言及順は hmki:mentionedBefore の推移性で導く。
+経歴の間に他の言及が挟まりうるため、テキスト全体で直前に言及されることは含意しない。"""@ja ;
+    rdfs:subPropertyOf hmki:mentionedBefore ;
+    rdfs:domain epig:CareerStatement ;
+    rdfs:range epig:CareerStatement .
+
+#################################################################
 #    Object Properties  —  PersonReference / CommunityReference
 #################################################################
 

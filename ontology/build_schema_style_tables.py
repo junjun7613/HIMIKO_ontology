@@ -313,6 +313,8 @@ def label_notes_cell(g: Graph, s, label: str) -> str:
 
     if (s, RDF.type, OWL.FunctionalProperty) in g:
         notes.append("関数的プロパティ")
+    if (s, RDF.type, OWL.TransitiveProperty) in g:
+        notes.append("推移的プロパティ")
 
     note_html = ""
     if notes:
@@ -423,7 +425,8 @@ def build_html(g: Graph, start_no: str) -> str:
 凡例 — <strong>URI</strong> は修飾名 (プレフィックス:ローカル名) で表記する。
 プロパティ欄の補足のうち <strong>(逆向き: …)</strong> は <code>owl:inverseOf</code>、
 <strong>(上位: …)</strong> は <code>rdfs:subPropertyOf</code>、
-<strong>関数的プロパティ</strong> は <code>owl:FunctionalProperty</code> を示す。
+<strong>関数的プロパティ</strong> は <code>owl:FunctionalProperty</code>、
+<strong>推移的プロパティ</strong> は <code>owl:TransitiveProperty</code> を示す。
 <strong>値域</strong> の <code>(A ∪ B)</code> は <code>owl:unionOf</code> による直和を表す。
 外部語彙 (rdfs, owl, xsd, oa, prov, foaf, hico, cito, geo, owltime, dcterms) は
 省略形のまま表記する。
