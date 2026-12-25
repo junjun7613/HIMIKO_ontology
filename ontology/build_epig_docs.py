@@ -27,7 +27,7 @@ SCRIPT_DIR = Path(__file__).parent
 EPIG_TTL = SCRIPT_DIR / "epig_ontology.ttl"
 HMKI_TTL = SCRIPT_DIR / "hmk_owl" / "himiko_intrinsic.ttl"
 
-EPIG_NS = "http://epigraphic-careers.org/ontology#"
+EPIG_NS = "https://epigratlas.com/ontology#"
 HMKI_NS = "urn:himiko:ontology:intrinsic:"
 HMKP_NS = "urn:himiko:ontology:physical:"
 HMKIA_NS = "urn:himiko:ontology:interpretation:"
@@ -425,7 +425,7 @@ def build_html(g_epig: Graph, g_hmki: Graph) -> str:
     toc_html = build_toc(epig_cls, epig_op, epig_dp, hmki_cls, hmki_op, hmki_dp)
 
     # Ontology metadata
-    onto_iri = URIRef("http://epigraphic-careers.org/ontology")
+    onto_iri = URIRef("https://epigratlas.com/ontology")
     version = ""
     for _, _, o in g_epig.triples((onto_iri, OWL.versionInfo, None)):
         version = str(o)
@@ -516,7 +516,7 @@ def build_html(g_epig: Graph, g_hmki: Graph) -> str:
       <h2>Introduction</h2>
       <div class="meta-block">
         <dl>
-          <dt>Ontology IRI</dt><dd><code>http://epigraphic-careers.org/ontology</code></dd>
+          <dt>Ontology IRI</dt><dd><code>https://epigratlas.com/ontology</code></dd>
           <dt>Version</dt><dd>{html.escape(version) or "—"}</dd>
           <dt>Creator</dt><dd>{html.escape(creator) or "—"}</dd>
           <dt>Imports</dt><dd><code>hmkp:</code>, <code>hmki:</code>, <code>hmkia:</code>, <code>prov:</code></dd>

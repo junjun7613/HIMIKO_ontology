@@ -11,7 +11,7 @@
       "ja": "碑文経歴オントロジー",
       "en": "Epigraphic Careers Ontology"
     },
-    "uri": "http://epigraphic-careers.org/ontology",
+    "uri": "https://epigratlas.com/ontology",
     "version": "2.0.0",
     "author": [
       "inscription_llm pipeline"
@@ -22,8 +22,8 @@
     "seeAlso": [
       "http://www.w3.org/ns/prov#"
     ],
-    "iri": "http://epigraphic-careers.org/ontology",
-    "baseIri": "http://epigraphic-careers.org/ontology"
+    "iri": "https://epigratlas.com/ontology",
+    "baseIri": "https://epigratlas.com/ontology"
   },
   "metrics": {
     "classCount": 15,
@@ -136,7 +136,7 @@
         "ja": "関係言及",
         "en": "Relationship Statement"
       },
-      "iri": "http://epigraphic-careers.org/ontology#RelationshipStatement",
+      "iri": "https://epigratlas.com/ontology#RelationshipStatement",
       "comment": {
         "ja": "碑文中で言及される人物間・人物-共同体間の関係。hmki:Statement のサブクラス。"
       },
@@ -175,7 +175,7 @@
         "ja": "属州",
         "en": "Province"
       },
-      "iri": "http://epigraphic-careers.org/ontology#Province",
+      "iri": "https://epigratlas.com/ontology#Province",
       "comment": {
         "ja": "ローマ属州。"
       },
@@ -198,7 +198,7 @@
         "ja": "共同体言及",
         "en": "Community Reference"
       },
-      "iri": "http://epigraphic-careers.org/ontology#CommunityReference",
+      "iri": "https://epigratlas.com/ontology#CommunityReference",
       "comment": {
         "ja": "碑文中における共同体への一回的な言及。hmki:EntityReference のサブクラス。"
       },
@@ -214,7 +214,7 @@
         "ja": "社会的身分",
         "en": "Social Status"
       },
-      "iri": "http://epigraphic-careers.org/ontology#SocialStatus",
+      "iri": "https://epigratlas.com/ontology#SocialStatus",
       "comment": {
         "ja": "人物の社会的身分の共有リソース (例: decurio)。"
       },
@@ -239,7 +239,7 @@
         "ja": "寄進言及",
         "en": "Benefaction Statement"
       },
-      "iri": "http://epigraphic-careers.org/ontology#BenefactionStatement",
+      "iri": "https://epigratlas.com/ontology#BenefactionStatement",
       "comment": {
         "ja": "碑文中で言及される寄進・恩恵行為。hmki:Statement のサブクラス。"
       },
@@ -255,7 +255,7 @@
         "ja": "人物言及",
         "en": "Person Reference"
       },
-      "iri": "http://epigraphic-careers.org/ontology#PersonReference",
+      "iri": "https://epigratlas.com/ontology#PersonReference",
       "comment": {
         "ja": "碑文中における人物への一回的な言及。hmki:EntityReference のサブクラス。"
       },
@@ -271,7 +271,7 @@
         "ja": "外部DBリンク",
         "en": "External Database Link"
       },
-      "iri": "http://epigraphic-careers.org/ontology#ExternalDatabaseLink",
+      "iri": "https://epigratlas.com/ontology#ExternalDatabaseLink",
       "comment": {
         "ja": "EDCS や SIRAR など外部データベースへの参照リソース。"
       },
@@ -284,7 +284,7 @@
         "ja": "碑文",
         "en": "Inscription"
       },
-      "iri": "http://epigraphic-careers.org/ontology#Inscription",
+      "iri": "https://epigratlas.com/ontology#Inscription",
       "comment": {
         "ja": "EDCS 由来の 1 碑文。hmkp:Source のサブクラスとして史料物理層に位置付けられる。"
       },
@@ -300,7 +300,7 @@
         "ja": "経歴言及",
         "en": "Career Statement"
       },
-      "iri": "http://epigraphic-careers.org/ontology#CareerStatement",
+      "iri": "https://epigratlas.com/ontology#CareerStatement",
       "comment": {
         "ja": "碑文中で言及される経歴・役職保持の出来事。hmki:Statement のサブクラス。"
       },
@@ -316,7 +316,7 @@
         "ja": "地名",
         "en": "Place"
       },
-      "iri": "http://epigraphic-careers.org/ontology#Place",
+      "iri": "https://epigratlas.com/ontology#Place",
       "comment": {
         "ja": "碑文の出土地。可能なら owl:sameAs で Pleiades に連結される。"
       },
@@ -353,7 +353,7 @@
         "ja": "神格タイプ",
         "en": "Divinity Type"
       },
-      "iri": "http://epigraphic-careers.org/ontology#DivinityType",
+      "iri": "https://epigratlas.com/ontology#DivinityType",
       "comment": {
         "ja": "神格化された人物の分類 (enrich divinity が生成)。"
       },
@@ -1335,7 +1335,7 @@
         "ja": "アクティビティ種別",
         "en": "activity type"
       },
-      "iri": "http://epigraphic-careers.org/ontology#activityType",
+      "iri": "https://epigratlas.com/ontology#activityType",
       "comment": {
         "ja": "InterpretationAct の実装レベル種別ラベル。\nInterpretationCreationAct: extract, reextract_relationships など。\nInterpretationUpdateAct: enrich_cost, enrich_career_location, enrich_divinity,\nenrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix など。"
       },
@@ -1349,7 +1349,7 @@
         "ja": "出土地",
         "en": "findspot"
       },
-      "iri": "http://epigraphic-careers.org/ontology#findspot",
+      "iri": "https://epigratlas.com/ontology#findspot",
       "domain": "class14",
       "range": "class13"
     },
@@ -1383,7 +1383,7 @@
         "ja": "出生地(正規化)",
         "en": "birth place (normalized)"
       },
-      "iri": "http://epigraphic-careers.org/ontology#birthPlaceNormalized",
+      "iri": "https://epigratlas.com/ontology#birthPlaceNormalized",
       "domain": "class2",
       "range": "datatype41"
     },
@@ -1394,7 +1394,7 @@
         "ja": "年代上限",
         "en": "dating to"
       },
-      "iri": "http://epigraphic-careers.org/ontology#datingTo",
+      "iri": "https://epigratlas.com/ontology#datingTo",
       "domain": "class14",
       "range": "datatype45"
     },
@@ -1405,7 +1405,7 @@
         "ja": "神格分類の根拠",
         "en": "divinity classification reasoning"
       },
-      "iri": "http://epigraphic-careers.org/ontology#divinityClassificationReasoning",
+      "iri": "https://epigratlas.com/ontology#divinityClassificationReasoning",
       "domain": "class2",
       "range": "datatype7"
     },
@@ -1424,7 +1424,7 @@
         "ja": "主体人物言及",
         "en": "subject"
       },
-      "iri": "http://epigraphic-careers.org/ontology#subject",
+      "iri": "https://epigratlas.com/ontology#subject",
       "comment": {
         "ja": "CareerStatement の主体となる人物言及。hmki:references のサブプロパティ。"
       },
@@ -1465,7 +1465,7 @@
         "ja": "受益者言及",
         "en": "recipient"
       },
-      "iri": "http://epigraphic-careers.org/ontology#recipient",
+      "iri": "https://epigratlas.com/ontology#recipient",
       "comment": {
         "ja": "BenefactionStatement の受益者となる言及。hmki:references のサブプロパティ。"
       },
@@ -1482,7 +1482,7 @@
         "ja": "寄進種別",
         "en": "benefaction type"
       },
-      "iri": "http://epigraphic-careers.org/ontology#benefactionType",
+      "iri": "https://epigratlas.com/ontology#benefactionType",
       "domain": "class12",
       "range": "datatype47"
     },
@@ -1493,7 +1493,7 @@
         "ja": "恵与主体言及",
         "en": "agent"
       },
-      "iri": "http://epigraphic-careers.org/ontology#agent",
+      "iri": "https://epigratlas.com/ontology#agent",
       "comment": {
         "ja": "BenefactionStatement の実施主体となる言及。hmki:references のサブプロパティ。"
       },
@@ -1510,7 +1510,7 @@
         "ja": "碑文を解釈する",
         "en": "interprets inscription"
       },
-      "iri": "http://epigraphic-careers.org/ontology#interpretsInscription",
+      "iri": "https://epigratlas.com/ontology#interpretsInscription",
       "comment": {
         "ja": "LLM 解釈グラフ (prov:Entity) から対象碑文へのリンク。"
       },
@@ -1524,7 +1524,7 @@
         "ja": "没地の根拠",
         "en": "death place evidence"
       },
-      "iri": "http://epigraphic-careers.org/ontology#deathPlaceEvidence",
+      "iri": "https://epigratlas.com/ontology#deathPlaceEvidence",
       "domain": "class2",
       "range": "datatype2"
     },
@@ -1535,7 +1535,7 @@
         "ja": "寄進テキスト",
         "en": "benefaction text"
       },
-      "iri": "http://epigraphic-careers.org/ontology#benefactionText",
+      "iri": "https://epigratlas.com/ontology#benefactionText",
       "domain": "class12",
       "range": "datatype20"
     },
@@ -1546,7 +1546,7 @@
         "ja": "注記",
         "en": "notes"
       },
-      "iri": "http://epigraphic-careers.org/ontology#notes",
+      "iri": "https://epigratlas.com/ontology#notes",
       "comment": {
         "ja": "寄進・共同体・関係などに付随する自由記述の注記。"
       },
@@ -1560,7 +1560,7 @@
         "ja": "属州",
         "en": "province"
       },
-      "iri": "http://epigraphic-careers.org/ontology#province",
+      "iri": "https://epigratlas.com/ontology#province",
       "domain": "class14",
       "range": "class5"
     },
@@ -1571,7 +1571,7 @@
         "ja": "没地の出典",
         "en": "death place source"
       },
-      "iri": "http://epigraphic-careers.org/ontology#deathPlaceSource",
+      "iri": "https://epigratlas.com/ontology#deathPlaceSource",
       "domain": "class2",
       "range": "datatype14"
     },
@@ -1582,7 +1582,7 @@
         "ja": "順序",
         "en": "order"
       },
-      "iri": "http://epigraphic-careers.org/ontology#order",
+      "iri": "https://epigratlas.com/ontology#order",
       "comment": {
         "ja": "経歴中での役職の並び順 (0 始まり)。"
       },
@@ -1599,7 +1599,7 @@
         "ja": "プラエノーメン",
         "en": "praenomen"
       },
-      "iri": "http://epigraphic-careers.org/ontology#praenomen",
+      "iri": "https://epigratlas.com/ontology#praenomen",
       "domain": "class2",
       "range": "datatype1"
     },
@@ -1610,7 +1610,7 @@
         "ja": "対象物(原文)",
         "en": "object text"
       },
-      "iri": "http://epigraphic-careers.org/ontology#objectText",
+      "iri": "https://epigratlas.com/ontology#objectText",
       "domain": "class12",
       "range": "datatype12"
     },
@@ -1621,7 +1621,7 @@
         "ja": "費用(数値)",
         "en": "cost (numeric)"
       },
-      "iri": "http://epigraphic-careers.org/ontology#costNumeric",
+      "iri": "https://epigratlas.com/ontology#costNumeric",
       "comment": {
         "ja": "enrich (cost) が付与した換算数値。"
       },
@@ -1635,7 +1635,7 @@
         "ja": "Pleiades ID",
         "en": "Pleiades ID"
       },
-      "iri": "http://epigraphic-careers.org/ontology#pleiadesId",
+      "iri": "https://epigratlas.com/ontology#pleiadesId",
       "comment": {
         "ja": "出土地に対応する Pleiades 地名典拠の数値 ID (例: 315223)。対応する典拠 URI は https://pleiades.stoa.org/places/<id> で構成される。"
       },
@@ -1649,7 +1649,7 @@
         "ja": "対象物の説明",
         "en": "object description"
       },
-      "iri": "http://epigraphic-careers.org/ontology#objectDescription",
+      "iri": "https://epigratlas.com/ontology#objectDescription",
       "domain": "class12",
       "range": "datatype46"
     },
@@ -1660,7 +1660,7 @@
         "ja": "役職の説明",
         "en": "position description"
       },
-      "iri": "http://epigraphic-careers.org/ontology#positionDescription",
+      "iri": "https://epigratlas.com/ontology#positionDescription",
       "domain": "class6",
       "range": "datatype4"
     },
@@ -1671,7 +1671,7 @@
         "ja": "ノーメン",
         "en": "nomen"
       },
-      "iri": "http://epigraphic-careers.org/ontology#nomen",
+      "iri": "https://epigratlas.com/ontology#nomen",
       "domain": "class2",
       "range": "datatype26"
     },
@@ -1682,7 +1682,7 @@
         "ja": "役職名(正規化)",
         "en": "position (normalized)"
       },
-      "iri": "http://epigraphic-careers.org/ontology#positionNormalized",
+      "iri": "https://epigratlas.com/ontology#positionNormalized",
       "domain": "class6",
       "range": "datatype17"
     },
@@ -1693,7 +1693,7 @@
         "ja": "性別",
         "en": "gender"
       },
-      "iri": "http://epigraphic-careers.org/ontology#gender",
+      "iri": "https://epigratlas.com/ontology#gender",
       "domain": "class2",
       "range": "datatype35"
     },
@@ -1704,7 +1704,7 @@
         "ja": "性別の根拠",
         "en": "gender evidence"
       },
-      "iri": "http://epigraphic-careers.org/ontology#genderEvidence",
+      "iri": "https://epigratlas.com/ontology#genderEvidence",
       "domain": "class2",
       "range": "datatype57"
     },
@@ -1715,7 +1715,7 @@
         "ja": "費用の原文",
         "en": "cost original text"
       },
-      "iri": "http://epigraphic-careers.org/ontology#costOriginalText",
+      "iri": "https://epigratlas.com/ontology#costOriginalText",
       "domain": "class12",
       "range": "datatype37"
     },
@@ -1726,7 +1726,7 @@
         "ja": "対象物種別",
         "en": "object type"
       },
-      "iri": "http://epigraphic-careers.org/ontology#objectType",
+      "iri": "https://epigratlas.com/ontology#objectType",
       "domain": "class12",
       "range": "datatype3"
     },
@@ -1737,7 +1737,7 @@
         "ja": "神格化されているか",
         "en": "is divinity"
       },
-      "iri": "http://epigraphic-careers.org/ontology#isDivinity",
+      "iri": "https://epigratlas.com/ontology#isDivinity",
       "domain": "class2",
       "range": "datatype25"
     },
@@ -1748,7 +1748,7 @@
         "ja": "EDCS ID",
         "en": "EDCS ID"
       },
-      "iri": "http://epigraphic-careers.org/ontology#edcsId",
+      "iri": "https://epigratlas.com/ontology#edcsId",
       "attributes": [
         "functional"
       ],
@@ -1762,7 +1762,7 @@
         "ja": "没地",
         "en": "death place"
       },
-      "iri": "http://epigraphic-careers.org/ontology#deathPlace",
+      "iri": "https://epigratlas.com/ontology#deathPlace",
       "domain": "class2",
       "range": "datatype16"
     },
@@ -1773,7 +1773,7 @@
         "ja": "正規化名",
         "en": "normalized name"
       },
-      "iri": "http://epigraphic-careers.org/ontology#normalizedName",
+      "iri": "https://epigratlas.com/ontology#normalizedName",
       "domain": "class16",
       "range": "datatype36"
     },
@@ -1784,7 +1784,7 @@
         "ja": "人名",
         "en": "person name"
       },
-      "iri": "http://epigraphic-careers.org/ontology#personName",
+      "iri": "https://epigratlas.com/ontology#personName",
       "domain": "class2",
       "range": "datatype51"
     },
@@ -1795,7 +1795,7 @@
         "ja": "役職地(正規化)",
         "en": "location (normalized)"
       },
-      "iri": "http://epigraphic-careers.org/ontology#locationNormalized",
+      "iri": "https://epigratlas.com/ontology#locationNormalized",
       "domain": "class6",
       "range": "datatype32"
     },
@@ -1806,7 +1806,7 @@
         "ja": "役職(抽象化)",
         "en": "position (abstract)"
       },
-      "iri": "http://epigraphic-careers.org/ontology#positionAbstract",
+      "iri": "https://epigratlas.com/ontology#positionAbstract",
       "domain": "class6",
       "range": "datatype56"
     },
@@ -1817,7 +1817,7 @@
         "ja": "共同体の説明",
         "en": "community description"
       },
-      "iri": "http://epigraphic-careers.org/ontology#communityDescription",
+      "iri": "https://epigratlas.com/ontology#communityDescription",
       "domain": "class15",
       "range": "datatype19"
     },
@@ -1828,7 +1828,7 @@
         "ja": "没年齢の根拠",
         "en": "age at death evidence"
       },
-      "iri": "http://epigraphic-careers.org/ontology#ageAtDeathEvidence",
+      "iri": "https://epigratlas.com/ontology#ageAtDeathEvidence",
       "domain": "class2",
       "range": "datatype34"
     },
@@ -1839,7 +1839,7 @@
         "ja": "役職地",
         "en": "location"
       },
-      "iri": "http://epigraphic-careers.org/ontology#location",
+      "iri": "https://epigratlas.com/ontology#location",
       "comment": {
         "ja": "enrich (career_location) が付与。役職を務めた場所。"
       },
@@ -1853,7 +1853,7 @@
         "ja": "コグノーメン",
         "en": "cognomen"
       },
-      "iri": "http://epigraphic-careers.org/ontology#cognomen",
+      "iri": "https://epigratlas.com/ontology#cognomen",
       "domain": "class2",
       "range": "datatype15"
     },
@@ -1864,7 +1864,7 @@
         "ja": "没年齢",
         "en": "age at death"
       },
-      "iri": "http://epigraphic-careers.org/ontology#ageAtDeath",
+      "iri": "https://epigratlas.com/ontology#ageAtDeath",
       "domain": "class2",
       "range": "datatype6"
     },
@@ -1875,7 +1875,7 @@
         "ja": "年代下限",
         "en": "dating from"
       },
-      "iri": "http://epigraphic-careers.org/ontology#datingFrom",
+      "iri": "https://epigratlas.com/ontology#datingFrom",
       "comment": {
         "ja": "碑文年代の始点 (年、負値で紀元前)。"
       },
@@ -1889,7 +1889,7 @@
         "ja": "役職地の根拠",
         "en": "location evidence"
       },
-      "iri": "http://epigraphic-careers.org/ontology#locationEvidence",
+      "iri": "https://epigratlas.com/ontology#locationEvidence",
       "domain": "class6",
       "range": "datatype42"
     },
@@ -1900,7 +1900,7 @@
         "ja": "外部DBリンク",
         "en": "external link"
       },
-      "iri": "http://epigraphic-careers.org/ontology#externalLink",
+      "iri": "https://epigratlas.com/ontology#externalLink",
       "domain": "class14",
       "range": "class11"
     },
@@ -1911,7 +1911,7 @@
         "ja": "役職種別",
         "en": "position type"
       },
-      "iri": "http://epigraphic-careers.org/ontology#positionType",
+      "iri": "https://epigratlas.com/ontology#positionType",
       "domain": "class6",
       "range": "datatype8"
     },
@@ -1922,7 +1922,7 @@
         "ja": "解釈注記",
         "en": "interpretation notes"
       },
-      "iri": "http://epigraphic-careers.org/ontology#interpretationNotes",
+      "iri": "https://epigratlas.com/ontology#interpretationNotes",
       "domain": "class14",
       "range": "datatype27"
     },
@@ -1933,7 +1933,7 @@
         "ja": "スクリプト",
         "en": "script"
       },
-      "iri": "http://epigraphic-careers.org/ontology#script",
+      "iri": "https://epigratlas.com/ontology#script",
       "comment": {
         "ja": "prov:Activity / hmkia:InterpretationAct を生成したスクリプトのファイル名。"
       },
@@ -1947,7 +1947,7 @@
         "ja": "社会的身分",
         "en": "social status"
       },
-      "iri": "http://epigraphic-careers.org/ontology#socialStatus",
+      "iri": "https://epigratlas.com/ontology#socialStatus",
       "domain": "class2",
       "range": "class7"
     },
@@ -1958,7 +1958,7 @@
         "ja": "出生地の根拠",
         "en": "birth place evidence"
       },
-      "iri": "http://epigraphic-careers.org/ontology#birthPlaceEvidence",
+      "iri": "https://epigratlas.com/ontology#birthPlaceEvidence",
       "domain": "class2",
       "range": "datatype21"
     },
@@ -1969,7 +1969,7 @@
         "ja": "出生地",
         "en": "birth place"
       },
-      "iri": "http://epigraphic-careers.org/ontology#birthPlace",
+      "iri": "https://epigratlas.com/ontology#birthPlace",
       "domain": "class2",
       "range": "datatype49"
     },
@@ -1980,7 +1980,7 @@
         "ja": "関係起点言及",
         "en": "source"
       },
-      "iri": "http://epigraphic-careers.org/ontology#source",
+      "iri": "https://epigratlas.com/ontology#source",
       "comment": {
         "ja": "RelationshipStatement の起点となる言及。hmki:references のサブプロパティ。"
       },
@@ -1997,7 +1997,7 @@
         "ja": "データベース名",
         "en": "database"
       },
-      "iri": "http://epigraphic-careers.org/ontology#database",
+      "iri": "https://epigratlas.com/ontology#database",
       "domain": "class11",
       "range": "datatype23"
     },
@@ -2008,7 +2008,7 @@
         "ja": "費用換算の根拠",
         "en": "cost conversion reasoning"
       },
-      "iri": "http://epigraphic-careers.org/ontology#costConversionReasoning",
+      "iri": "https://epigratlas.com/ontology#costConversionReasoning",
       "domain": "class12",
       "range": "datatype29"
     },
@@ -2019,7 +2019,7 @@
         "ja": "民族",
         "en": "ethnicity"
       },
-      "iri": "http://epigraphic-careers.org/ontology#ethnicity",
+      "iri": "https://epigratlas.com/ontology#ethnicity",
       "domain": "class2",
       "range": "datatype33"
     },
@@ -2030,7 +2030,7 @@
         "ja": "費用単位",
         "en": "cost unit"
       },
-      "iri": "http://epigraphic-careers.org/ontology#costUnit",
+      "iri": "https://epigratlas.com/ontology#costUnit",
       "domain": "class12",
       "range": "datatype31"
     },
@@ -2041,7 +2041,7 @@
         "ja": "根拠テキスト",
         "en": "evidence"
       },
-      "iri": "http://epigraphic-careers.org/ontology#evidence",
+      "iri": "https://epigratlas.com/ontology#evidence",
       "comment": {
         "ja": "碑文中の根拠となるテキスト。"
       },
@@ -2071,7 +2071,7 @@
         "ja": "碑文種別",
         "en": "inscription type"
       },
-      "iri": "http://epigraphic-careers.org/ontology#inscriptionType",
+      "iri": "https://epigratlas.com/ontology#inscriptionType",
       "comment": {
         "ja": "EDCS の status 値 (墓碑・奉献等)。複数値をとりうる。"
       },
@@ -2093,7 +2093,7 @@
         "ja": "関係プロパティ",
         "en": "relationship property"
       },
-      "iri": "http://epigraphic-careers.org/ontology#relationshipProperty",
+      "iri": "https://epigratlas.com/ontology#relationshipProperty",
       "domain": "class4",
       "range": "datatype5"
     },
@@ -2104,7 +2104,7 @@
         "ja": "役職名(原文)",
         "en": "position text"
       },
-      "iri": "http://epigraphic-careers.org/ontology#positionText",
+      "iri": "https://epigratlas.com/ontology#positionText",
       "domain": "class6",
       "range": "datatype52"
     },
@@ -2115,7 +2115,7 @@
         "ja": "刊行情報",
         "en": "publication"
       },
-      "iri": "http://epigraphic-careers.org/ontology#publication",
+      "iri": "https://epigratlas.com/ontology#publication",
       "comment": {
         "ja": "CIL 等の刊行参照 (例: CIL 08 23112)。"
       },
@@ -2129,7 +2129,7 @@
         "ja": "神格タイプ",
         "en": "divinity type"
       },
-      "iri": "http://epigraphic-careers.org/ontology#divinityType",
+      "iri": "https://epigratlas.com/ontology#divinityType",
       "domain": "class2",
       "range": "class1"
     },
@@ -2140,7 +2140,7 @@
         "ja": "関係種別",
         "en": "relationship type"
       },
-      "iri": "http://epigraphic-careers.org/ontology#relationshipType",
+      "iri": "https://epigratlas.com/ontology#relationshipType",
       "domain": "class4",
       "range": "datatype43"
     },
@@ -2151,7 +2151,7 @@
         "ja": "没地(正規化)",
         "en": "death place (normalized)"
       },
-      "iri": "http://epigraphic-careers.org/ontology#deathPlaceNormalized",
+      "iri": "https://epigratlas.com/ontology#deathPlaceNormalized",
       "domain": "class2",
       "range": "datatype39"
     },
@@ -2162,7 +2162,7 @@
         "ja": "碑文テキスト",
         "en": "inscription text"
       },
-      "iri": "http://epigraphic-careers.org/ontology#inscriptionText",
+      "iri": "https://epigratlas.com/ontology#inscriptionText",
       "domain": "class14",
       "range": "datatype54"
     },
@@ -2173,7 +2173,7 @@
         "ja": "関係対象言及",
         "en": "target"
       },
-      "iri": "http://epigraphic-careers.org/ontology#target",
+      "iri": "https://epigratlas.com/ontology#target",
       "comment": {
         "ja": "RelationshipStatement の対象となる言及。hmki:references のサブプロパティ。"
       },
@@ -2190,7 +2190,7 @@
         "ja": "身分の根拠",
         "en": "social status evidence"
       },
-      "iri": "http://epigraphic-careers.org/ontology#socialStatusEvidence",
+      "iri": "https://epigratlas.com/ontology#socialStatusEvidence",
       "domain": "class2",
       "range": "datatype10"
     },
@@ -2201,7 +2201,7 @@
         "ja": "外部ID",
         "en": "external ID"
       },
-      "iri": "http://epigraphic-careers.org/ontology#externalId",
+      "iri": "https://epigratlas.com/ontology#externalId",
       "domain": "class11",
       "range": "datatype55"
     },
@@ -2212,7 +2212,7 @@
         "ja": "民族の根拠",
         "en": "ethnicity evidence"
       },
-      "iri": "http://epigraphic-careers.org/ontology#ethnicityEvidence",
+      "iri": "https://epigratlas.com/ontology#ethnicityEvidence",
       "domain": "class2",
       "range": "datatype40"
     },
@@ -2223,7 +2223,7 @@
         "ja": "共同体種別",
         "en": "community type"
       },
-      "iri": "http://epigraphic-careers.org/ontology#communityType",
+      "iri": "https://epigratlas.com/ontology#communityType",
       "domain": "class15",
       "range": "datatype38"
     }

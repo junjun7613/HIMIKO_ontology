@@ -31,7 +31,7 @@ from rdflib import Graph, URIRef, Literal, OWL, RDF, RDFS
 from rdflib.namespace import DCTERMS
 
 HIMIKO_ONTO_IRI = "http://purl.org/atag/himiko/ontology"
-EPIG_ONTO_IRI = "http://epigraphic-careers.org/ontology"
+EPIG_ONTO_IRI = "https://epigratlas.com/ontology"
 
 LAYER_TAG = {
     "urn:himiko:ontology:physical:":       "hmkp_",

@@ -1,8 +1,8 @@
-@prefix epig:    <http://epigraphic-careers.org/ontology#> .
-@prefix epigf:   <http://epigraphic-careers.org/ontology/funding/> .
-@prefix epigo:   <http://epigraphic-careers.org/ontology/object/> .
-@prefix epigs:   <http://epigraphic-careers.org/ontology/status/> .
-@prefix epigp:   <http://epigraphic-careers.org/ontology/position/> .
+@prefix epig:    <https://epigratlas.com/ontology#> .
+@prefix epigf:   <https://epigratlas.com/ontology/funding/> .
+@prefix epigo:   <https://epigratlas.com/ontology/object/> .
+@prefix epigs:   <https://epigratlas.com/ontology/status/> .
+@prefix epigp:   <https://epigratlas.com/ontology/position/> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
@@ -21,7 +21,7 @@
 #    Ontology metadata
 #################################################################
 
-<http://epigraphic-careers.org/ontology> a owl:Ontology ;
+<https://epigratlas.com/ontology> a owl:Ontology ;
     dcterms:title "Epigraphic Careers Ontology"@en ;
     dcterms:title "碑文経歴オントロジー"@ja ;
     dcterms:description """ローマ碑文 (EDCS) から LLM で抽出した人物・経歴・寄進・共同体・
@@ -87,7 +87,7 @@ epig:SocialStatusStatement a owl:Class ;
 
 epig:FundingType a owl:Class ;
     rdfs:label "Funding Type"@en , "財源種別"@ja ;
-    rdfs:comment "財源の抽象カテゴリを表すコントロールドボキャブラリ。epigf: 名前空間（http://epigraphic-careers.org/ontology/funding/）下のURIとして定義。"@ja ;
+    rdfs:comment "財源の抽象カテゴリを表すコントロールドボキャブラリ。epigf: 名前空間（https://epigratlas.com/ontology/funding/）下のURIとして定義。"@ja ;
     rdfs:subClassOf skos:Concept .
 
 #    FundingType — コントロールドボキャブラリ個体
@@ -124,7 +124,7 @@ epigf:fine a epig:FundingType ;
 
 epig:ObjectCategory a owl:Class ;
     rdfs:label "Object Category"@en , "寄進対象カテゴリ"@ja ;
-    rdfs:comment "寄進対象の抽象カテゴリを表すコントロールドボキャブラリ。epigo: 名前空間（http://epigraphic-careers.org/ontology/object/）下のURIとして定義。第1階層（9種・固定）と第2階層（拡張可能）の2階層からなり、階層関係は skos:broader で表す。第2階層の個体はすべて第1階層のいずれかを skos:broader に持つため、第1階層への集約は skos:broader を辿ることで行える。"@ja ;
+    rdfs:comment "寄進対象の抽象カテゴリを表すコントロールドボキャブラリ。epigo: 名前空間（https://epigratlas.com/ontology/object/）下のURIとして定義。第1階層（9種・固定）と第2階層（拡張可能）の2階層からなり、階層関係は skos:broader で表す。第2階層の個体はすべて第1階層のいずれかを skos:broader に持つため、第1階層への集約は skos:broader を辿ることで行える。"@ja ;
     rdfs:subClassOf skos:Concept .
 
 #    ObjectCategory — 第1階層（9種・固定）
@@ -512,7 +512,7 @@ epig:Place a owl:Class ;
 
 epig:Position a owl:Class ;
     rdfs:label "Position"@en , "官職"@ja ;
-    rdfs:comment "官職・称号のコントロールドボキャブラリ。epigp: 名前空間（http://epigraphic-careers.org/ontology/position/）下のURIとして定義。epig:ObjectCategory / epig:SocialStatus と異なり全件の統制は行わない。position は役職名そのものでありローマの官職は本来多様であるため、全659種のうち主要な52種（89.7%）のみを定義する。統制対象外は epig:positionAbstract に文字列として残る。階層は原則としてフラットで、skos:broader は pontifex_maximus → pontifex のように意味上の包含が明らかな場合にのみ用いる。"@ja ;
+    rdfs:comment "官職・称号のコントロールドボキャブラリ。epigp: 名前空間（https://epigratlas.com/ontology/position/）下のURIとして定義。epig:ObjectCategory / epig:SocialStatus と異なり全件の統制は行わない。position は役職名そのものでありローマの官職は本来多様であるため、全659種のうち主要な52種（89.7%）のみを定義する。統制対象外は epig:positionAbstract に文字列として残る。階層は原則としてフラットで、skos:broader は pontifex_maximus → pontifex のように意味上の包含が明らかな場合にのみ用いる。"@ja ;
     rdfs:subClassOf skos:Concept .
 
 epig:PositionType a owl:Class ;
@@ -925,7 +925,7 @@ epigp:victory_title a epig:Position ;
 
 epig:SocialStatus a owl:Class ;
     rdfs:label "Social Status"@en , "社会的身分"@ja ;
-    rdfs:comment "人物の社会的身分を表すコントロールドボキャブラリ。epigs: 名前空間（http://epigraphic-careers.org/ontology/status/）下のURIとして定義。第1階層（6種・固定）と第2階層（拡張可能）の2階層からなり、階層関係は skos:broader で表す。epig:ObjectCategory と異なり、1人物が複数の身分を同時に持ちうるため、epig:SocialStatusStatement を介して多値で記述する。役職（aedilis, flamen 等）は本語彙では扱わず epig:CareerStatement / epig:CareerPosition に委ねる。宗教については『役職』を career_path に、『立場』（martyr, monk 等）を本語彙の epigs:religious に振り分ける。"@ja ;
+    rdfs:comment "人物の社会的身分を表すコントロールドボキャブラリ。epigs: 名前空間（https://epigratlas.com/ontology/status/）下のURIとして定義。第1階層（6種・固定）と第2階層（拡張可能）の2階層からなり、階層関係は skos:broader で表す。epig:ObjectCategory と異なり、1人物が複数の身分を同時に持ちうるため、epig:SocialStatusStatement を介して多値で記述する。役職（aedilis, flamen 等）は本語彙では扱わず epig:CareerStatement / epig:CareerPosition に委ねる。宗教については『役職』を career_path に、『立場』（martyr, monk 等）を本語彙の epigs:religious に振り分ける。"@ja ;
     rdfs:subClassOf skos:Concept .
 
 #################################################################

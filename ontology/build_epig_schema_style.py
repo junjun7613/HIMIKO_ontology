@@ -33,7 +33,7 @@ from rdflib.namespace import RDF, RDFS, OWL
 
 SCRIPT_DIR = Path(__file__).parent
 EPIG_TTL = SCRIPT_DIR / "epig_ontology.ttl"
-EPIG_NS = "http://epigraphic-careers.org/ontology#"
+EPIG_NS = "https://epigratlas.com/ontology#"
 
 PREFIXES = {
     "epig":    EPIG_NS,

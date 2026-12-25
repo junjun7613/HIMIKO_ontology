@@ -27,7 +27,7 @@ from rdflib.namespace import RDF, RDFS, OWL
 SCRIPT_DIR = Path(__file__).parent
 EPIG_TTL = SCRIPT_DIR / "epig_ontology.ttl"
 
-EPIG_NS = "http://epigraphic-careers.org/ontology#"
+EPIG_NS = "https://epigratlas.com/ontology#"
 
 COMMON_PREFIXES = {
     "rdf":     "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
