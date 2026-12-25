@@ -32,7 +32,7 @@
 hmkia:InterpretationAct）を加えた四つの部分に分割される。
 
 　　V = Vₚ ⊔ Vᵢ ⊔ Vₑ ⊔ Vₐ
-　　　（Vₚ：史料物理層、Vᵢ：史料内在知識層、Vₑ：外在知識層、Vₐ：解釈行為）
+　　　（Vₚ：史料テキスト層、Vᵢ：史料内在知識層、Vₑ：外在知識層、Vₐ：解釈行為）
 
 各ノードには型付け関数 τ : V → 𝒞 によってクラスが与えられる。本モデルが導入
 する主要概念（7 概念）は各層のクラス集合に配置される。
@@ -42,69 +42,83 @@ hmkia:InterpretationAct）を加えた四つの部分に分割される。
 　　𝒞ₑ = { Entity In Context, Entity }
 　　𝒞ₐ = { Interpretation Act }
 
-（実装では Source Fragment を文字レベルに具体化した Text／Character
-〔hmkp:Text, hmkp:Character〕として、また Micro Knowledge を Statement
-〔hmki:Statement〕として表現する。）
+（実装では Source Fragment を、テキスト〔hmkp:Text〕の版〔hmkp:TextVersion〕の本文上の
+範囲として具体化し、Micro Knowledge を Statement〔hmki:Statement〕として表現する。）
 
 
-■ 史料物理層：文字の線形順序
+■ 史料テキスト層：版つきテキストと本文上の範囲
 
-　史料物理層は、3.2.1 項で述べた ATAG の方針に従い、テキストを文字（Character,
-hmkp:Character）を最小単位とする列として構造化する。テキスト t が担う文字集合を
-Cₜ とし、「次の文字」関係（hmkp:next）が関数的（owl:FunctionalProperty）である
-ことから、後続を与える単射かつ非巡回の部分関数
+　史料テキスト層は、史料が担うテキスト（hmkp:Text）と、その読みによる本文を持つ版
+（hmkp:TextVersion）とを区別する。Unicode コードポイントの集合を Σ とする。版は、読みの
+対象であるテキスト（hmkp:isReadingOf）と本文の文字列（hmkp:textContent）をそれぞれ一つ
+持ち、いずれのプロパティも関数的（owl:FunctionalProperty）であることから、二つの関数
 
-　　next : Cₜ ⇀ Cₜ
+　　π : TextVersion → Text,　　w : TextVersion → Σ*
 
-が定まる。これにより (Cₜ, next) は先頭文字（hmkp:firstChar）を起点とする線形順序
-をなし、位置写像 o : Cₜ → ℕ を
+が定まる。テキスト t の読みの全体は、ファイバー π⁻¹(t) として表される。文字の位置は
+本文上の 0 始まりの番号
 
-　　o(next(c)) = o(c) + 1,　　o(firstChar(t)) = 0
+　　Pos(v) = { 0, 1, …, |w(v)|−1 } ⊂ ℕ
 
-によって与えることができる。すなわち文字列は自然数の始切片と同型な鎖である。
-テキスト上の領域を参照するアノテーション（Annotation, hmkp:Annotation）a は、
-始点・終点（hmkp:start, hmkp:end）によって規定される半開区間
+で表し、その順序は ℕ の順序そのものである。したがって、文字ごとのノードや文字どうしを
+つなぐ関係は要しない。版の本文上の範囲の全体を
 
-　　ρ(a) = [ start(a), end(a) ),
-　　{ c ∈ Cₜ | start(a) ≤ o(c) < end(a) }
+　　ℐ = { (v, [i, j)) | v ∈ TextVersion, 0 ≤ i ≤ j ≤ |w(v)| }
 
-として、この順序上の部分列を指す。同一箇所への複数アノテーションやアノテーション
-への再アノテーションは、いずれも同じ Cₜ 上の区間を指す複数の a として無制約に共存
-できる（3.2.1 項で述べた ATAG の柔軟性）。
+とおくと、テキストに付くアノテーション（Annotation, oa:Annotation）は、一つ以上の範囲を
+対象とする写像
+
+　　ρ : Annotation → 𝒫(ℐ) ∖ {∅}
+
+として与えられる。v は oa:hasSource、i, j は oa:TextPositionSelector の oa:start, oa:end
+で示し、oa:end の位置は範囲に含まれない。i = j の範囲は、行頭など、文字を含まない位置
+だけを指す。範囲は必ずどの版の上のものかを伴うので、本文の読みが改まっても、古い範囲の
+意味は変わらない。同一箇所への複数のアノテーションは、同じ範囲を対象とする複数の a として
+無制約に共存できる。なお、文字（Character, hmkp:Character）は、字形など、その文字自体に
+記述が付く場合にだけ作り、版と位置（hmkp:offset）の組によって定まる。
 
 　〔記述論理による対応（実装）〕
-　　Func(next),　Func(firstChar),　Func(offset)
-　　Text ⊑ ≤1 firstChar.Character
-　　Annotation ⊑ ∃ hasRange.Character
+　　Func(isReadingOf),　Func(textContent),　Func(offset)
+　　∃ isReadingOf.⊤ ⊑ TextVersion
+　　⊤ ⊑ ∀ isReadingOf.Text
 
 
-■ 史料内在知識層：文字集合に接地する言及
+■ 史料内在知識層：本文の範囲に接地する言及
 
 　史料内在知識層では、史料に記述される出来事・状態・関係性をイベント言及
-（Micro Knowledge／Statement, hmki:Statement）として表現する。各言及は、それが
-根拠とする史料上の文字を指すことで物理層に接地する。この接地関係（hmki:mentions）
-は複数の文字にまたがりうるため、文字集合のべき集合への写像
-
-　　μ : Micro Knowledge → 𝒫(C)
-
-として与えられる（C は全文字の集合）。言及を構成する人物・場所・組織などは、史料
-横断的な普遍的実体としてではなく、その史料における一回的なエンティティ言及（Entity
-Reference, hmki:EntityReference）として表現され、
+（Micro Knowledge／Statement, hmki:Statement）として表現する。言及を構成する人物・場所・
+組織などは、史料横断的な普遍的実体としてではなく、その史料における一回的なエンティティ
+言及（Entity Reference, hmki:EntityReference）として表現され、
 
 　　refs : Micro Knowledge → 𝒫(Entity Reference)
 
-によって参照される（hmki:references）。各エンティティ言及もまた range : Entity
-Reference → 𝒫(C) により文字範囲に接地する。さらに、3.2.2 項で述べたとおりイベント
-言及どうしは時系列・因果などの意味的関係によって再帰的に接続されうる。これを二項関係
+によって参照される（hmki:references）。
+
+　これらの言及は、二つの仕方で史料テキスト層に結ばれる。第一に、版がその内容として何に
+言及するかを、関係
+
+　　M ⊆ TextVersion × Vᵢ　　（hmkp:mentions）
+
+が示す。何に言及しているかは読みについての判断であるため、テキストではなく版から結ぶ。
+第二に、言及が本文のどこに基づくかを、その言及を本体（oa:hasBody）とするアノテーションが
+示す。言及 m の根拠は、そうしたアノテーションの対象範囲をすべて合わせた
+
+　　μ : Vᵢ → 𝒫(ℐ),　　μ(m) = ⋃ { ρ(a) | (a, hasBody, m) ∈ E }
+
+である。離れた複数の箇所に基づく言及は μ(m) が複数の範囲を含むことで表され、範囲への
+紐付けがまだない言及では μ(m) = ∅ となる。
+
+　さらに、3.2.2 項で述べたとおりイベント言及どうしは時系列・因果などの意味的関係によって
+再帰的に接続されうる。これを二項関係
 
 　　R_rel ⊆ Micro Knowledge × Micro Knowledge
 
 とし、時系列・因果はその部分関係 R_≺, R_cause ⊆ R_rel として区別する
 （hmki:precedes, hmki:causedBy ⊑ hmki:relatedTo）。また、時系列とは独立にテキスト
 上の言及順を推移的な部分関係 R_◁ ⊆ R_rel（R_◁ ∘ R_◁ ⊆ R_◁）として表す
-（hmki:mentionedBefore ⊑ hmki:relatedTo）。言及順は原理的には文字範囲と文字順から
-導かれ、それが得られる場合はそちらが優先する。本関係は文字への接地を欠くイベント
-言及の言及順を直接記述するために用いる。
+（hmki:mentionedBefore ⊑ hmki:relatedTo）。言及が本文の範囲に結ばれている場合は、範囲の
+位置（oa:start）から導かれる順序が優先する。本関係は、範囲への紐付けを欠くイベント言及の
+言及順を直接記述するために用いる。
 
 
 ■ 外在知識層：三段階の参照構造
@@ -147,51 +161,53 @@ Reference → 𝒫(C) により文字範囲に接地する。さらに、3.2.2 �
 　　V_know = Vₚᵃⁿⁿ ∪ Vᵢ ∪ Vₑ
 
 （アノテーション・イベント言及・エンティティ言及・文脈付き実体・普遍的実体など）と
-すると、生成関係（hmkia:generatedBy）は V_know から解釈行為への全域関数
+すると、一つのリソースを生成する解釈行為は一つであることから、生成関係
+（prov:wasGeneratedBy）は V_know から解釈行為への全域関数
 
 　　γ : V_know → Interpretation Act
 
 を与える。これが「原則としてすべてのデータに生成コンテキストが付与される」（3.2.4 項）
 ことの形式的内容であり、γ の定義域が前三層のノード全体、値域が解釈行為層 Vₐ に完全に
 収まる、という事実が「解釈行為が三層を横断する」ことの厳密な言い換えである。各解釈行為
-は生成主体（Agent, hmkia:Agent）と生成日時（hmkia:hasDate）を保持し、解釈行為どうしは
-支持・批判・修正の関係
+は生成主体（prov:wasAssociatedWith）と生成日時（prov:startedAtTime）を保持し、
+解釈行為どうしは支持・批判・修正の関係
 
 　　R_A ⊆ Interpretation Act²,
-　　R_A = supports ⊔ critiques ⊔ revises
+　　R_A = R_agree ∪ R_disagree ∪ R_revise
 
-によって再帰的に接続される（hmkia:supports, hmkia:critiques, hmkia:revises；
-CiTO/HiCO に対応）。
+によって再帰的に接続される（それぞれ cito:agreesWith, cito:disagreesWith,
+hmkia:revises）。
 
 　〔記述論理による対応（実装）〕
-　　V_know ⊑ =1 generatedBy.InterpretationAct　（γ の全域性・一意性）
+　　V_know ⊑ =1 wasGeneratedBy.InterpretationAct　（γ の全域性・一意性）
 
 
 ■ 全体の要約
 
 　以上をまとめると、HIMIKO は次の四つの構成要素の合成として一意に定まる。
 
-　　(C, next) ──μ──▶ (Micro Knowledge, R_rel) ──κ──▶
+　　(TextVersion, w) ◀──μ── (Micro Knowledge, R_rel) ──κ──▶
 　　　　　　　　　　　(Entity In Context → Entity) ──γ──▶ Interpretation Act
 
-　　　　※ μ は Micro Knowledge から (C, next) の文字集合への接地写像。
+　　　　※ μ は Micro Knowledge から、版の本文上の範囲への接地写像。
 
-すなわち、文字を最小単位とする線形順序、その部分集合に接地するイベント言及のグラフ、
+すなわち、本文を持つテキストの版、その本文上の範囲に接地するイベント言及のグラフ、
 文脈付き実体を経由して普遍的実体へ収束する参照構造、そして前三層のすべてのリソースを
-解釈行為へ写す生成関数 γ の四者である。とりわけ、next・contextualAspectOf・
-generatedBy などの関数性（Func）が、物理層を線形順序に、外在層を普遍的実体への写像に、
-解釈行為を全リソース上の全域関数に確定させており、これらがモデルの骨格をなす。
+解釈行為へ写す生成関数 γ の四者である。とりわけ、isReadingOf・textContent・
+contextualAspectOf の関数性（Func）が、版とテキスト・本文との対応、および文脈付き実体と
+普遍的実体との対応を写像に定め、生成する解釈行為の一意性が、生成関係を全リソース上の
+全域関数に定める。これらがモデルの骨格をなす。
 
 
 ────────────────────────────────────────────────────────────────────
  使用した Unicode 記号の凡例（Word で文字化けした場合の確認用）
 ────────────────────────────────────────────────────────────────────
 　⊆ 部分集合　　× 直積　　⊔ 非交和　　∪ 和集合　　∈ 属する
-　→ 写像（全域）　⇀ 部分写像　　↦ 元の対応　　◀▶ 矢印（要約図）
-　𝒞 クラス集合（花文字C）　𝒫 べき集合（花文字P）　ℕ 自然数
-　τ タウ（型付け関数）　μ ミュー　κ カッパ　γ ガンマ　ρ ロー　o 位置写像
+　→ 写像（全域）　∖ 差集合　∅ 空集合　⋃ 族の和集合　　◀▶ 矢印（要約図）
+　𝒞 クラス集合（花文字C）　𝒫 べき集合（花文字P）　ℐ 範囲の集合（花文字I）　ℕ 自然数
+　τ タウ（型付け関数）　μ ミュー　κ カッパ　γ ガンマ　ρ ロー　π パイ　Σ シグマ　w 本文
 　≤ 以下　< 未満　≥ 以上　≠ 等しくない
-　⊑ 包摂（DL）　∃ 存在　∀ 全称　=1／≤1 基数制約（DL）
-　Vₚ Vᵢ Vₑ Vₐ 下付き（物理/内在/外在/解釈）　Cₜ 下付き t　κ⁻¹ 逆像
+　⊤ 全体（DL）　⊑ 包摂（DL）　∃ 存在　∀ 全称　=1／≤1 基数制約（DL）
+　Vₚ Vᵢ Vₑ Vₐ 下付き（テキスト/内在/外在/解釈）　κ⁻¹ π⁻¹ 逆像
 　Vₚᵃⁿⁿ 上付き ann　Act² 上付き 2　R_rel R_≺ R_cause R_prec R_A 関係（下付きは _ で表記）
 ════════════════════════════════════════════════════════════════════

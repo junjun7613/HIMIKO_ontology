@@ -33,7 +33,7 @@ HIMIKO に基づく歴史マイクロナレッジは、ノードをクラスで�
 （Interpretation Act, \texttt{hmkia:InterpretationAct}）を加えた四つの部分に分割される。
 \[
   V \;=\;
-  \underbrace{V_{P}}_{\text{史料物理層}} \ \sqcup\
+  \underbrace{V_{P}}_{\text{史料テキスト層}} \ \sqcup\
   \underbrace{V_{I}}_{\text{史料内在知識層}} \ \sqcup\
   \underbrace{V_{E}}_{\text{外在知識層}} \ \sqcup\
   \underbrace{V_{A}}_{\text{解釈行為}}
@@ -46,67 +46,89 @@ HIMIKO に基づく歴史マイクロナレッジは、ノードをクラスで�
   \mathcal{C}_E &= \{\,\text{Entity In Context},\ \text{Entity}\,\}, \\
   \mathcal{C}_A &= \{\,\text{Interpretation Act}\,\}.
 \end{align*}
-（実装では Source Fragment を文字レベルに具体化した Text/Character
-〔\texttt{hmkp:Text}, \texttt{hmkp:Character}〕として、
-また Micro Knowledge を Statement〔\texttt{hmki:Statement}〕として表現する。）
+（実装では Source Fragment を、テキスト〔\texttt{hmkp:Text}〕の版
+〔\texttt{hmkp:TextVersion}〕の本文上の範囲として具体化し、
+Micro Knowledge を Statement〔\texttt{hmki:Statement}〕として表現する。）
 
-\subsubsection*{史料物理層：文字の線形順序}
+\subsubsection*{史料テキスト層：版つきテキストと本文上の範囲}
 
-史料物理層は、\ref{sec:physical}項で述べた ATAG の方針に従い、
-テキストを文字（Character, \texttt{hmkp:Character}）を最小単位とする列として構造化する。
-テキスト $t$ が担う文字集合を $C_t$ とし、「次の文字」関係
-（\texttt{hmkp:next}）が関数的（\texttt{owl:FunctionalProperty}）であることから、
-後続を与える単射かつ非巡回の部分関数
+史料テキスト層は、史料が担うテキスト（\texttt{hmkp:Text}）と、
+その読みによる本文を持つ版（\texttt{hmkp:TextVersion}）とを区別する。
+Unicode コードポイントの集合を $\Sigma$ とする。
+版は、読みの対象であるテキスト（\texttt{hmkp:isReadingOf}）と
+本文の文字列（\texttt{hmkp:textContent}）をそれぞれ一つ持ち、
+いずれのプロパティも関数的（\texttt{owl:FunctionalProperty}）であることから、二つの関数
 \[
-  \mathrm{next}: C_t \rightharpoonup C_t
-\]
-が定まる。これにより $(C_t,\ \mathrm{next})$ は先頭文字（\texttt{hmkp:firstChar}）を
-起点とする線形順序をなし、位置写像 $o : C_t \to \mathbb{N}$ を
-\[
-  o\bigl(\mathrm{next}(c)\bigr) = o(c)+1, \qquad
-  o\bigl(\text{firstChar}(t)\bigr) = 0
-\]
-によって与えることができる。すなわち文字列は自然数の始切片と同型な鎖である。
-テキスト上の領域を参照するアノテーション（Annotation, \texttt{hmkp:Annotation}）$a$ は、
-始点・終点（\texttt{hmkp:start}, \texttt{hmkp:end}）によって規定される半開区間
-\[
-  \rho(a) = \bigl[\,\mathrm{start}(a),\ \mathrm{end}(a)\,\bigr),
+  \pi:\ \text{TextVersion} \to \text{Text},
   \qquad
-  \{\, c \in C_t \mid \mathrm{start}(a) \le o(c) < \mathrm{end}(a)\,\}
+  w:\ \text{TextVersion} \to \Sigma^{*}
 \]
-として、この順序上の部分列を指す。同一箇所への複数アノテーションや
-アノテーションへの再アノテーションは、いずれも同じ $C_t$ 上の区間を指す
-複数の $a$ として無制約に共存できる（\ref{sec:physical}項で述べた ATAG の柔軟性）。
+が定まる。テキスト $t$ の読みの全体は、ファイバー $\pi^{-1}(t)$ として表される。
+文字の位置は本文上の 0 始まりの番号
+\[
+  \mathrm{Pos}(v) = \{\,0,\ 1,\ \dots,\ |w(v)|-1\,\} \subset \mathbb{N}
+\]
+で表し、その順序は $\mathbb{N}$ の順序そのものである。
+したがって、文字ごとのノードや文字どうしをつなぐ関係は要しない。
+版の本文上の範囲の全体を
+\[
+  \mathcal{I} = \bigl\{\, (v,\ [i,\,j)) \bigm|
+     v \in \text{TextVersion},\ 0 \le i \le j \le |w(v)| \,\bigr\}
+\]
+とおくと、テキストに付くアノテーション（Annotation, \texttt{oa:Annotation}）は、
+一つ以上の範囲を対象とする写像
+\[
+  \rho:\ \text{Annotation} \ \longrightarrow\ \mathcal{P}(\mathcal{I}) \setminus \{\varnothing\}
+\]
+として与えられる。$v$ は \texttt{oa:hasSource}、$i,\,j$ は
+\texttt{oa:TextPositionSelector} の \texttt{oa:start}, \texttt{oa:end} で示し、
+\texttt{oa:end} の位置は範囲に含まれない。$i=j$ の範囲は、行頭など、
+文字を含まない位置だけを指す。
+範囲は必ずどの版の上のものかを伴うので、本文の読みが改まっても、古い範囲の意味は変わらない。
+同一箇所への複数のアノテーションは、同じ範囲を対象とする複数の $a$ として
+無制約に共存できる。
+なお、文字（Character, \texttt{hmkp:Character}）は、字形など、その文字自体に記述が付く場合にだけ作り、
+版と位置（\texttt{hmkp:offset}）の組によって定まる。
 
 \paragraph{記述論理による対応（実装）。}
-上記の関数性・区間参照は実装オントロジーにおいて次の公理に対応する。
+上記の関数性は、実装オントロジーにおいて次の公理に対応する。
 \begin{align*}
-  &\mathsf{Func}(\texttt{next}),\quad
-   \mathsf{Func}(\texttt{firstChar}),\quad
+  &\mathsf{Func}(\texttt{isReadingOf}),\quad
+   \mathsf{Func}(\texttt{textContent}),\quad
    \mathsf{Func}(\texttt{offset}) \\
-  &\texttt{Text} \sqsubseteq {\le}1\,\texttt{firstChar}.\texttt{Character},\qquad
-   \texttt{Annotation} \sqsubseteq \exists\,\texttt{hasRange}.\texttt{Character}
+  &\exists\,\texttt{isReadingOf}.\top \sqsubseteq \texttt{TextVersion},\qquad
+   \top \sqsubseteq \forall\,\texttt{isReadingOf}.\texttt{Text}
 \end{align*}
 
-\subsubsection*{史料内在知識層：文字集合に接地する言及}
+\subsubsection*{史料内在知識層：本文の範囲に接地する言及}
 
 史料内在知識層では、史料に記述される出来事・状態・関係性を
 イベント言及（Micro Knowledge / Statement, \texttt{hmki:Statement}）として表現する。
-各言及は、それが根拠とする史料上の文字を指すことで物理層に接地する。
-この接地関係（\texttt{hmki:mentions}）は複数の文字にまたがりうるため、
-文字集合のべき集合への写像
-\[
-  \mu:\ \text{Micro Knowledge} \ \longrightarrow\ \mathcal{P}(C)
-\]
-として与えられる（$C$ は全文字の集合）。
 言及を構成する人物・場所・組織などは、史料横断的な普遍的実体としてではなく、
 その史料における一回的なエンティティ言及
 （Entity Reference, \texttt{hmki:EntityReference}）として表現され、
 \[
   \mathrm{refs}:\ \text{Micro Knowledge} \ \longrightarrow\ \mathcal{P}(\text{Entity Reference})
 \]
-によって参照される（\texttt{hmki:references}）。各エンティティ言及もまた
-$\mathrm{range} : \text{Entity Reference} \to \mathcal{P}(C)$ により文字範囲に接地する。
+によって参照される（\texttt{hmki:references}）。
+
+これらの言及は、二つの仕方で史料テキスト層に結ばれる。
+第一に、版がその内容として何に言及するかを、関係
+\[
+  M \subseteq \text{TextVersion} \times V_I
+  \qquad (\texttt{hmkp:mentions})
+\]
+が示す。何に言及しているかは読みについての判断であるため、テキストではなく版から結ぶ。
+第二に、言及が本文のどこに基づくかを、その言及を本体（\texttt{oa:hasBody}）とする
+アノテーションが示す。言及 $m$ の根拠は、そうしたアノテーションの対象範囲をすべて合わせた
+\[
+  \mu:\ V_I \ \longrightarrow\ \mathcal{P}(\mathcal{I}),
+  \qquad
+  \mu(m) = \bigcup\,\bigl\{\, \rho(a) \bigm| (a,\ \texttt{hasBody},\ m) \in E \,\bigr\}
+\]
+である。離れた複数の箇所に基づく言及は $\mu(m)$ が複数の範囲を含むことで表され、
+範囲への紐付けがまだない言及では $\mu(m) = \varnothing$ となる。
+
 さらに、\ref{sec:intrinsic}項で述べたとおりイベント言及どうしは時系列・因果などの
 意味的関係によって再帰的に接続されうる。これを二項関係
 \[
@@ -118,8 +140,8 @@ $\sqsubseteq$ \texttt{hmki:relatedTo}）。
 また、時系列とは独立にテキスト上の言及順を推移的な部分関係
 $R_{\triangleleft} \subseteq R_{\mathrm{rel}}$（$R_{\triangleleft} \circ R_{\triangleleft} \subseteq R_{\triangleleft}$）
 として表す（\texttt{hmki:mentionedBefore} $\sqsubseteq$ \texttt{hmki:relatedTo}）。
-言及順は原理的には文字範囲と文字順から導かれ、それが得られる場合はそちらが優先する。
-本関係は文字への接地を欠くイベント言及の言及順を直接記述するために用いる。
+言及が本文の範囲に結ばれている場合は、範囲の位置（\texttt{oa:start}）から導かれる順序が優先する。
+本関係は、範囲への紐付けを欠くイベント言及の言及順を直接記述するために用いる。
 
 \subsubsection*{外在知識層：三段階の参照構造}
 
@@ -166,7 +188,8 @@ $\kappa$ が単射であるとは仮定しないこと、すなわち逆側に�
   V_{\mathrm{know}} \;=\; V_P^{\text{\upshape ann}} \,\cup\, V_I \,\cup\, V_E
 \]
 （アノテーション・イベント言及・エンティティ言及・文脈付き実体・普遍的実体など）とすると、
-生成関係（\texttt{hmkia:generatedBy}）は $V_{\mathrm{know}}$ から解釈行為への
+一つのリソースを生成する解釈行為は一つであることから、
+生成関係（\texttt{prov:wasGeneratedBy}）は $V_{\mathrm{know}}$ から解釈行為への
 \emph{全域関数}
 \[
   \gamma:\ V_{\mathrm{know}} \ \longrightarrow\ \text{Interpretation Act}
@@ -175,20 +198,20 @@ $\kappa$ が単射であるとは仮定しないこと、すなわち逆側に�
 （\ref{sec:interpretation}項）ことの形式的内容であり、
 $\gamma$ の定義域が前三層のノード全体、値域が解釈行為層 $V_A$ に完全に収まる、
 という事実が「解釈行為が三層を横断する」ことの厳密な言い換えである。
-各解釈行為は生成主体（Agent, \texttt{hmkia:Agent}）と生成日時
-（\texttt{hmkia:hasDate}）を保持し、解釈行為どうしは支持・批判・修正の関係
+各解釈行為は生成主体（\texttt{prov:wasAssociatedWith}）と生成日時
+（\texttt{prov:startedAtTime}）を保持し、解釈行為どうしは支持・批判・修正の関係
 \[
   R_A \subseteq \text{Interpretation Act}^2,
   \qquad
-  R_A = \mathrm{supports} \,\sqcup\, \mathrm{critiques} \,\sqcup\, \mathrm{revises}
+  R_A = R_{\mathrm{agree}} \,\cup\, R_{\mathrm{disagree}} \,\cup\, R_{\mathrm{revise}}
 \]
-によって再帰的に接続される（\texttt{hmkia:supports}, \texttt{hmkia:critiques},
-\texttt{hmkia:revises}；CiTO/HiCO に対応）。
+によって再帰的に接続される（それぞれ \texttt{cito:agreesWith}, \texttt{cito:disagreesWith},
+\texttt{hmkia:revises}）。
 
 \paragraph{記述論理による対応（実装）。}
 \[
   V_{\mathrm{know}} \sqsubseteq
-     {=}1\,\texttt{generatedBy}.\texttt{InterpretationAct}
+     {=}1\,\texttt{wasGeneratedBy}.\texttt{InterpretationAct}
   \qquad(\gamma\ \text{の全域性・一意性})
 \]
 
@@ -196,17 +219,21 @@ $\gamma$ の定義域が前三層のノード全体、値域が解釈行為層 $
 
 以上をまとめると、HIMIKO は次の四つの構成要素の合成として一意に定まる。
 \[
-  \underbrace{(C,\ \mathrm{next})}_{\text{文字の線形順序}}
-  \ \xleftarrow{\ \mu\ }\
-  \underbrace{\bigl(\text{Micro Knowledge},\ R_{\mathrm{rel}}\bigr)}_{\text{言及のグラフ}}
-  \ \xrightarrow{\ \kappa\ }\
+\begin{aligned}
+  &\underbrace{(\text{TextVersion},\ w)}_{\text{版つきテキスト}}
+  \xleftarrow{\ \mu\ }
+  \underbrace{\bigl(\text{Micro Knowledge},\ R_{\mathrm{rel}}\bigr)}_{\text{言及のグラフ}} \\
+  &\quad
+  \xrightarrow{\ \kappa\ }
   \underbrace{\bigl(\text{Entity In Context} \to \text{Entity}\bigr)}_{\text{三段階参照}}
-  \ \xrightarrow{\ \gamma\ }\
+  \xrightarrow{\ \gamma\ }
   \underbrace{\text{Interpretation Act}}_{\text{生成コンテキスト}}
+\end{aligned}
 \]
-すなわち、文字を最小単位とする線形順序、その部分集合に接地するイベント言及のグラフ、
+すなわち、本文を持つテキストの版、その本文上の範囲に接地するイベント言及のグラフ、
 文脈付き実体を経由して普遍的実体へ収束する参照構造、
 そして前三層のすべてのリソースを解釈行為へ写す生成関数 $\gamma$ の四者である。
-とりわけ、\texttt{next}・\texttt{contextualAspectOf}・\texttt{generatedBy} などの
-関数性（$\mathsf{Func}$）が、物理層を\emph{線形順序}に、外在層を普遍的実体への\emph{写像}に、
-解釈行為を全リソース上の\emph{全域関数}に確定させており、これらがモデルの骨格をなす。
+とりわけ、\texttt{isReadingOf}・\texttt{textContent}・\texttt{contextualAspectOf} の
+関数性（$\mathsf{Func}$）が、版とテキスト・本文との対応、および文脈付き実体と普遍的実体との対応を\emph{写像}に定め、
+生成する解釈行為の一意性が、生成関係を全リソース上の\emph{全域関数}に定める。
+これらがモデルの骨格をなす。

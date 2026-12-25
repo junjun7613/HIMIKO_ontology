@@ -70,48 +70,66 @@ HIMIKO の 4 層構造は <strong>型付き・層別・来歴注釈つき有向�
 $$ G = (V,\, E), \qquad E \subseteq V \times P \times V $$
 <p>であり、ノードはクラスで、エッジはプロパティで型付けされる。ノード集合は 4 層に分割される。</p>
 $$
-V \;=\; \underbrace{V_{P}}_{\text{物理層}} \ \sqcup\ \underbrace{V_{I}}_{\text{内在層}} \ \sqcup\ \underbrace{V_{E}}_{\text{外在層}} \ \sqcup\ \underbrace{V_{A}}_{\text{解釈層}}
+V \;=\; \underbrace{V_{P}}_{\text{テキスト層}} \ \sqcup\ \underbrace{V_{I}}_{\text{内在層}} \ \sqcup\ \underbrace{V_{E}}_{\text{外在層}} \ \sqcup\ \underbrace{V_{A}}_{\text{解釈層}}
 $$
 <p>型付け関数 <span>$\tau : V \to \mathcal{C}$</span> によって各ノードにクラスが割り当てられる。</p>
 $$
 \begin{aligned}
-\mathcal{C}_P &= \{\text{Text},\ \text{Character},\ \text{Annotation},\ \text{Source}\}, \\
+\mathcal{C}_P &= \{\text{Source},\ \text{Text},\ \text{TextVersion},\ \text{Character},\ \text{Annotation}\}, \\
 \mathcal{C}_I &= \{\text{Statement},\ \text{EntityReference}\}, \\
 \mathcal{C}_E &= \{\text{Entity},\ \text{EntityInContext},\ \text{Event},\ \text{Location},\ \text{Role}\}, \\
-\mathcal{C}_A &= \{\text{InterpretationAct},\ \text{Agent}\}.
+\mathcal{C}_A &= \{\text{InterpretationAct},\ \text{prov:Agent}\}.
 \end{aligned}
 $$
 
-<h2 class="p">1. 物理層 — 文字の連結リストとしてのテキスト</h2>
+<h2 class="p">1. テキスト層 — 版つきテキストと、その本文上の範囲</h2>
 
-<p>テキスト <span>$t\in\text{Text}$</span> が担う文字集合を <span>$C_t\subseteq\text{Character}$</span> とする。
-<code>hmkp:firstChar</code>・<code>hmkp:next</code>・<code>hmkp:offset</code> がいずれも
-<em>関数的プロパティ</em>（<code>owl:FunctionalProperty</code>）であるため、物理層は文字通り線形順序になる。
-後続部分関数</p>
+<p>Unicode コードポイントの集合を <span>$\Sigma$</span> とする。テキストの版は、読みの対象であるテキストと、本文の文字列とをそれぞれ一つ持つ。
+<code>hmkp:isReadingOf</code> と <code>hmkp:textContent</code> が<em>関数的プロパティ</em>（<code>owl:FunctionalProperty</code>）であることから、次の 2 つの関数が定まる。</p>
 $$
-\mathrm{next}: C_t \rightharpoonup C_t \qquad (\text{functional, injective, acyclic})
+\pi: \text{TextVersion} \to \text{Text}, \qquad
+w: \text{TextVersion} \to \Sigma^{*}.
 $$
-<p>を定めると、<span>$(C_t,\ \mathrm{next})$</span> はオフセット写像を介して <span>$\mathbb{N}$</span> の始切片と同型な鎖になる。</p>
+<p>一つのテキスト <span>$t$</span> の読みの全体は、ファイバー <span>$\pi^{-1}(t)$</span> である。
+文字の位置は、本文上の 0 始まりの番号で表す。文字ごとのノードや、文字どうしをつなぐ関係は要しない。</p>
 $$
-o: C_t \to \mathbb{N}, \qquad o(\mathrm{next}(c)) = o(c)+1, \qquad o\big(\text{firstChar}(t)\big) = 0.
+\mathrm{Pos}(v) = \{\,0,\ 1,\ \dots,\ |w(v)|-1\,\} \subset \mathbb{N}.
 $$
-<p>アノテーションは、この順序上の半開区間にすぎない。</p>
+<p>位置の順序は <span>$\mathbb{N}$</span> の順序そのものである。版の本文上の範囲の全体を</p>
 $$
-a \in \text{Annotation}, \qquad \rho(a) = \big[\,\mathrm{start}(a),\ \mathrm{end}(a)\,\big) \subseteq \mathbb{N},
+\mathcal{I} = \big\{\, (v,\ [i,\,j)) \ \big|\ v\in\text{TextVersion},\ 0\le i\le j\le |w(v)| \,\big\}
 $$
-<p>すなわち被覆する文字集合は</p>
+<p>とおく。範囲は必ずどの版の上のものかを伴うので、本文が改まっても、古い範囲の意味は変わらない。
+テキストに付くアノテーションは、一つ以上の範囲を対象とする。</p>
 $$
-\big\{\, c\in C_t \ \big|\ \mathrm{start}(a)\le o(c) < \mathrm{end}(a) \,\big\}.
+\rho: \text{Annotation} \to \mathcal{P}(\mathcal{I})\setminus\{\varnothing\}.
 $$
-<p><code>end</code> が排他的境界（Python スライス風）である点と一致する。</p>
+<p><span>$v$</span> は <code>oa:hasSource</code>、<span>$i,\ j$</span> は <code>oa:TextPositionSelector</code> の
+<code>oa:start</code>・<code>oa:end</code> で示す。<code>oa:end</code> は範囲に含まれない（Python スライス風）。
+<span>$i=j$</span> の範囲は、行頭など、文字を含まない位置だけを指す。</p>
+<p>Character は、字形など、その文字自体に記述が付く場合にだけ作る。各 Character は、版と位置の組で定まる。</p>
+$$
+\chi: \text{Character} \to \big\{\,(v,\,k) \ \big|\ v\in\text{TextVersion},\ k\in\mathrm{Pos}(v)\,\big\},
+\qquad \chi(c) = \big(\mathrm{version}(c),\ \mathrm{offset}(c)\big).
+$$
+<p>すべての位置に Character があるとは限らないので、<span>$\chi$</span> は全射ではない。</p>
 
-<h2 class="i">2. 内在層 — 文字集合に接地する Statement</h2>
+<h2 class="i">2. 内在層 — 本文の範囲に接地する言及</h2>
 
-<p>Statement は文字の<em>集合</em>を指すことで史料上の根拠を持つ（<code>hmki:mentions</code> は多値）。</p>
+<p>言及は二つの仕方でテキスト層に結ばれる。第一に、版がその内容として何に言及するかを <code>hmkp:mentions</code> が示す。
+何に言及しているかは読みについての判断なので、テキストではなく版から結ぶ。</p>
 $$
-\mu: \text{Statement} \to \mathcal{P}(\text{Character}), \qquad
-\mu(s)=\{\, c \ \big|\ (s,\ \texttt{mentions},\ c)\in E \,\}.
+M \subseteq \text{TextVersion}\times V_I
+\qquad (\texttt{mentions}).
 $$
+<p>第二に、言及が本文のどこに基づくかを、その言及を本体（<code>oa:hasBody</code>）とするアノテーションが示す。
+言及 <span>$m$</span> の根拠は、そうしたアノテーションの対象範囲をすべて合わせたものである。</p>
+$$
+\mu: V_I \to \mathcal{P}(\mathcal{I}), \qquad
+\mu(m)=\bigcup\,\big\{\, \rho(a) \ \big|\ (a,\ \texttt{hasBody},\ m)\in E \,\big\}.
+$$
+<p>離れた複数の箇所に基づく言及は、<span>$\mu(m)$</span> が複数の範囲を含むことで表される。
+範囲への紐付けがまだない言及では <span>$\mu(m)=\varnothing$</span> となる。</p>
 <p>Statement はエンティティ言及を参照し、また Statement 同士が再帰的に接続される。</p>
 $$
 \mathrm{refs}(s)=\{\, r \ \big|\ (s,\texttt{references},r)\in E \,\}\subseteq\text{EntityReference},
@@ -121,13 +139,13 @@ R_{\text{rel}} \subseteq \text{Statement}\times\text{Statement},
 \qquad R_{\prec},\ R_{\text{cause}} \subseteq R_{\text{rel}}
 \quad(\texttt{precedes},\ \texttt{causedBy}).
 $$
-<p>時系列とは独立に、テキスト上の言及順を推移的な部分関係として表す（<code>hmki:mentionedBefore</code>）。言及順は原理的には文字集合と文字順から導かれ、それが得られる場合はそちらが優先する。本関係は文字への接地を欠く Statement の言及順を直接記述するために用いる。</p>
+<p>時系列とは独立に、テキスト上の言及順を推移的な部分関係として表す（<code>hmki:mentionedBefore</code>）。言及が本文の範囲に結ばれている場合は、範囲の位置（<code>oa:start</code>）から導かれる順序が優先する。本関係は、範囲への紐付けを欠く Statement の言及順を直接記述するために用いる。</p>
 $$
 R_{\triangleleft} \subseteq R_{\text{rel}},
 \qquad R_{\triangleleft}\circ R_{\triangleleft} \subseteq R_{\triangleleft}
 \quad(\texttt{mentionedBefore}).
 $$
-<p>版管理は森構造をなす。<code>prov:wasRevisionOf</code> が半順序を定め、<strong>最新版</strong>はその根である。</p>
+<p>Statement の版管理は森構造をなす。<code>prov:wasRevisionOf</code> が半順序を定め、<strong>最新版</strong>はその根である。テキストの版の新旧も、同じ関係で定まる。</p>
 $$
 S^{\text{current}} = \big\{\, s \ \big|\ \nexists\, s'\ (s',\ \texttt{wasRevisionOf},\ s)\in E \,\big\}.
 $$
@@ -160,14 +178,16 @@ $$
 V_{\text{know}} \;=\; V_P^{\text{ann}} \,\cup\, V_I \,\cup\, V_E
 $$
 <p>（アノテーション・Statement・EntityReference・EntityInContext・Entity・Event）。
-<code>hmkia:generatedBy</code> は知識リソースから解釈行為への<strong>全域関数</strong>である。</p>
+一つのリソースを生成する解釈行為は一つなので、<code>prov:wasGeneratedBy</code> は知識リソースから解釈行為への<strong>全域関数</strong>を与える。</p>
 $$
-\gamma: V_{\text{know}} \to \text{InterpretationAct}, \qquad \gamma^{-1} = \texttt{generated}.
+\gamma: V_{\text{know}} \to \text{InterpretationAct}, \qquad \gamma^{-1}\ :\ \texttt{prov:generated}.
 $$
-<p>各行為は来歴 <span>$\big(\mathrm{agent}(x),\ \mathrm{date}(x),\ \mathrm{conf}(x)\in[0,1]\big)$</span> を持ち、行為同士も関係づけられる。</p>
+<p>各行為は、主体（<code>prov:wasAssociatedWith</code>）と時刻（<code>prov:startedAtTime</code>）を持ち、確信度（<code>hmkia:confidence</code>）を持つこともある。行為同士も、支持・批判・修正の関係で結ばれる。</p>
 $$
-R_A \subseteq \text{InterpretationAct}^2, \qquad
-R_A = \text{supports}\ \sqcup\ \text{critiques}\ \sqcup\ \text{revises}.
+\begin{gathered}
+R_A \subseteq \text{InterpretationAct}^2, \\
+R_A = \texttt{cito:agreesWith}\ \cup\ \texttt{cito:disagreesWith}\ \cup\ \texttt{hmkia:revises}.
+\end{gathered}
 $$
 <p>更新機構は <span>$\gamma$</span> と Statement の版管理を結合する。更新行為 <span>$\alpha$</span>
 （<code>InterpretationUpdateAct</code>）が <span>$s$</span> を改訂する <span>$s'$</span> を生成したとき、</p>
@@ -182,23 +202,25 @@ $$
 
 <div class="summary">
 $$
+\begin{aligned}
 \text{HIMIKO} \;=\;
-\Big(\, (C,\ \mathrm{next})\ \text{ordered text} \,\Big)
+&\Big(\, (\text{TextVersion},\ w)\ \text{versioned text} \,\Big)
 \ \xleftarrow{\ \mu\ }\
-\Big(\, \text{Statements},\ R_{\text{rel}} \,\Big)
-\ \xrightarrow{\ \kappa\circ(\cdot)\ }\
+\Big(\, \text{Statements},\ R_{\text{rel}} \,\Big) \\
+&\ \xrightarrow{\ \kappa\circ(\cdot)\ }\
 \Big(\, \text{EiC}\to\text{Entity} \,\Big)
 \ \xrightarrow{\ \gamma\ }\
 \text{InterpretationActs}
+\end{aligned}
 $$
 </div>
 
-<p>文字の鎖、その部分集合を指す Statement のグラフ、普遍的実体への関数的収束、そして前 3 層の<em>すべての</em>ノードを第 4 層へ写す来歴関数 <span>$\gamma$</span>。数式が浮かび上がらせる 2 点：</p>
+<p>版つきのテキスト、その本文上の範囲に接地する Statement のグラフ、普遍的実体への関数的収束、そして前 3 層の<em>すべての</em>ノードを第 4 層へ写す来歴関数 <span>$\gamma$</span>。数式が浮かび上がらせる 2 点：</p>
 
 <div class="gloss">
 <dl>
   <dt>関数的プロパティが骨格</dt>
-  <dd><code>next</code>・<code>offset</code>・<code>firstChar</code>・<code>contextualAspectOf</code>・<code>startChar</code>/<code>endChar</code> が <code>owl:FunctionalProperty</code> であることが、物理層を<em>線形順序</em>に、EiC→Entity を<em>関数</em>にする。これらが無ければ一般のグラフにとどまる。</dd>
+  <dd><code>isReadingOf</code>・<code>textContent</code>・<code>contextualAspectOf</code> が <code>owl:FunctionalProperty</code> であることが、版からテキストへの対応、版から本文への対応、EiC→Entity の対応を、いずれも<em>関数</em>にする。本文が版ごとに一つに定まるので、範囲は版と 2 つの整数だけで一意に決まる。</dd>
   <dt>$\gamma$ は全域だが層と直交</dt>
   <dd>「解釈が 3 層すべてを媒介する」という設計主張は、<span>$\gamma$</span> が <span>$V_P^{\text{ann}}\cup V_I\cup V_E$</span> 上で定義され、値域が完全に <span>$V_A$</span> に収まる、と表現される。</dd>
 </dl>
