@@ -21,17 +21,21 @@
   },
   "metrics": {
     "classCount": 26,
-    "datatypeCount": 33,
-    "objectPropertyCount": 53,
-    "datatypePropertyCount": 33,
-    "propertyCount": 86,
-    "nodeCount": 59,
-    "axiomCount": 668,
-    "individualCount": 2
+    "datatypeCount": 25,
+    "objectPropertyCount": 38,
+    "datatypePropertyCount": 25,
+    "propertyCount": 63,
+    "nodeCount": 51,
+    "axiomCount": 571,
+    "individualCount": 13
   },
   "class": [
     {
-      "id": "class22",
+      "id": "class23",
+      "type": "externalclass"
+    },
+    {
+      "id": "class17",
       "type": "owl:Class"
     },
     {
@@ -43,40 +47,24 @@
       "type": "owl:Class"
     },
     {
-      "id": "class23",
+      "id": "class22",
       "type": "owl:Class"
-    },
-    {
-      "id": "class8",
-      "type": "externalclass"
     },
     {
       "id": "class9",
-      "type": "owl:Class"
-    },
-    {
-      "id": "class7",
       "type": "externalclass"
     },
     {
-      "id": "class3",
+      "id": "class10",
       "type": "owl:Class"
     },
     {
-      "id": "class13",
+      "id": "class5",
       "type": "owl:Class"
     },
     {
       "id": "class2",
       "type": "owl:Class"
-    },
-    {
-      "id": "class16",
-      "type": "owl:Class"
-    },
-    {
-      "id": "class6",
-      "type": "externalclass"
     },
     {
       "id": "class15",
@@ -87,7 +75,11 @@
       "type": "owl:Class"
     },
     {
-      "id": "class12",
+      "id": "class13",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class7",
       "type": "owl:Class"
     },
     {
@@ -95,7 +87,7 @@
       "type": "owl:Class"
     },
     {
-      "id": "class10",
+      "id": "class12",
       "type": "owl:Class"
     },
     {
@@ -107,11 +99,11 @@
       "type": "owl:Class"
     },
     {
-      "id": "class19",
+      "id": "class20",
       "type": "owl:Class"
     },
     {
-      "id": "class5",
+      "id": "class6",
       "type": "owl:Class"
     },
     {
@@ -127,12 +119,24 @@
       "type": "externalclass"
     },
     {
-      "id": "class20",
+      "id": "class19",
       "type": "externalclass"
     },
     {
-      "id": "class17",
+      "id": "class8",
+      "type": "externalclass"
+    },
+    {
+      "id": "class3",
       "type": "owl:Class"
+    },
+    {
+      "id": "class16",
+      "type": "externalclass"
+    },
+    {
+      "id": "thing6",
+      "type": "owl:Thing"
     },
     {
       "id": "thing3",
@@ -155,35 +159,193 @@
       "type": "owl:Thing"
     },
     {
-      "id": "class34",
+      "id": "class30",
       "type": "owl:unionOf"
     },
     {
-      "id": "class33",
+      "id": "class31",
       "type": "owl:unionOf"
     },
     {
-      "id": "class29",
+      "id": "class36",
+      "type": "owl:unionOf"
+    },
+    {
+      "id": "class35",
       "type": "owl:unionOf"
     }
   ],
   "classAttribute": [
     {
-      "id": "class22",
+      "id": "class23",
       "label": {
-        "IRI-based": "hmkia_SoftwareAgent",
-        "ja": "ソフトウェア主体",
-        "en": "Software Agent"
+        "IRI-based": "Annotation"
       },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkia_SoftwareAgent",
-      "comment": {
-        "ja": "解釈行為を計算的に実行したソフトウェア (LLM・スクリプトなど)。"
-      },
-      "superClasses": [
-        "class13",
-        "class6"
+      "iri": "http://www.w3.org/ns/oa#Annotation",
+      "attributes": [
+        "external"
       ],
       "instances": 0
+    },
+    {
+      "id": "class17",
+      "label": {
+        "IRI-based": "hmkia_AssessmentStatus",
+        "ja": "評価状態",
+        "en": "Assessment Status"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmkia_AssessmentStatus",
+      "comment": {
+        "ja": "リソースの現在の値がどこまで評価されているかを示す段階。評価行為の記録から計算される派生値であり、\n値が評価後に変わると下の段階に戻る。上位から human_corrected > human_reviewed > llm_judged > unassessed。",
+        "en": "The level to which the current value of a resource has been assessed. A derived value computed from the record of assessment acts; when a value changes after assessment it falls back to a lower level. From highest: human_corrected > human_reviewed > llm_judged > unassessed."
+      },
+      "instances": 4,
+      "individuals": [
+        {
+          "iri": "http://purl.org/atag/himiko/ontology#hmkia_status_human_corrected",
+          "labels": {
+            "IRI-based": "hmkia_status_human_corrected"
+          },
+          "annotations": {
+            "comment": [
+              {
+                "identifier": "comment",
+                "language": "en",
+                "value": "The current value was entered by a human correction.",
+                "type": "label"
+              },
+              {
+                "identifier": "comment",
+                "language": "ja",
+                "value": "現在の値が人の校訂によって入力されたものである。",
+                "type": "label"
+              }
+            ],
+            "label": [
+              {
+                "identifier": "label",
+                "language": "en",
+                "value": "human corrected",
+                "type": "label"
+              },
+              {
+                "identifier": "label",
+                "language": "ja",
+                "value": "人手校訂済み",
+                "type": "label"
+              }
+            ]
+          }
+        },
+        {
+          "iri": "http://purl.org/atag/himiko/ontology#hmkia_status_human_reviewed",
+          "labels": {
+            "IRI-based": "hmkia_status_human_reviewed"
+          },
+          "annotations": {
+            "comment": [
+              {
+                "identifier": "comment",
+                "language": "en",
+                "value": "A person has checked the current value and recorded a verdict.",
+                "type": "label"
+              },
+              {
+                "identifier": "comment",
+                "language": "ja",
+                "value": "現在の値を人が確認し、判定を記録している。",
+                "type": "label"
+              }
+            ],
+            "label": [
+              {
+                "identifier": "label",
+                "language": "en",
+                "value": "human reviewed",
+                "type": "label"
+              },
+              {
+                "identifier": "label",
+                "language": "ja",
+                "value": "人手確認済み",
+                "type": "label"
+              }
+            ]
+          }
+        },
+        {
+          "iri": "http://purl.org/atag/himiko/ontology#hmkia_status_llm_judged",
+          "labels": {
+            "IRI-based": "hmkia_status_llm_judged"
+          },
+          "annotations": {
+            "comment": [
+              {
+                "identifier": "comment",
+                "language": "ja",
+                "value": "現在の値が、指定されたすべての LLM judge によって判定されている。",
+                "type": "label"
+              },
+              {
+                "identifier": "comment",
+                "language": "en",
+                "value": "The current value has been judged by every designated LLM judge.",
+                "type": "label"
+              }
+            ],
+            "label": [
+              {
+                "identifier": "label",
+                "language": "ja",
+                "value": "LLM判定済み",
+                "type": "label"
+              },
+              {
+                "identifier": "label",
+                "language": "en",
+                "value": "LLM judged",
+                "type": "label"
+              }
+            ]
+          }
+        },
+        {
+          "iri": "http://purl.org/atag/himiko/ontology#hmkia_status_unassessed",
+          "labels": {
+            "IRI-based": "hmkia_status_unassessed"
+          },
+          "annotations": {
+            "comment": [
+              {
+                "identifier": "comment",
+                "language": "ja",
+                "value": "現在の値に対して有効な評価がない。",
+                "type": "label"
+              },
+              {
+                "identifier": "comment",
+                "language": "en",
+                "value": "No assessment applies to the current value.",
+                "type": "label"
+              }
+            ],
+            "label": [
+              {
+                "identifier": "label",
+                "language": "en",
+                "value": "unassessed",
+                "type": "label"
+              },
+              {
+                "identifier": "label",
+                "language": "ja",
+                "value": "未評価",
+                "type": "label"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "class24",
@@ -224,7 +386,7 @@
       "instances": 0
     },
     {
-      "id": "class23",
+      "id": "class22",
       "label": {
         "IRI-based": "hmkp_Source",
         "ja": "史料",
@@ -232,36 +394,8 @@
       },
       "iri": "http://purl.org/atag/himiko/ontology#hmkp_Source",
       "comment": {
-        "ja": "史料そのものが有する物質的実体 (碑文の石材、パピルス、写本の紙・冊子など)。\nテキスト情報を担う物理的な媒体を表現する。1 つの Source は hmkp:bears によって Text を担う。\nまた、hmkp:mentions によって史料内在知識層の Statement (イベント言及) に直接接続される。",
-        "en": "The material embodiment of the source itself (the stone of an inscription, papyrus, or the paper/codex of a manuscript). Represents the physical medium that carries textual information. A Source bears a Text via hmkp:bears, and it is also directly connected to Statements (event mentions) in the intrinsic knowledge layer via hmkp:mentions."
-      },
-      "instances": 0
-    },
-    {
-      "id": "class8",
-      "label": {
-        "IRI-based": "Activity"
-      },
-      "iri": "http://www.w3.org/ns/prov#Activity",
-      "attributes": [
-        "external"
-      ],
-      "subClasses": [
-        "class12"
-      ],
-      "instances": 0
-    },
-    {
-      "id": "class9",
-      "label": {
-        "IRI-based": "hmki_Statement",
-        "ja": "イベント言及",
-        "en": "Statement"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmki_Statement",
-      "comment": {
-        "ja": "史料中で言及されるイベント (出来事・状態・関係性) の基本単位。\n論文中では MicroKnowledge とも呼ばれる。「出来事」に限定されず、エンティティに付随する\n継続的な状態・属性やエンティティ間の継続的な関係性も含む。\nStatement 同士は時系列・因果などの意味的関係性によって再帰的に接続されうる。\n史料中の Character を hmki:mentions によって直接指し、その根拠を保持する。\nInterpretationUpdateAct によって更新された Statement は新しい URI を持つ別インスタンスとして生成され、\nprov:wasRevisionOf によって前バージョンの Statement を参照する。\n現在の最新版は、他のいかなる Statement からも prov:wasRevisionOf で参照されていないインスタンスである。",
-        "en": "The basic unit of an event (occurrence, state, or relation) mentioned in a source. Called MicroKnowledge in the accompanying papers. Not restricted to \"events\": it also covers continuous states and attributes of entities, and continuous relations between entities. A Statement holds its textual evidence by mentioning Characters directly, and takes EntityReferences as its constituents."
+        "ja": "史料そのものが有する物質的実体 (碑文の石材、パピルス、写本の紙・冊子など)。\nテキスト情報を担う物理的な媒体を表現する。1 つの Source は hmkp:bears によって Text を担う。\n1 つの媒体が複数のテキストを担うこと (両面の碑文、刻み直し、パリンプセストなど) もある。\n史料内在知識層への接続は、媒体ではなくテキストの版が持つ (hmkp:mentions は hmkp:TextVersion から伸びる)。\nCIDOC CRM の E22 Human-Made Object の下位クラスである。E22 はあらゆる人工物を含むので、\nテキストを担う物に限るためにこのクラスを設ける。",
+        "en": "The material embodiment of the source itself (the stone of an inscription, papyrus, or the paper/codex of a manuscript), i.e. the physical medium that carries textual information. A Source bears one or more Texts via hmkp:bears (e.g. an opisthograph or a re-inscribed stone bears several). The connection to the intrinsic knowledge layer is made by the Text, not by the medium (hmkp:mentions starts from hmkp:TextVersion). A subclass of CIDOC CRM E22 Human-Made Object, restricted to objects that bear a text."
       },
       "superClasses": [
         "class18"
@@ -269,11 +403,11 @@
       "instances": 0
     },
     {
-      "id": "class7",
+      "id": "class9",
       "label": {
-        "IRI-based": "Agent"
+        "IRI-based": "Activity"
       },
-      "iri": "http://www.w3.org/ns/prov#Agent",
+      "iri": "http://www.w3.org/ns/prov#Activity",
       "attributes": [
         "external"
       ],
@@ -283,7 +417,24 @@
       "instances": 0
     },
     {
-      "id": "class3",
+      "id": "class10",
+      "label": {
+        "IRI-based": "hmki_Statement",
+        "ja": "イベント言及",
+        "en": "Statement"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmki_Statement",
+      "comment": {
+        "ja": "史料中で言及されるイベント (出来事・状態・関係性) の基本単位。\n論文中では MicroKnowledge とも呼ばれる。「出来事」に限定されず、エンティティに付随する\n継続的な状態・属性やエンティティ間の継続的な関係性も含む。\nStatement 同士は時系列・因果などの意味的関係性によって再帰的に接続されうる。\nテキスト上の根拠は、その範囲を対象とし、この Statement を oa:hasBody とする oa:Annotation で示す。\n複数箇所にまたがるイベント言及は、複数のアノテーション (または複数の対象を持つアノテーション) で表す。\nInterpretationUpdateAct によって更新された Statement は新しい URI を持つ別インスタンスとして生成され、\nprov:wasRevisionOf によって前バージョンの Statement を参照する。\n現在の最新版は、他のいかなる Statement からも prov:wasRevisionOf で参照されていないインスタンスである。",
+        "en": "The basic unit of an event (occurrence, state, or relation) mentioned in a source. Called MicroKnowledge in the accompanying papers. Not restricted to \"events\": it also covers continuous states and attributes of entities, and continuous relations between entities. Its textual evidence is given by an oa:Annotation that targets the text range and has the Statement as oa:hasBody; it takes EntityReferences as its constituents."
+      },
+      "superClasses": [
+        "class19"
+      ],
+      "instances": 0
+    },
+    {
+      "id": "class5",
       "label": {
         "IRI-based": "hmkp_Character",
         "ja": "文字",
@@ -291,39 +442,8 @@
       },
       "iri": "http://purl.org/atag/himiko/ontology#hmkp_Character",
       "comment": {
-        "ja": "テキストを構成する 1 文字。URI は UUID ベース (urn:himiko:resource:char:<uuid>) で、テキスト編集に対して安定した参照を提供する。hmkp:next で次の文字へ連結する。",
-        "en": "A single character constituting the text. Its URI is UUID-based (urn:himiko:resource:char:<uuid>), providing a stable reference across edits of the text. hmkp:next links to the following character."
-      },
-      "instances": 0
-    },
-    {
-      "id": "class13",
-      "label": {
-        "IRI-based": "hmkia_Agent",
-        "ja": "解釈主体",
-        "en": "Agent"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkia_Agent",
-      "comment": {
-        "ja": "解釈行為を実施した主体 (研究者・研究チーム・機械学習モデルなど)。",
-        "en": "The agent that carried out the interpretation act (a researcher, research team, machine-learning model, etc.)."
-      },
-      "subClasses": [
-        "class16",
-        "class22"
-      ],
-      "superClasses": [
-        "class7"
-      ],
-      "annotations": {
-        "seeAlso": [
-          {
-            "identifier": "seeAlso",
-            "language": "undefined",
-            "value": "http://xmlns.com/foaf/0.1/Agent",
-            "type": "iri"
-          }
-        ]
+        "ja": "テキストの版を構成する 1 文字のうち、その文字そのものに記述が付くもの\n(字形、文字ごとの読みの確かさ、画像上の領域との対応など)。すべての文字に作るのではなく、記述があるときにだけ作る。\nURI はテキストの版と位置から決まる (<テキストの版>/char/<位置>)。dcterms:isPartOf で版を、\nhmkp:offset で位置を、hmkp:char で文字そのものを示す。\n画像上の領域との対応は、この文字と IIIF の画像の領域 (oa:FragmentSelector, xywh) を対象とする oa:Annotation (oa:motivatedBy oa:linking) で記述する。\nテキストの版が改まったときは、新しい版の対応する文字を作り、prov:wasDerivedFrom で旧版の文字を指して記述を引き継ぐ。",
+        "en": "A character of a text version that carries a description of its own (letter form, per-character certainty of the reading, correspondence to an image region, etc.). Created only when there is such a description, not for every character. Its URI is derived from the text version and the position (<text version>/char/<position>); dcterms:isPartOf points to the version, hmkp:offset gives the position, hmkp:char the character itself. Correspondence to an image region is described by an oa:Annotation (oa:motivatedBy oa:linking) targeting this character and a IIIF image region (oa:FragmentSelector, xywh). When the text version changes, the corresponding character of the new version is created and points to the old one with prov:wasDerivedFrom, carrying the descriptions over."
       },
       "instances": 0
     },
@@ -336,40 +456,9 @@
       },
       "iri": "http://purl.org/atag/himiko/ontology#hmki_EntityReference",
       "comment": {
-        "ja": "史料中における人物・場所・組織などへの個別の言及。\n史料横断的で普遍的な実体そのもの (hmke:Entity) ではなく、あくまでその史料における一回的な言及として記述される。\n史料上での表記や、史料内での役割 (hmki:hasRole) など、史料固有の情報を保持する。\n史料物理層の Character 範囲を hmki:hasRange によって参照することでテキスト上の位置を指定する。",
+        "ja": "史料中における人物・場所・組織などへの個別の言及。\n史料横断的で普遍的な実体そのもの (hmke:Entity) ではなく、あくまでその史料における一回的な言及として記述される。\n史料上での表記や、史料内での役割 (hmki:hasRole) など、史料固有の情報を保持する。\nテキスト上の位置は、その範囲を対象とし、この EntityReference を oa:hasBody とする oa:Annotation で示す。",
         "en": "An individual mention of a person, place, organisation, and so on in a source. Not the cross-source universal entity itself (hmke:Entity) but a single, source-bound mention. Records the surface form in the source and the role the mention plays within the source (hmki:hasRole)."
       },
-      "instances": 0
-    },
-    {
-      "id": "class16",
-      "label": {
-        "IRI-based": "hmkia_HumanAgent",
-        "ja": "人間主体",
-        "en": "Human Agent"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkia_HumanAgent",
-      "comment": {
-        "ja": "解釈行為に関与した人間の研究者または研究チーム。学術的責任を担う主体。"
-      },
-      "superClasses": [
-        "class13",
-        "class20"
-      ],
-      "instances": 0
-    },
-    {
-      "id": "class6",
-      "label": {
-        "IRI-based": "SoftwareAgent"
-      },
-      "iri": "http://www.w3.org/ns/prov#SoftwareAgent",
-      "attributes": [
-        "external"
-      ],
-      "subClasses": [
-        "class22"
-      ],
       "instances": 0
     },
     {
@@ -401,7 +490,7 @@
       "instances": 0
     },
     {
-      "id": "class12",
+      "id": "class13",
       "label": {
         "IRI-based": "hmkia_InterpretationAct",
         "ja": "解釈行為",
@@ -409,17 +498,45 @@
       },
       "iri": "http://purl.org/atag/himiko/ontology#hmkia_InterpretationAct",
       "comment": {
-        "ja": "歴史研究者による解釈行為そのものを実体化したリソース。\nAnnotation・Statement・EntityInContext などの知識リソースは、必ずいずれかの InterpretationAct\nから生成される。InterpretationAct 自体は生成主体 (Agent)・生成日時 (Date) を保持し、\n他の InterpretationAct と支持・批判・修正などの関係で接続されうる。HiCO における hico:InterpretationAct を継承する。\nサブクラスとして InterpretationCreationAct (知識リソースの初回生成) と\nInterpretationUpdateAct (既存リソースの更新) を持つ。",
-        "en": "A resource that materialises the interpretation act performed by a historical researcher. Knowledge resources such as Annotation, Statement, and EntityInContext are always generated from some InterpretationAct. Interpretation acts are recursively linked to one another (supports, critiques, revises, etc.), enabling scholarly dialogue and reasoning to be captured as a graph."
+        "ja": "歴史研究者による解釈行為そのものを実体化したリソース。\nAnnotation・Statement・EntityInContext などの知識リソースは、必ずいずれかの InterpretationAct\nから生成され、prov:wasGeneratedBy によってそれを参照する。HiCO における hico:InterpretationAct を継承する。\n解釈行為の記述には既存の語彙を用いる。実施主体は prov:wasAssociatedWith (主体の役割は prov:qualifiedAssociation)、\n実行の時刻は prov:startedAtTime、解釈の種別と基準は hico:hasInterpretationType / hico:hasInterpretationCriterion、\n依拠した資料は prov:used、他の解釈行為の支持・批判は cito:agreesWith / cito:disagreesWith で記述する。\nPROV の生成の一意性に従い、一つのリソース (版・値) を生成する解釈行為は一つとする。\nサブクラスとして InterpretationCreationAct (知識リソースの初回生成) と\nInterpretationUpdateAct (既存リソースの更新) を持つ。",
+        "en": "A resource that materialises the interpretation act performed by a historical researcher. Knowledge resources such as Annotation, Statement, and EntityInContext are always generated from some InterpretationAct and refer to it with prov:wasGeneratedBy. Interpretation acts are described with existing vocabularies: the agent with prov:wasAssociatedWith (its role with prov:qualifiedAssociation), the time with prov:startedAtTime, the type and criterion with hico:hasInterpretationType / hico:hasInterpretationCriterion, the materials relied on with prov:used, and support or critique of other acts with cito:agreesWith / cito:disagreesWith. Following the PROV uniqueness of generation, each resource (version or value) is generated by exactly one interpretation act."
       },
       "subClasses": [
-        "class19",
+        "class7",
+        "class20",
         "class14"
       ],
       "superClasses": [
         "class25",
-        "class8"
+        "class9"
       ],
+      "instances": 0
+    },
+    {
+      "id": "class7",
+      "label": {
+        "IRI-based": "hmkia_AssessmentAct",
+        "ja": "評価行為",
+        "en": "Assessment Act"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmkia_AssessmentAct",
+      "comment": {
+        "ja": "既存の知識リソース (Statement, EntityReference, Inscription など) の妥当性を評価する解釈行為。\nLLM による判定 (種別 llm_judge) と人による確認 (種別 human_review) を含む。種別は hico:hasInterpretationType で記述する。\n評価対象は hmkia:assesses で参照する。評価そのものはリソースを生成も更新もしない点で\nInterpretationCreationAct / InterpretationUpdateAct と区別される。人による値の修正は\nInterpretationUpdateAct として記録し、評価行為には含めない。W3C EARL の earl:Assertion に対応する。",
+        "en": "An interpretation act that assesses the validity of existing knowledge resources (Statements, EntityReferences, Inscriptions, and so on). Covers judgement by an LLM (type llm_judge) and checking by a person (type human_review); the type is given with hico:hasInterpretationType. The assessed resource is referenced with hmkia:assesses. It is distinguished from InterpretationCreationAct / InterpretationUpdateAct in that it neither creates nor updates resources; a human correction of a value is recorded as an InterpretationUpdateAct, not as an assessment. Corresponds to W3C EARL earl:Assertion."
+      },
+      "superClasses": [
+        "class13"
+      ],
+      "annotations": {
+        "seeAlso": [
+          {
+            "identifier": "seeAlso",
+            "language": "undefined",
+            "value": "http://www.w3.org/ns/earl#Assertion",
+            "type": "iri"
+          }
+        ]
+      },
       "instances": 0
     },
     {
@@ -431,36 +548,280 @@
       },
       "iri": "http://purl.org/atag/himiko/ontology#hmkia_InterpretationUpdateAct",
       "comment": {
-        "ja": "既存の知識リソース (Statement など) を更新する解釈行為。\nUpdateAct が生成したリソースは新しい URI を持つ別インスタンスとして生成され、\nprov:wasRevisionOf によって前バージョンのリソースを参照する。\nUpdateAct 自身は hmkia:revises によって先行する InterpretationAct\n(CreationAct または UpdateAct) を参照する。"
+        "ja": "既存の知識リソース (Statement など) を更新する解釈行為。\n更新の記録には二つの方式がある。版ごとに URI を与えるリソース (Statement など) では、\nUpdateAct が新しい URI の版を生成し (prov:wasGeneratedBy)、その版は prov:wasRevisionOf によって\n直前の版を参照する。URI を固定するリソース (EntityReference・EntityInContext など) では、\n置き換えられた値を prov:specializationOf で元のリソースに結ばれた prov:Entity として履歴に残し、\nその値を無効にした UpdateAct を prov:wasInvalidatedBy で示す。元のリソースは、\n自身を更新した UpdateAct を prov:wasInfluencedBy で参照する。\nUpdateAct 自身は hmkia:revises によって先行する InterpretationAct\n(CreationAct または UpdateAct) を参照する。"
       },
       "superClasses": [
-        "class12"
+        "class13"
       ],
       "instances": 0
     },
     {
-      "id": "class10",
+      "id": "class12",
       "label": {
-        "IRI-based": "hmkp_Annotation",
-        "ja": "アノテーション",
-        "en": "Annotation"
+        "IRI-based": "hmkia_JudgeOutcome",
+        "ja": "判定結果",
+        "en": "Judge Outcome"
       },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkp_Annotation",
+      "iri": "http://purl.org/atag/himiko/ontology#hmkia_JudgeOutcome",
       "comment": {
-        "ja": "文字範囲 [start, end) に対する注釈。種別ごとの下位クラス (欠損 hmktei:Gap、略号 hmktei:Abbr など) は TEI 変換プロファイル (hmktei:) 側で hmkp:Annotation のサブクラスとして定義される。欠損理由など種別固有の細目プロパティも hmktei: 側で付与される。",
-        "en": "An annotation over a character range [start, end). Kind-specific subclasses (e.g. hmktei:Gap for lacunae, hmktei:Abbr for abbreviations) are defined in the TEI conversion profile (hmktei:) as subclasses of hmkp:Annotation, along with kind-specific detail properties such as the gap reason."
+        "ja": "LLM judge がリソースの現在の値について下した判定の区分。judge は問題だけを報告するため、\noutcome_no_finding は「正しいと確認した」ではなく「どの judge も問題を報告しなかった」を意味する。\n複数の項目からなるリソースでは、含まれる項目のうち最も重い区分を示す。重い順に\nmajor_incorrect > major_mixed > major_omission > major_uncertain > major_single > minor > no_finding。\nmajor_* (single を除く) は 2 つ以上の judge が重大 (major) とした場合で、その判定の種類で分ける。",
+        "en": "The class of verdict that the LLM judges gave on the current value of a resource. Judges report problems only, so outcome_no_finding means \"no judge reported a problem\", not \"confirmed correct\". For a resource made of several fields, the most severe class among them. From most severe: major_incorrect > major_mixed > major_omission > major_uncertain > major_single > minor > no_finding. The major_* classes (except single) are cases where two or more judges called the field major, split by the kind of verdict."
       },
-      "annotations": {
-        "seeAlso": [
-          {
-            "identifier": "seeAlso",
-            "language": "undefined",
-            "value": "http://www.w3.org/ns/oa#Annotation",
-            "type": "iri"
+      "instances": 7,
+      "individuals": [
+        {
+          "iri": "http://purl.org/atag/himiko/ontology#hmkia_outcome_major_mixed",
+          "labels": {
+            "IRI-based": "hmkia_outcome_major_mixed"
+          },
+          "annotations": {
+            "label": [
+              {
+                "identifier": "label",
+                "language": "ja",
+                "value": "重大・判定が混在",
+                "type": "label"
+              },
+              {
+                "identifier": "label",
+                "language": "en",
+                "value": "major: mixed",
+                "type": "label"
+              }
+            ],
+            "comment": [
+              {
+                "identifier": "comment",
+                "language": "en",
+                "value": "Two or more judges called it major, but the kind of verdict (incorrect / uncertain / omission) differed.",
+                "type": "label"
+              },
+              {
+                "identifier": "comment",
+                "language": "ja",
+                "value": "2 つ以上の judge が重大としたが、判定の種類 (誤り・判断不能・抜け) が分かれた。",
+                "type": "label"
+              }
+            ]
           }
-        ]
-      },
-      "instances": 0
+        },
+        {
+          "iri": "http://purl.org/atag/himiko/ontology#hmkia_outcome_major_single",
+          "labels": {
+            "IRI-based": "hmkia_outcome_major_single"
+          },
+          "annotations": {
+            "comment": [
+              {
+                "identifier": "comment",
+                "language": "en",
+                "value": "Only one judge called it major.",
+                "type": "label"
+              },
+              {
+                "identifier": "comment",
+                "language": "ja",
+                "value": "重大とした judge が 1 つだけだった。",
+                "type": "label"
+              }
+            ],
+            "label": [
+              {
+                "identifier": "label",
+                "language": "ja",
+                "value": "重大・1 judge のみ",
+                "type": "label"
+              },
+              {
+                "identifier": "label",
+                "language": "en",
+                "value": "major: single judge",
+                "type": "label"
+              }
+            ]
+          }
+        },
+        {
+          "iri": "http://purl.org/atag/himiko/ontology#hmkia_outcome_major_uncertain",
+          "labels": {
+            "IRI-based": "hmkia_outcome_major_uncertain"
+          },
+          "annotations": {
+            "label": [
+              {
+                "identifier": "label",
+                "language": "en",
+                "value": "major: uncertain",
+                "type": "label"
+              },
+              {
+                "identifier": "label",
+                "language": "ja",
+                "value": "重大・判断不能",
+                "type": "label"
+              }
+            ],
+            "comment": [
+              {
+                "identifier": "comment",
+                "language": "ja",
+                "value": "重大とした judge がすべて「判断できない」と判定した。誤りとは限らない。",
+                "type": "label"
+              },
+              {
+                "identifier": "comment",
+                "language": "en",
+                "value": "Every judge that called it major said it could not be determined. Not necessarily an error.",
+                "type": "label"
+              }
+            ]
+          }
+        },
+        {
+          "iri": "http://purl.org/atag/himiko/ontology#hmkia_outcome_major_omission",
+          "labels": {
+            "IRI-based": "hmkia_outcome_major_omission"
+          },
+          "annotations": {
+            "comment": [
+              {
+                "identifier": "comment",
+                "language": "ja",
+                "value": "重大とした judge がすべて「抜けている」と判定した。",
+                "type": "label"
+              },
+              {
+                "identifier": "comment",
+                "language": "en",
+                "value": "Every judge that called it major judged something to be missing.",
+                "type": "label"
+              }
+            ],
+            "label": [
+              {
+                "identifier": "label",
+                "language": "ja",
+                "value": "重大・抜け",
+                "type": "label"
+              },
+              {
+                "identifier": "label",
+                "language": "en",
+                "value": "major: omission",
+                "type": "label"
+              }
+            ]
+          }
+        },
+        {
+          "iri": "http://purl.org/atag/himiko/ontology#hmkia_outcome_major_incorrect",
+          "labels": {
+            "IRI-based": "hmkia_outcome_major_incorrect"
+          },
+          "annotations": {
+            "label": [
+              {
+                "identifier": "label",
+                "language": "en",
+                "value": "major: incorrect",
+                "type": "label"
+              },
+              {
+                "identifier": "label",
+                "language": "ja",
+                "value": "重大・誤り",
+                "type": "label"
+              }
+            ],
+            "comment": [
+              {
+                "identifier": "comment",
+                "language": "en",
+                "value": "Every judge that called it major judged it incorrect.",
+                "type": "label"
+              },
+              {
+                "identifier": "comment",
+                "language": "ja",
+                "value": "重大とした judge がすべて「誤り」と判定した。",
+                "type": "label"
+              }
+            ]
+          }
+        },
+        {
+          "iri": "http://purl.org/atag/himiko/ontology#hmkia_outcome_minor",
+          "labels": {
+            "IRI-based": "hmkia_outcome_minor"
+          },
+          "annotations": {
+            "label": [
+              {
+                "identifier": "label",
+                "language": "en",
+                "value": "minor",
+                "type": "label"
+              },
+              {
+                "identifier": "label",
+                "language": "ja",
+                "value": "軽微",
+                "type": "label"
+              }
+            ],
+            "comment": [
+              {
+                "identifier": "comment",
+                "language": "en",
+                "value": "Only minor findings.",
+                "type": "label"
+              },
+              {
+                "identifier": "comment",
+                "language": "ja",
+                "value": "軽微 (minor) な指摘のみがあった。",
+                "type": "label"
+              }
+            ]
+          }
+        },
+        {
+          "iri": "http://purl.org/atag/himiko/ontology#hmkia_outcome_no_finding",
+          "labels": {
+            "IRI-based": "hmkia_outcome_no_finding"
+          },
+          "annotations": {
+            "label": [
+              {
+                "identifier": "label",
+                "language": "en",
+                "value": "no finding",
+                "type": "label"
+              },
+              {
+                "identifier": "label",
+                "language": "ja",
+                "value": "指摘なし",
+                "type": "label"
+              }
+            ],
+            "comment": [
+              {
+                "identifier": "comment",
+                "language": "en",
+                "value": "No judge reported a problem. Does not mean confirmed correct.",
+                "type": "label"
+              },
+              {
+                "identifier": "comment",
+                "language": "ja",
+                "value": "どの judge も問題を報告しなかった。正しいと確認したことを意味しない。",
+                "type": "label"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "class25",
@@ -472,7 +833,7 @@
         "external"
       ],
       "subClasses": [
-        "class12"
+        "class13"
       ],
       "instances": 0
     },
@@ -485,13 +846,17 @@
       },
       "iri": "http://purl.org/atag/himiko/ontology#hmkp_Text",
       "comment": {
-        "ja": "1 つの碑文または書簡に相当するテキスト全体。連結された文字列と、その上に載るアノテーションを束ねる。",
-        "en": "The whole text corresponding to a single inscription or letter. It bundles the concatenated character list together with the annotations laid over it."
+        "ja": "担い手 (Source) の上に書かれた (刻まれた) テキストそのもの。1 つの碑文、または書簡の 1 つの証本に相当する。\n読み (版) の対象であり、読みが改まっても同じ URI を保つ。本文の読みそのもの (hmkp:textContent) は版 (hmkp:TextVersion) が持ち、\n版は hmkp:isReadingOf でこのテキストを指す。テキストが言及するイベントとエンティティ (史料内在知識層) へは、版から hmkp:mentions で結ぶ。\nCRMtex の TX1 Written Text (担い手の上の、言語の単位に体系的に対応する目に見える痕跡) の下位クラスである。\nTX1 には文字列の一部 (TX7 Written Text Segment) や個々の字形 (TX9 Glyph) も含まれるので、\nテキストの全体として読みの対象となるものに限るためにこのクラスを設ける。\n写本で伝わるテキストでは、写本ごとに別のテキストとなる。\nURI に既存のデータベースの番号 (例: EDCS の目録番号) を用いることがあるが、それは目録番号を名前に借りているだけであり、\nテキストの同一性は特定の資料の読みに依存しない。本文がどの資料の読みに基づくかは、版の来歴 (prov:wasDerivedFrom) で示す。",
+        "en": "The text as written (inscribed) on its support (Source): a single inscription, or a single witness of a letter. It is the object of readings (versions) and keeps the same URI when the reading changes; the reading itself (hmkp:textContent) is held by the versions (hmkp:TextVersion), which point to the text with hmkp:isReadingOf. A subclass of CRMtex TX1 Written Text, restricted to a text as a whole (TX1 also covers segments, TX7, and glyphs, TX9); a text transmitted in manuscripts is a separate text in each manuscript. The events and entities the text mentions (intrinsic knowledge layer) are linked from its versions with hmkp:mentions. Its URI may borrow the catalogue number of an existing database (e.g. EDCS), but that is only a name: the identity of the text does not depend on the reading of any particular resource. Which resource a text is based on is given by the provenance of its versions (prov:wasDerivedFrom)."
       },
+      "superClasses": [
+        "class16",
+        "class19"
+      ],
       "instances": 0
     },
     {
-      "id": "class19",
+      "id": "class20",
       "label": {
         "IRI-based": "hmkia_InterpretationCreationAct",
         "ja": "解釈生成行為",
@@ -499,15 +864,15 @@
       },
       "iri": "http://purl.org/atag/himiko/ontology#hmkia_InterpretationCreationAct",
       "comment": {
-        "ja": "知識リソース (Statement, EntityReference など) を初めて生成する解釈行為。\n生成されたリソースは hmkia:generatedBy によってこの行為を参照する。"
+        "ja": "知識リソース (Statement, EntityReference など) を初めて生成する解釈行為。\n生成されたリソースは prov:wasGeneratedBy によってこの行為を参照する。"
       },
       "superClasses": [
-        "class12"
+        "class13"
       ],
       "instances": 0
     },
     {
-      "id": "class5",
+      "id": "class6",
       "label": {
         "IRI-based": "hmke_Role",
         "ja": "地位・役職",
@@ -529,99 +894,8 @@
       "attributes": [
         "external"
       ],
-      "subClasses": [
-        "class17"
-      ],
-      "instances": 0
-    },
-    {
-      "id": "class4",
-      "label": {
-        "IRI-based": "hmke_Entity",
-        "ja": "普遍的実体",
-        "en": "Entity"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmke_Entity",
-      "comment": {
-        "ja": "史料外部に存在する普遍的な実体。Wikidata・VIAF・GeoNames・Pleiades などの\n典拠データにおいて永続的識別子 (URI) をもって表現される、時代を通じて一意に識別される実体。\n史料横断的な検索・分析の基盤となる。",
-        "en": "A universal entity that exists outside the source. Represented by a persistent identifier (URI) in authority datasets such as Wikidata, VIAF, GeoNames, Pleiades, and so on—an entity that can be identified uniquely across time. The basis for cross-source search and analysis."
-      },
-      "instances": 0
-    },
-    {
-      "id": "class18",
-      "label": {
-        "IRI-based": "Entity"
-      },
-      "iri": "http://www.w3.org/ns/prov#Entity",
-      "attributes": [
-        "external"
-      ],
-      "subClasses": [
-        "class9"
-      ],
-      "instances": 0
-    },
-    {
-      "id": "class20",
-      "label": {
-        "IRI-based": "Person"
-      },
-      "iri": "http://www.w3.org/ns/prov#Person",
-      "attributes": [
-        "external"
-      ],
-      "subClasses": [
-        "class16"
-      ],
-      "instances": 0
-    },
-    {
-      "id": "class17",
-      "label": {
-        "IRI-based": "hmkia_AgentRole",
-        "ja": "主体役割",
-        "en": "Agent Role"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkia_AgentRole",
-      "comment": {
-        "ja": "解釈行為における主体の役割。prov:Role のサブクラス。"
-      },
-      "superClasses": [
-        "class21"
-      ],
       "instances": 2,
       "individuals": [
-        {
-          "iri": "http://purl.org/atag/himiko/ontology#hmkia_ResponsiblePartyRole",
-          "labels": {
-            "IRI-based": "hmkia_ResponsiblePartyRole"
-          },
-          "annotations": {
-            "label": [
-              {
-                "identifier": "label",
-                "language": "ja",
-                "value": "学術責任者",
-                "type": "label"
-              },
-              {
-                "identifier": "label",
-                "language": "en",
-                "value": "responsible party",
-                "type": "label"
-              }
-            ],
-            "comment": [
-              {
-                "identifier": "comment",
-                "language": "ja",
-                "value": "解釈行為を設計・指示し、その結果に学術的責任を持つ人間主体の役割。",
-                "type": "label"
-              }
-            ]
-          }
-        },
         {
           "iri": "http://purl.org/atag/himiko/ontology#hmkia_ExecutorRole",
           "labels": {
@@ -651,8 +925,136 @@
               }
             ]
           }
+        },
+        {
+          "iri": "http://purl.org/atag/himiko/ontology#hmkia_ResponsiblePartyRole",
+          "labels": {
+            "IRI-based": "hmkia_ResponsiblePartyRole"
+          },
+          "annotations": {
+            "label": [
+              {
+                "identifier": "label",
+                "language": "ja",
+                "value": "学術責任者",
+                "type": "label"
+              },
+              {
+                "identifier": "label",
+                "language": "en",
+                "value": "responsible party",
+                "type": "label"
+              }
+            ],
+            "comment": [
+              {
+                "identifier": "comment",
+                "language": "ja",
+                "value": "解釈行為を設計・指示し、その結果に学術的責任を持つ人間主体の役割。",
+                "type": "label"
+              }
+            ]
+          }
         }
       ]
+    },
+    {
+      "id": "class4",
+      "label": {
+        "IRI-based": "hmke_Entity",
+        "ja": "普遍的実体",
+        "en": "Entity"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmke_Entity",
+      "comment": {
+        "ja": "史料外部に存在する普遍的な実体。Wikidata・VIAF・GeoNames・Pleiades などの\n典拠データにおいて永続的識別子 (URI) をもって表現される、時代を通じて一意に識別される実体。\n史料横断的な検索・分析の基盤となる。",
+        "en": "A universal entity that exists outside the source. Represented by a persistent identifier (URI) in authority datasets such as Wikidata, VIAF, GeoNames, Pleiades, and so on—an entity that can be identified uniquely across time. The basis for cross-source search and analysis."
+      },
+      "instances": 0
+    },
+    {
+      "id": "class18",
+      "label": {
+        "IRI-based": "E22_Human-Made_Object"
+      },
+      "iri": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class22"
+      ],
+      "instances": 0
+    },
+    {
+      "id": "class19",
+      "label": {
+        "IRI-based": "Entity"
+      },
+      "iri": "http://www.w3.org/ns/prov#Entity",
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class10",
+        "class26",
+        "class3"
+      ],
+      "instances": 0
+    },
+    {
+      "id": "class8",
+      "label": {
+        "IRI-based": "E90_Symbolic_Object"
+      },
+      "iri": "http://www.cidoc-crm.org/cidoc-crm/E90_Symbolic_Object",
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class3"
+      ],
+      "instances": 0
+    },
+    {
+      "id": "class3",
+      "label": {
+        "IRI-based": "hmkp_TextVersion",
+        "ja": "テキストの版",
+        "en": "Text Version"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmkp_TextVersion",
+      "comment": {
+        "ja": "テキストのある読みによる本文 (校訂者による省略の展開や欠損の補いを含む)。URI は本文の内容のハッシュを含む\n(<テキスト>/v/<本文の SHA-256 の先頭 8 桁>)。同じ本文からは常に同じ URI が得られる。\n本文が依拠する資料 (データベースのレコードや刊本) は prov:wasDerivedFrom で示す。\n読みの対象であるテキストには hmkp:isReadingOf で、直前の版には prov:wasRevisionOf で結ぶ。\nアノテーションの位置は常にいずれかの版の本文上の位置であり、本文が改まっても古い範囲指定の意味は変わらない。\n現在の版は、他のいかなる版からも prov:wasRevisionOf で参照されていない版である。\nCIDOC CRM の E90 Symbolic Object の下位クラスである。碑面にない字 (省略の展開や補い) を含むので、\nCRMtex の TX12 Grapheme Sequence (碑面の字の並び) ではなく、その上位の E90 に対応させる。",
+        "en": "The text of a text under a given reading (including the editor's expansions of abbreviations and restorations). Its URI contains a hash of the text (<text>/v/<first 8 hex digits of its SHA-256>), so the same text always yields the same URI. The resource on which the text is based (a database record or a printed edition) is given by prov:wasDerivedFrom. It points to the text it is a reading of with hmkp:isReadingOf and to the preceding version with prov:wasRevisionOf. Annotation positions always refer to the text of some version, so older range specifications keep their meaning when the text changes. The current version is the one not referenced by any other version via prov:wasRevisionOf. A subclass of CIDOC CRM E90 Symbolic Object rather than CRMtex TX12 Grapheme Sequence, since it contains characters not on the support (expansions and restorations)."
+      },
+      "superClasses": [
+        "class8",
+        "class19"
+      ],
+      "instances": 0
+    },
+    {
+      "id": "class16",
+      "label": {
+        "IRI-based": "TX1_Written_Text"
+      },
+      "iri": "http://www.cidoc-crm.org/extensions/crmtex/TX1_Written_Text",
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class26"
+      ],
+      "instances": 0
+    },
+    {
+      "id": "thing6",
+      "label": {
+        "undefined": "Thing"
+      },
+      "iri": "http://www.w3.org/2002/07/owl#Thing",
+      "instances": 0
     },
     {
       "id": "thing3",
@@ -695,35 +1097,46 @@
       "instances": 0
     },
     {
-      "id": "class34",
+      "id": "class30",
       "label": {
         "IRI-based": "anonymous"
       },
       "instances": 0,
       "union": [
-        "class23",
-        "class26"
+        "class2",
+        "class10"
       ]
     },
     {
-      "id": "class33",
-      "label": {
-        "IRI-based": "anonymous"
-      },
-      "instances": 0,
-      "union": [
-        "class5",
-        "class15"
-      ]
-    },
-    {
-      "id": "class29",
+      "id": "class31",
       "label": {
         "IRI-based": "anonymous"
       },
       "instances": 0,
       "union": [
         "class1",
+        "class15"
+      ]
+    },
+    {
+      "id": "class36",
+      "label": {
+        "IRI-based": "anonymous"
+      },
+      "instances": 0,
+      "union": [
+        "class22",
+        "class26"
+      ]
+    },
+    {
+      "id": "class35",
+      "label": {
+        "IRI-based": "anonymous"
+      },
+      "instances": 0,
+      "union": [
+        "class6",
         "class15"
       ]
     }
@@ -746,11 +1159,7 @@
       "type": "rdfs:Literal"
     },
     {
-      "id": "literal9",
-      "type": "rdfs:Literal"
-    },
-    {
-      "id": "literal8",
+      "id": "literal7",
       "type": "rdfs:Literal"
     },
     {
@@ -762,16 +1171,16 @@
       "type": "rdfs:Datatype"
     },
     {
+      "id": "literal19",
+      "type": "rdfs:Literal"
+    },
+    {
       "id": "datatype3",
       "type": "rdfs:Datatype"
     },
     {
       "id": "datatype2",
       "type": "rdfs:Datatype"
-    },
-    {
-      "id": "literal17",
-      "type": "rdfs:Literal"
     },
     {
       "id": "datatype20",
@@ -782,7 +1191,7 @@
       "type": "rdfs:Datatype"
     },
     {
-      "id": "datatype7",
+      "id": "datatype9",
       "type": "rdfs:Datatype"
     },
     {
@@ -790,35 +1199,19 @@
       "type": "rdfs:Datatype"
     },
     {
-      "id": "datatype22",
+      "id": "datatype8",
       "type": "rdfs:Datatype"
     },
     {
-      "id": "datatype23",
-      "type": "rdfs:Datatype"
-    },
-    {
-      "id": "literal31",
+      "id": "literal11",
       "type": "rdfs:Literal"
-    },
-    {
-      "id": "datatype26",
-      "type": "rdfs:Datatype"
-    },
-    {
-      "id": "datatype27",
-      "type": "rdfs:Datatype"
     },
     {
       "id": "literal25",
       "type": "rdfs:Literal"
     },
     {
-      "id": "literal29",
-      "type": "rdfs:Literal"
-    },
-    {
-      "id": "literal28",
+      "id": "literal23",
       "type": "rdfs:Literal"
     },
     {
@@ -826,23 +1219,15 @@
       "type": "rdfs:Datatype"
     },
     {
-      "id": "datatype32",
-      "type": "rdfs:Datatype"
-    },
-    {
-      "id": "datatype30",
-      "type": "rdfs:Datatype"
-    },
-    {
-      "id": "datatype11",
-      "type": "rdfs:Datatype"
-    },
-    {
-      "id": "datatype33",
-      "type": "rdfs:Datatype"
+      "id": "literal22",
+      "type": "rdfs:Literal"
     },
     {
       "id": "datatype12",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype17",
       "type": "rdfs:Datatype"
     },
     {
@@ -855,10 +1240,6 @@
     },
     {
       "id": "datatype16",
-      "type": "rdfs:Datatype"
-    },
-    {
-      "id": "datatype19",
       "type": "rdfs:Datatype"
     }
   ],
@@ -892,14 +1273,7 @@
       "iri": "http://www.w3.org/2000/01/rdf-schema#Literal"
     },
     {
-      "id": "literal9",
-      "label": {
-        "IRI-based": "Literal"
-      },
-      "iri": "http://www.w3.org/2000/01/rdf-schema#Literal"
-    },
-    {
-      "id": "literal8",
+      "id": "literal7",
       "label": {
         "IRI-based": "Literal"
       },
@@ -920,6 +1294,13 @@
       "iri": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger"
     },
     {
+      "id": "literal19",
+      "label": {
+        "IRI-based": "Literal"
+      },
+      "iri": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    {
       "id": "datatype3",
       "label": {
         "IRI-based": "string"
@@ -929,23 +1310,16 @@
     {
       "id": "datatype2",
       "label": {
-        "IRI-based": "string"
+        "IRI-based": "boolean"
       },
-      "iri": "http://www.w3.org/2001/XMLSchema#string"
-    },
-    {
-      "id": "literal17",
-      "label": {
-        "IRI-based": "Literal"
-      },
-      "iri": "http://www.w3.org/2000/01/rdf-schema#Literal"
+      "iri": "http://www.w3.org/2001/XMLSchema#boolean"
     },
     {
       "id": "datatype20",
       "label": {
-        "IRI-based": "dateTime"
+        "IRI-based": "string"
       },
-      "iri": "http://www.w3.org/2001/XMLSchema#dateTime"
+      "iri": "http://www.w3.org/2001/XMLSchema#string"
     },
     {
       "id": "datatype21",
@@ -955,11 +1329,11 @@
       "iri": "http://www.w3.org/2001/XMLSchema#string"
     },
     {
-      "id": "datatype7",
+      "id": "datatype9",
       "label": {
-        "IRI-based": "string"
+        "IRI-based": "anyURI"
       },
-      "iri": "http://www.w3.org/2001/XMLSchema#string"
+      "iri": "http://www.w3.org/2001/XMLSchema#anyURI"
     },
     {
       "id": "datatype24",
@@ -969,39 +1343,18 @@
       "iri": "http://www.w3.org/2001/XMLSchema#string"
     },
     {
-      "id": "datatype22",
+      "id": "datatype8",
       "label": {
         "IRI-based": "string"
       },
       "iri": "http://www.w3.org/2001/XMLSchema#string"
     },
     {
-      "id": "datatype23",
-      "label": {
-        "IRI-based": "decimal"
-      },
-      "iri": "http://www.w3.org/2001/XMLSchema#decimal"
-    },
-    {
-      "id": "literal31",
+      "id": "literal11",
       "label": {
         "IRI-based": "Literal"
       },
       "iri": "http://www.w3.org/2000/01/rdf-schema#Literal"
-    },
-    {
-      "id": "datatype26",
-      "label": {
-        "IRI-based": "string"
-      },
-      "iri": "http://www.w3.org/2001/XMLSchema#string"
-    },
-    {
-      "id": "datatype27",
-      "label": {
-        "IRI-based": "string"
-      },
-      "iri": "http://www.w3.org/2001/XMLSchema#string"
     },
     {
       "id": "literal25",
@@ -1011,14 +1364,7 @@
       "iri": "http://www.w3.org/2000/01/rdf-schema#Literal"
     },
     {
-      "id": "literal29",
-      "label": {
-        "IRI-based": "Literal"
-      },
-      "iri": "http://www.w3.org/2000/01/rdf-schema#Literal"
-    },
-    {
-      "id": "literal28",
+      "id": "literal23",
       "label": {
         "IRI-based": "Literal"
       },
@@ -1027,40 +1373,26 @@
     {
       "id": "datatype10",
       "label": {
-        "IRI-based": "nonNegativeInteger"
+        "IRI-based": "decimal"
       },
-      "iri": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger"
+      "iri": "http://www.w3.org/2001/XMLSchema#decimal"
     },
     {
-      "id": "datatype32",
+      "id": "literal22",
       "label": {
-        "IRI-based": "string"
+        "IRI-based": "Literal"
       },
-      "iri": "http://www.w3.org/2001/XMLSchema#string"
-    },
-    {
-      "id": "datatype30",
-      "label": {
-        "IRI-based": "string"
-      },
-      "iri": "http://www.w3.org/2001/XMLSchema#string"
-    },
-    {
-      "id": "datatype11",
-      "label": {
-        "IRI-based": "anyURI"
-      },
-      "iri": "http://www.w3.org/2001/XMLSchema#anyURI"
-    },
-    {
-      "id": "datatype33",
-      "label": {
-        "IRI-based": "nonNegativeInteger"
-      },
-      "iri": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger"
+      "iri": "http://www.w3.org/2000/01/rdf-schema#Literal"
     },
     {
       "id": "datatype12",
+      "label": {
+        "IRI-based": "string"
+      },
+      "iri": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    {
+      "id": "datatype17",
       "label": {
         "IRI-based": "decimal"
       },
@@ -1086,46 +1418,43 @@
         "IRI-based": "string"
       },
       "iri": "http://www.w3.org/2001/XMLSchema#string"
-    },
-    {
-      "id": "datatype19",
-      "label": {
-        "IRI-based": "string"
-      },
-      "iri": "http://www.w3.org/2001/XMLSchema#string"
     }
   ],
   "property": [
     {
-      "id": "property69",
+      "id": "property54",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property42",
+      "id": "property15",
       "type": "owl:objectProperty"
     },
     {
-      "id": "property63",
+      "id": "property48",
       "type": "owl:objectProperty"
     },
     {
-      "id": "property93",
+      "id": "property14",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property29",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property71",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property53",
+      "id": "property41",
       "type": "owl:objectProperty"
     },
     {
-      "id": "property72",
+      "id": "property56",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property30",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property34",
+      "id": "property37",
       "type": "owl:objectProperty"
     },
     {
@@ -1145,151 +1474,15 @@
       "type": "rdfs:SubClassOf"
     },
     {
-      "id": "property86",
+      "id": "property22",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property73",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property19",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property54",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property65",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property92",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property15",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property48",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property74",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property28",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property80",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property58",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property95",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property89",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property35",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property45",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property90",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property83",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property13",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property37",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property27",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property39",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property31",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property59",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property40",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property66",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property25",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property57",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property23",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property55",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property56",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property47",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property46",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property11",
-      "type": "rdfs:SubClassOf"
-    },
-    {
-      "id": "property10",
-      "type": "rdfs:SubClassOf"
-    },
-    {
-      "id": "property91",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property32",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property12",
+      "id": "property44",
       "type": "owl:objectProperty"
     },
     {
@@ -1298,78 +1491,38 @@
     },
     {
       "id": "property60",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property42",
       "type": "owl:objectProperty"
     },
     {
-      "id": "property84",
+      "id": "property55",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property17",
+      "id": "property23",
       "type": "owl:objectProperty"
     },
     {
-      "id": "property94",
+      "id": "property50",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property97",
+      "id": "property59",
       "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property33",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property61",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property77",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property36",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property70",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property96",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property18",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property76",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property88",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property49",
-      "type": "owl:objectProperty"
     },
     {
       "id": "property67",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property38",
+      "id": "property26",
       "type": "owl:objectProperty"
     },
     {
-      "id": "property51",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property68",
+      "id": "property72",
       "type": "owl:datatypeProperty"
     },
     {
@@ -1377,35 +1530,127 @@
       "type": "owl:objectProperty"
     },
     {
-      "id": "property14",
+      "id": "property35",
       "type": "owl:objectProperty"
     },
     {
-      "id": "property82",
+      "id": "property61",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property75",
+      "id": "property33",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property74",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property41",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property71",
+      "id": "property68",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property50",
+      "id": "property21",
       "type": "owl:objectProperty"
     },
     {
-      "id": "property44",
+      "id": "property47",
       "type": "owl:objectProperty"
     },
     {
-      "id": "property29",
+      "id": "property69",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property45",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property27",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property53",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property65",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property25",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property16",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property18",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property46",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property51",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property64",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property58",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property39",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property40",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property34",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property57",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property12",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property38",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property19",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property32",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property36",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property13",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property52",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property17",
       "type": "owl:objectProperty"
     },
     {
@@ -1413,15 +1658,23 @@
       "type": "rdfs:SubClassOf"
     },
     {
-      "id": "property87",
+      "id": "property66",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property52",
+      "id": "property30",
       "type": "owl:objectProperty"
     },
     {
-      "id": "property64",
+      "id": "property49",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property28",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property31",
       "type": "owl:objectProperty"
     },
     {
@@ -1433,10 +1686,6 @@
       "type": "rdfs:SubClassOf"
     },
     {
-      "id": "property16",
-      "type": "owl:objectProperty"
-    },
-    {
       "id": "property8",
       "type": "rdfs:SubClassOf"
     },
@@ -1445,49 +1694,33 @@
       "type": "rdfs:SubClassOf"
     },
     {
-      "id": "property78",
+      "id": "property62",
       "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property63",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property11",
+      "type": "rdfs:SubClassOf"
     },
     {
       "id": "property43",
       "type": "owl:objectProperty"
     },
     {
-      "id": "property81",
+      "id": "property10",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "property70",
       "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property85",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property22",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property62",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property79",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property21",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property73",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property26",
-      "type": "owl:objectProperty"
     }
   ],
   "propertyAttribute": [
     {
-      "id": "property69",
+      "id": "property54",
       "label": {
         "IRI-based": "hmke_reliableUntil",
         "ja": "確実な終期の下限",
@@ -1502,28 +1735,22 @@
       "range": "literal5"
     },
     {
-      "id": "property42",
+      "id": "property15",
       "label": {
-        "IRI-based": "hmkp_endChar",
-        "ja": "終了文字",
-        "en": "end character"
+        "IRI-based": "hmkia_judgeOutcome",
+        "ja": "判定結果",
+        "en": "judge outcome"
       },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkp_endChar",
+      "iri": "http://purl.org/atag/himiko/ontology#hmkia_judgeOutcome",
       "comment": {
-        "ja": "アノテーション範囲の末尾 (offset = end - 1) にあたる Character。end は排他的境界のため end-1 を指す。hmkp:hasRange のサブプロパティ。",
-        "en": "The Character at the end of the annotation range (offset = end - 1). Since end is an exclusive boundary, this points to end-1. Sub-property of hmkp:hasRange."
+        "ja": "リソースの現在の値に対する最新の LLM judge の判定区分。評価状態 (hmkia:assessmentStatus) とは別に持つ。\n状態は「どこまで確かめたか」、判定結果は「何と言われたか」を示す。AssessmentAct に付く場合は、その判定行為全体で最も重い区分を示す。",
+        "en": "The verdict class of the latest LLM judge run on the current value of a resource, kept apart from the assessment status (hmkia:assessmentStatus): the status says how far the value has been checked, the outcome what the judges said. On an AssessmentAct, the most severe class in that act."
       },
-      "attributes": [
-        "functional"
-      ],
-      "domain": "class10",
-      "range": "class3",
-      "superproperty": [
-        "property16"
-      ]
+      "domain": "thing1",
+      "range": "class12"
     },
     {
-      "id": "property63",
+      "id": "property48",
       "label": {
         "IRI-based": "hmki_referencesEntity",
         "ja": "参照する実体 (普遍)",
@@ -1538,705 +1765,7 @@
       "range": "class4"
     },
     {
-      "id": "property93",
-      "label": {
-        "IRI-based": "hmke_possibleSince",
-        "ja": "可能な始期の下限",
-        "en": "possible since"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmke_possibleSince",
-      "comment": {
-        "ja": "始期としてあり得る最も早い時点。これより前に始まった可能性はない。\n全候補の和集合の下限。粒度の記述は hmke:dateSince に準じる。",
-        "en": "The earliest point at which the beginning could possibly fall; it cannot have begun before this. The lower bound of the union of all candidate intervals. Granularity follows hmke:dateSince."
-      },
-      "domain": "class11",
-      "range": "literal29"
-    },
-    {
-      "id": "property53",
-      "label": {
-        "IRI-based": "hmki_hasRange",
-        "ja": "Character 範囲を指す",
-        "en": "has range (character)"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmki_hasRange",
-      "comment": {
-        "ja": "EntityReference が指し示す史料上の Character 範囲。\nこれによりエンティティ言及は Character レベルの根拠を持つ。\nより詳細な範囲 (先頭・末尾) はサブプロパティ hmki:startChar / hmki:endChar で表現しうる。",
-        "en": "The Character range in the source that this EntityReference points to, giving each entity mention a Character-level textual foothold. Finer-grained boundaries (start / end) are provided by the sub-properties hmki:startChar / hmki:endChar."
-      },
-      "domain": "class2",
-      "range": "class3",
-      "subproperty": [
-        "property35",
-        "property56"
-      ]
-    },
-    {
-      "id": "property72",
-      "label": {
-        "IRI-based": "hmke_reliableSince",
-        "ja": "確実な始期の上限",
-        "en": "reliable since"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmke_reliableSince",
-      "comment": {
-        "ja": "この時点までには確実に始まっていたと言える時点。全候補の積集合の下限。\nhmke:possibleSince と一致する場合、始期に不確実性がないことを表す。",
-        "en": "The point by which the beginning had certainly occurred. The lower bound of the intersection of all candidate intervals. When it coincides with hmke:possibleSince, the beginning carries no uncertainty."
-      },
-      "domain": "class11",
-      "range": "literal8"
-    },
-    {
-      "id": "property30",
-      "label": {
-        "IRI-based": "hmki_statementType",
-        "ja": "イベント言及の種別",
-        "en": "statement type"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmki_statementType",
-      "comment": {
-        "ja": "Statement の種別を示す。HIMIKO は概念モデルであり、具体的な種別語彙\n(例: 恵与 Benefaction、経歴 CareerEvent、奉献 Dedication、婚姻 Marriage 等) は\n個々のプロジェクトが対象史料に応じて独自に定義することを想定する。\n値には種別を示す URI (プロジェクト独自クラス、SKOS Concept、CIDOC CRM の crm:E55_Type など) を取る。\n1 つの Statement に複数の種別を多重付与することを妨げない。",
-        "en": "Indicates the type of a Statement. HIMIKO is a conceptual model; concrete type vocabularies (e.g. Benefaction, CareerEvent, Dedication, Marriage, and so on) are provided by individual projects according to their target domain."
-      },
-      "domain": "class9",
-      "range": "thing3"
-    },
-    {
-      "id": "property34",
-      "label": {
-        "IRI-based": "hmkp_refersToEntity",
-        "ja": "参照するエンティティ言及",
-        "en": "refers to entity reference"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkp_refersToEntity",
-      "comment": {
-        "ja": "アノテーションが指し示す史料内在知識層のエンティティ言及 (hmki:EntityReference)。\nテキスト範囲 (hmkp:start/end/startChar/endChar) と外部エンティティを結ぶ Annotation で使用する。\nこのアノテーションを生成した解釈行為の記述は prov:wasGeneratedBy によって hmkia:InterpretationAct に接続する。"
-      },
-      "domain": "class10",
-      "range": "class2"
-    },
-    {
-      "id": "property2",
-      "label": {
-        "IRI-based": "Subclass Of"
-      },
-      "domain": "class13",
-      "range": "class7"
-    },
-    {
-      "id": "property1",
-      "label": {
-        "IRI-based": "Subclass Of"
-      },
-      "domain": "class12",
-      "range": "class8"
-    },
-    {
-      "id": "property4",
-      "label": {
-        "IRI-based": "Subclass Of"
-      },
-      "domain": "class22",
-      "range": "class13"
-    },
-    {
-      "id": "property3",
-      "label": {
-        "IRI-based": "Subclass Of"
-      },
-      "domain": "class16",
-      "range": "class13"
-    },
-    {
-      "id": "property86",
-      "label": {
-        "IRI-based": "hmkia_note",
-        "ja": "備考",
-        "en": "note"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkia_note",
-      "comment": {
-        "ja": "解釈行為に関する自由記述の備考。",
-        "en": "Free-form remarks about the interpretation act."
-      },
-      "domain": "class12",
-      "range": "datatype22"
-    },
-    {
-      "id": "property19",
-      "label": {
-        "IRI-based": "hmke_hasRole",
-        "ja": "社会的地位・官職",
-        "en": "has role / position"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmke_hasRole",
-      "comment": {
-        "ja": "EntityInContext が有する社会的地位・官職・所属集団における役割など。\n役職を統制語彙として正規化する場合や外部典拠に接続する場合に Role リソースを参照する。\n史料・典拠の記載をそのまま保持するだけであれば hmke:roleLabel を\nEntityInContext に直接付与すればよく、Role リソースの作成は必須ではない。",
-        "en": "A social status, magistracy, or community role held by the EntityInContext. Reference a Role resource when the office is to be normalised against a controlled vocabulary or linked to an external authority. To record only the designation as given in the source or reference work, attach hmke:roleLabel directly to the EntityInContext; creating a Role resource is not required."
-      },
-      "domain": "class15",
-      "range": "class5"
-    },
-    {
-      "id": "property54",
-      "label": {
-        "IRI-based": "hmkia_supports",
-        "ja": "支持する",
-        "en": "supports"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkia_supports",
-      "comment": {
-        "ja": "この解釈行為が他の解釈行為を支持することを示す。CiTO の cito:supports に対応する。",
-        "en": "Indicates that this interpretation act supports another interpretation act. Corresponds to cito:supports in CiTO."
-      },
-      "domain": "class12",
-      "range": "class12",
-      "superproperty": [
-        "property21"
-      ]
-    },
-    {
-      "id": "property65",
-      "label": {
-        "IRI-based": "hmkp_offset",
-        "ja": "オフセット",
-        "en": "offset"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkp_offset",
-      "comment": {
-        "ja": "全文テキスト中における 0 始まりの文字位置。",
-        "en": "Zero-based character position within the whole text."
-      },
-      "attributes": [
-        "functional"
-      ],
-      "domain": "class3",
-      "range": "datatype1"
-    },
-    {
-      "id": "property92",
-      "label": {
-        "IRI-based": "hmke_label",
-        "ja": "正準名",
-        "en": "canonical label"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmke_label",
-      "comment": {
-        "ja": "Entity の正準的な名称 (現代の研究文献での標準綴り)。言語タグ付き文字列を推奨。",
-        "en": "The canonical name of the Entity (the standard spelling used in modern scholarship). Language-tagged strings recommended."
-      },
-      "domain": "class4",
-      "range": "literal28"
-    },
-    {
-      "id": "property15",
-      "label": {
-        "IRI-based": "hmke_startsAfterEvent",
-        "ja": "出来事の後に始まる",
-        "en": "starts after event"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmke_startsAfterEvent",
-      "comment": {
-        "ja": "この EntityInContext の始期が、参照先の出来事の終了より後であることを述べる。\n絶対年代への解決では参照先の hmke:dateUntil を採る。始期の下限のみを与え、上限は与えない。\nOWL-Time の time:intervalAfter に対応する。",
-        "en": "States that the beginning of this EntityInContext falls after the end of the referenced Event. Resolving to absolute dates takes the hmke:dateUntil of the referenced Event. This gives only a lower bound on the beginning, not an upper one. Corresponds to time:intervalAfter in OWL-Time."
-      },
-      "domain": "class15",
-      "range": "class1",
-      "superproperty": [
-        "property17",
-        "property55"
-      ]
-    },
-    {
-      "id": "property48",
-      "label": {
-        "IRI-based": "hmkp_firstChar",
-        "ja": "先頭文字",
-        "en": "first character"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkp_firstChar",
-      "comment": {
-        "ja": "テキストの先頭にあたる Character への参照。ここから hmkp:next を辿ると全文字を走査できる。",
-        "en": "Reference to the first Character in the text. Following hmkp:next from here iterates over the entire character stream."
-      },
-      "attributes": [
-        "functional"
-      ],
-      "domain": "class26",
-      "range": "class3"
-    },
-    {
-      "id": "property74",
-      "label": {
-        "IRI-based": "hmkp_start",
-        "ja": "開始オフセット",
-        "en": "start offset"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkp_start",
-      "comment": {
-        "ja": "アノテーション範囲の開始文字オフセット (含む)。",
-        "en": "The starting character offset of the annotation range (inclusive)."
-      },
-      "attributes": [
-        "functional"
-      ],
-      "domain": "class10",
-      "range": "datatype10"
-    },
-    {
-      "id": "property28",
-      "label": {
-        "IRI-based": "hmki_referencesEntityInContext",
-        "ja": "参照する文脈付き実体",
-        "en": "references entity in context"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmki_referencesEntityInContext",
-      "comment": {
-        "ja": "EntityReference が指し示す、歴史的コンテキストを伴った実体 (hmke:EntityInContext)。\nこれにより、単なる普遍的実体への対応付けではなく、時間的・社会的・地理的文脈を伴った言及として記述される。",
-        "en": "The historically contextualised entity (hmke:EntityInContext) that the EntityReference points to. Rather than a plain link to a universal entity, this expresses the mention together with its temporal, social, and geographical context."
-      },
-      "domain": "class2",
-      "range": "class15"
-    },
-    {
-      "id": "property80",
-      "label": {
-        "IRI-based": "hmkp_uuid",
-        "ja": "UUID",
-        "en": "UUID"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkp_uuid",
-      "comment": {
-        "ja": "Character URI の生成に用いた UUID 文字列。",
-        "en": "The UUID string used to construct the Character URI."
-      },
-      "attributes": [
-        "functional"
-      ],
-      "domain": "class3",
-      "range": "datatype16"
-    },
-    {
-      "id": "property58",
-      "label": {
-        "IRI-based": "hmke_endsWithEvent",
-        "ja": "出来事の開始と同時に終わる",
-        "en": "ends with event"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmke_endsWithEvent",
-      "comment": {
-        "ja": "この EntityInContext の終期が、参照先の出来事の開始と一致することを述べる。\n後続の状態が始まることによって当該状態が終わる場合に用いる。\n絶対年代への解決では参照先の hmke:dateSince を採るが、これは排他的な上限であり、\n包含的な hmke:dateUntil へ書き下すには粒度 1 単位を差し引く\n（例：参照先 dateSince が 0202-01-01 なら dateUntil は 0201-12-31）。\nこの差し引きを要するのは本プロパティのみである。\nOWL-Time の time:intervalMeets に対応し、隙間なく隣接することを述べる。",
-        "en": "States that the end of this EntityInContext coincides with the beginning of the referenced Event. Used where the state ends because a subsequent state begins. Resolving to absolute dates takes the hmke:dateSince of the referenced Event, but that value is an exclusive upper bound: writing it out as the inclusive hmke:dateUntil requires subtracting one unit of granularity (e.g. a referenced dateSince of 0202-01-01 yields a dateUntil of 0201-12-31). This adjustment applies to this property alone. Corresponds to time:intervalMeets in OWL-Time, asserting adjacency with no gap."
-      },
-      "domain": "class15",
-      "range": "class1",
-      "superproperty": [
-        "property12",
-        "property27"
-      ]
-    },
-    {
-      "id": "property95",
-      "label": {
-        "IRI-based": "hmke_possibleUntil",
-        "ja": "可能な終期の上限",
-        "en": "possible until"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmke_possibleUntil",
-      "comment": {
-        "ja": "終期としてあり得る最も遅い時点。これより後まで継続した可能性はない。\n全候補の和集合の上限。粒度の記述は hmke:dateUntil に準じる。",
-        "en": "The latest point at which the end could possibly fall; it cannot have continued beyond this. The upper bound of the union of all candidate intervals. Granularity follows hmke:dateUntil."
-      },
-      "domain": "class11",
-      "range": "literal31"
-    },
-    {
-      "id": "property89",
-      "label": {
-        "IRI-based": "hmke_dateSince",
-        "ja": "開始年代",
-        "en": "date since"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmke_dateSince",
-      "comment": {
-        "ja": "TimeSpan の開始年代。xsd:gYear（年のみ）・xsd:gYearMonth（年月）・xsd:date（年月日）のいずれかで記述する。",
-        "en": "Start of the TimeSpan. Written as xsd:gYear (year), xsd:gYearMonth (year and month), or xsd:date (full date), whichever matches the available precision."
-      },
-      "domain": "class11",
-      "range": "literal25"
-    },
-    {
-      "id": "property35",
-      "label": {
-        "IRI-based": "hmki_endChar",
-        "ja": "終了文字",
-        "en": "end character"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmki_endChar",
-      "comment": {
-        "ja": "EntityReference が指す範囲の末尾 Character。hmki:hasRange のサブプロパティ。",
-        "en": "The last Character of the range that the EntityReference points to. Sub-property of hmki:hasRange."
-      },
-      "attributes": [
-        "functional"
-      ],
-      "domain": "class2",
-      "range": "class3",
-      "superproperty": [
-        "property53"
-      ]
-    },
-    {
-      "id": "property45",
-      "label": {
-        "IRI-based": "hmke_precedes",
-        "ja": "先行する",
-        "en": "precedes"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmke_precedes",
-      "comment": {
-        "ja": "この EntityInContext が時系列的に他の EntityInContext に先立つことを示す。",
-        "en": "Indicates that this EntityInContext chronologically precedes another EntityInContext."
-      },
-      "domain": "class15",
-      "range": "class15"
-    },
-    {
-      "id": "property90",
-      "label": {
-        "IRI-based": "hmke_entityType",
-        "ja": "実体種別",
-        "en": "entity type"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmke_entityType",
-      "comment": {
-        "ja": "Entity の種別 (person / place / organization / object など)。",
-        "en": "The type of the Entity (person / place / organization / object, etc.)."
-      },
-      "domain": "class4",
-      "range": "datatype26"
-    },
-    {
-      "id": "property83",
-      "label": {
-        "IRI-based": "hmkp_textContent",
-        "ja": "全文テキスト",
-        "en": "text content"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkp_textContent",
-      "comment": {
-        "ja": "テキストの連結全文。hmkp:Character 列と同一内容を表す冗長コピー。",
-        "en": "The concatenated full text. A redundant copy carrying the same content as the hmkp:Character sequence."
-      },
-      "attributes": [
-        "functional"
-      ],
-      "domain": "class26",
-      "range": "datatype19"
-    },
-    {
-      "id": "property13",
-      "label": {
-        "IRI-based": "hmke_mentionedAsPrecedent",
-        "ja": "先行する出来事として言及",
-        "en": "mentioned as precedent"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmke_mentionedAsPrecedent",
-      "comment": {
-        "ja": "Event 同士の前後関係。この Event が他の Event よりも時系列的に先行することを示す。\n絶対年代が不明でも相対的な時間関係を記述できる。",
-        "en": "Chronological ordering between Events. Indicates that this Event chronologically precedes another Event. Enables relative temporal reasoning even when the absolute dates are unknown."
-      },
-      "domain": "class1",
-      "range": "class1"
-    },
-    {
-      "id": "property37",
-      "label": {
-        "IRI-based": "intervalFinishes"
-      },
-      "iri": "http://www.w3.org/2006/time#intervalFinishes",
-      "attributes": [
-        "external"
-      ],
-      "domain": "thing2",
-      "range": "thing2",
-      "subproperty": [
-        "property61"
-      ]
-    },
-    {
-      "id": "property27",
-      "label": {
-        "IRI-based": "intervalMeets"
-      },
-      "iri": "http://www.w3.org/2006/time#intervalMeets",
-      "attributes": [
-        "external"
-      ],
-      "domain": "thing2",
-      "range": "thing2",
-      "subproperty": [
-        "property58"
-      ]
-    },
-    {
-      "id": "property39",
-      "label": {
-        "IRI-based": "hmke_relatedEntityInContext",
-        "ja": "関連する文脈付き実体",
-        "en": "related entity in context"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmke_relatedEntityInContext",
-      "comment": {
-        "ja": "他の EntityInContext との関係 (家族関係・主従関係など)。より具体的な関係はサブプロパティで表現する。",
-        "en": "A relation to another EntityInContext (kinship, patron–client, etc.). More specific relations are expressed via sub-properties."
-      },
-      "domain": "class15",
-      "range": "class15"
-    },
-    {
-      "id": "property31",
-      "label": {
-        "IRI-based": "hmke_memberOf",
-        "ja": "所属集団",
-        "en": "member of"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmke_memberOf",
-      "comment": {
-        "ja": "EntityInContext が所属する共同体・政治勢力・家族などの Entity。",
-        "en": "The Entity (community, political grouping, family, etc.) that the EntityInContext belongs to."
-      },
-      "domain": "class15",
-      "range": "class4"
-    },
-    {
-      "id": "property59",
-      "label": {
-        "IRI-based": "hmkia_basedOn",
-        "ja": "依拠した資料",
-        "en": "based on"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkia_basedOn",
-      "comment": {
-        "ja": "この解釈行為が依拠した資料 (原資料・二次研究文献・翻訳など)。HiCO の hico:isExtractedFrom と対応する。",
-        "en": "The materials this interpretation act relied on (primary sources, secondary literature, translations, and so on). Corresponds to hico:isExtractedFrom in HiCO."
-      },
-      "annotations": {
-        "seeAlso": [
-          {
-            "identifier": "seeAlso",
-            "language": "undefined",
-            "value": "http://purl.org/emmedi/hico/isExtractedFrom",
-            "type": "iri"
-          }
-        ]
-      },
-      "domain": "class12",
-      "range": "thing4"
-    },
-    {
-      "id": "property40",
-      "label": {
-        "IRI-based": "hmkp_bears",
-        "ja": "テキストを担う",
-        "en": "bears (source → text)"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkp_bears",
-      "comment": {
-        "ja": "史料 (Source) がその物質的媒体上に担うテキスト (Text)。",
-        "en": "The Text that a Source (physical medium) bears."
-      },
-      "domain": "class23",
-      "range": "class26"
-    },
-    {
-      "id": "property66",
-      "label": {
-        "IRI-based": "hmki_surfaceForm",
-        "ja": "史料上の表記",
-        "en": "surface form"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmki_surfaceForm",
-      "comment": {
-        "ja": "EntityReference の史料上での表記 (綴り字そのまま)。異形・略記なども含めて記録する。",
-        "en": "The form of the EntityReference as it appears in the source (verbatim spelling). Records variant forms and abbreviated forms as-is."
-      },
-      "domain": "class2",
-      "range": "datatype2"
-    },
-    {
-      "id": "property25",
-      "label": {
-        "IRI-based": "hmke_startsWithEvent",
-        "ja": "出来事と同時に始まる",
-        "en": "starts with event"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmke_startsWithEvent",
-      "comment": {
-        "ja": "この EntityInContext の始期が、参照先の出来事の開始と一致することを述べる。\n絶対年代への解決では参照先の hmke:dateSince を採る。\nOWL-Time の time:intervalStarts に対応する。",
-        "en": "States that the beginning of this EntityInContext coincides with the beginning of the referenced Event. Resolving to absolute dates takes the hmke:dateSince of the referenced Event. Corresponds to time:intervalStarts in OWL-Time."
-      },
-      "domain": "class15",
-      "range": "class1",
-      "superproperty": [
-        "property17",
-        "property64"
-      ]
-    },
-    {
-      "id": "property57",
-      "label": {
-        "IRI-based": "hmkia_critiques",
-        "ja": "批判する",
-        "en": "critiques"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkia_critiques",
-      "comment": {
-        "ja": "この解釈行為が他の解釈行為を批判 (異議申し立て) することを示す。CiTO の cito:disagreesWith に対応する。",
-        "en": "Indicates that this interpretation act critiques (raises objections to) another interpretation act. Corresponds to cito:disagreesWith in CiTO."
-      },
-      "domain": "class12",
-      "range": "class12",
-      "superproperty": [
-        "property26"
-      ]
-    },
-    {
-      "id": "property23",
-      "label": {
-        "IRI-based": "hmke_contextualAspectOf",
-        "ja": "文脈的側面",
-        "en": "contextual aspect of"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmke_contextualAspectOf",
-      "comment": {
-        "ja": "EntityInContext が、どの普遍的実体 (Entity) の特定コンテキストにおける側面であるかを示す。\n一つの Entity は複数の EntityInContext を持ちうるが、EntityInContext は必ず 1 つの Entity と対応付けられる。",
-        "en": "Links an EntityInContext to the universal entity (Entity) whose particular context it captures. A single Entity may have multiple EntityInContext instances, but each EntityInContext points to exactly one Entity."
-      },
-      "attributes": [
-        "functional"
-      ],
-      "domain": "class15",
-      "range": "class4"
-    },
-    {
-      "id": "property55",
-      "label": {
-        "IRI-based": "intervalAfter"
-      },
-      "iri": "http://www.w3.org/2006/time#intervalAfter",
-      "attributes": [
-        "external"
-      ],
-      "domain": "thing2",
-      "range": "thing2",
-      "subproperty": [
-        "property15"
-      ]
-    },
-    {
-      "id": "property56",
-      "label": {
-        "IRI-based": "hmki_startChar",
-        "ja": "開始文字",
-        "en": "start character"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmki_startChar",
-      "comment": {
-        "ja": "EntityReference が指す範囲の先頭 Character。hmki:hasRange のサブプロパティ。",
-        "en": "The first Character of the range that the EntityReference points to. Sub-property of hmki:hasRange."
-      },
-      "attributes": [
-        "functional"
-      ],
-      "domain": "class2",
-      "range": "class3",
-      "superproperty": [
-        "property53"
-      ]
-    },
-    {
-      "id": "property47",
-      "label": {
-        "IRI-based": "hmki_mentions",
-        "ja": "言及する (Statement → Character)",
-        "en": "mentions (statement → character)"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmki_mentions",
-      "comment": {
-        "ja": "Statement が指し示す史料上の Character (テキスト範囲)。\nStatement は複数の Character を同時に mentions することによって、\nテキスト上の複数箇所にまたがるイベント言及を表現できる。",
-        "en": "The Characters (text range) in the source that this Statement points to. A Statement can mention multiple Characters at once, allowing event mentions that span several non-contiguous locations in the text."
-      },
-      "domain": "class9",
-      "range": "class3"
-    },
-    {
-      "id": "property46",
-      "label": {
-        "IRI-based": "hmkia_generatedBy",
-        "ja": "解釈行為による生成",
-        "en": "generated by (interpretation act)"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkia_generatedBy",
-      "comment": {
-        "ja": "データリソース (Annotation, Statement, EntityReference, EntityInContext,\nEntity, Event など) を生成した解釈行為 (hmkia:InterpretationAct)。物理・intrinsic・extrinsic の\n各層に分かれていた層別 generatedBy を、意味的に同一の関係として本プロパティに統一した。\n逆方向は hmkia:generated。domain は限定せず (逆方向と対称) 全層のデータリソースに適用できる。",
-        "en": "The interpretation act (hmkia:InterpretationAct) that generated a data resource (Annotation, Statement, EntityReference, EntityInContext, Entity, Event, and so on). Unifies the per-layer generatedBy properties (previously split across the physical, intrinsic, and extrinsic layers) into a single property, since they express the same relation. The inverse is hmkia:generated; the domain is left open (symmetric with the inverse) so it applies to data resources in any layer."
-      },
-      "domain": "thing4",
-      "range": "class12",
-      "inverse": "property50",
-      "superproperty": [
-        "property18"
-      ]
-    },
-    {
-      "id": "property11",
-      "label": {
-        "IRI-based": "Subclass Of"
-      },
-      "domain": "class16",
-      "range": "class20"
-    },
-    {
-      "id": "property10",
-      "label": {
-        "IRI-based": "Subclass Of"
-      },
-      "domain": "class9",
-      "range": "class18"
-    },
-    {
-      "id": "property91",
-      "label": {
-        "IRI-based": "hmki_entityType",
-        "ja": "エンティティ種別",
-        "en": "entity type"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmki_entityType",
-      "comment": {
-        "ja": "EntityReference が指すエンティティの種別 (person / place / organization / object / time など)。",
-        "en": "The type of entity that the EntityReference points to (person / place / organization / object / time, etc.)."
-      },
-      "domain": "class2",
-      "range": "datatype27"
-    },
-    {
-      "id": "property32",
-      "label": {
-        "IRI-based": "wasAssociatedWith"
-      },
-      "iri": "http://www.w3.org/ns/prov#wasAssociatedWith",
-      "attributes": [
-        "external"
-      ],
-      "domain": "thing2",
-      "range": "thing2",
-      "subproperty": [
-        "property33"
-      ]
-    },
-    {
-      "id": "property12",
+      "id": "property14",
       "label": {
         "IRI-based": "hmke_eventUntil",
         "ja": "終了基準となる出来事",
@@ -2250,27 +1779,42 @@
       "domain": "class15",
       "range": "class1",
       "subproperty": [
-        "property61",
-        "property58"
+        "property44",
+        "property33"
       ]
     },
     {
-      "id": "property24",
+      "id": "property29",
       "label": {
         "IRI-based": "hmkp_mentions",
         "ja": "言及する",
-        "en": "mentions (source → statement)"
+        "en": "mentions (text version → statement / entity reference)"
       },
       "iri": "http://purl.org/atag/himiko/ontology#hmkp_mentions",
       "comment": {
-        "ja": "Source がその内容として言及するイベント (Statement)。\n史料が物理的レベルで意味的内容 (史料内在知識層の Statement) に接続することを示す抽象的関係。\nStatement が実際にどの Character 範囲を指しているかは、Statement 側の hmki:mentions\nプロパティで表現される (Statement は複数の Character を指すため多重関係)。",
-        "en": "The Statement (event mention) that this Source refers to as part of its content. This is an abstract relation showing that a source connects, at the physical level, to semantic content (a Statement in the intrinsic knowledge layer). The specific Character range that a Statement occupies is expressed at the Statement level via hmki:mentions."
+        "ja": "テキストの版 (TextVersion) がその内容として言及するイベント (Statement) またはエンティティ言及 (EntityReference)。\n史料のテキストが意味的内容 (史料内在知識層) に接続することを示す。言及するのは媒体ではなくテキストであり、\n1 つの媒体が複数のテキストを担う場合にも、どのテキストの言及かが区別される。\n何に言及しているかは本文の読みについての判断であるから、版から結ぶ。\n同じ碑文に別の資料の読み (別の版) があれば、言及はそれぞれの読みについて区別される。\n新しい版ができたとき、言及を新しい版に結び直すことは、その言及が新しい読みでも成り立つという判断である。\nテキストが現在言及するものは、現在の版 (他の版から prov:wasRevisionOf で参照されていない版) の言及として求める\n(SPARQL では ?v hmkp:isReadingOf ?text ; hmkp:mentions ?m)。\nStatement や EntityReference がテキストのどの範囲に基づくかは、その範囲を対象とし、\nStatement / EntityReference を oa:hasBody とする oa:Annotation で表現する。\nrange に EntityReference を含めるのは、いかなる Statement にも参加しないエンティティ言及\n(例: 碑文中で単に名を挙げられるだけの共同体) が存在するためである。\n1.x では domain を hmkp:Source、2.0.0〜2.3.0 では hmkp:Text としていた。",
+        "en": "The Statement (event mention) or EntityReference (entity mention) that this text version refers to as part of its content. It is the text, not the medium, that mentions, so when one medium bears several texts it remains clear which text makes the mention. What a text mentions is a judgement about a reading of it, so the link starts from the TextVersion: readings from different resources keep their mentions apart, and re-attaching a mention to a new version is a judgement that it still holds for the new reading. What a text currently mentions is given by the mentions of its current version (in SPARQL: ?v hmkp:isReadingOf ?text ; hmkp:mentions ?m). The text range on which a Statement or EntityReference is based is expressed by an oa:Annotation that targets the range and has the Statement / EntityReference as its oa:hasBody. EntityReference is included in the range because some entity mentions take part in no Statement (e.g. a community that is merely named in an inscription). Up to 1.x the domain was hmkp:Source, and from 2.0.0 to 2.3.0 it was hmkp:Text."
       },
-      "domain": "class23",
-      "range": "class9"
+      "domain": "class3",
+      "range": "class30"
     },
     {
-      "id": "property60",
+      "id": "property71",
+      "label": {
+        "IRI-based": "hmke_possibleSince",
+        "ja": "可能な始期の下限",
+        "en": "possible since"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmke_possibleSince",
+      "comment": {
+        "ja": "始期としてあり得る最も早い時点。これより前に始まった可能性はない。\n全候補の和集合の下限。粒度の記述は hmke:dateSince に準じる。",
+        "en": "The earliest point at which the beginning could possibly fall; it cannot have begun before this. The lower bound of the union of all candidate intervals. Granularity follows hmke:dateSince."
+      },
+      "domain": "class11",
+      "range": "literal22"
+    },
+    {
+      "id": "property41",
       "label": {
         "IRI-based": "hmkia_revises",
         "ja": "修正する",
@@ -2281,26 +1825,73 @@
         "ja": "この解釈行為が他の解釈行為を修正 (継承しつつ変更) することを示す。\nInterpretationUpdateAct が InterpretationCreationAct または先行する InterpretationUpdateAct を\n修正する場合に使用する。生成されたリソース側では prov:wasRevisionOf によって\n前バージョンのリソースを参照する。",
         "en": "Indicates that this interpretation act revises another interpretation act (inheriting from it while introducing changes)."
       },
-      "domain": "class12",
-      "range": "class12"
+      "domain": "class13",
+      "range": "class13"
     },
     {
-      "id": "property84",
+      "id": "property56",
       "label": {
-        "IRI-based": "hmkia_hasDate",
-        "ja": "解釈日時",
-        "en": "date"
+        "IRI-based": "hmke_reliableSince",
+        "ja": "確実な始期の上限",
+        "en": "reliable since"
       },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkia_hasDate",
+      "iri": "http://purl.org/atag/himiko/ontology#hmke_reliableSince",
       "comment": {
-        "ja": "この解釈行為が実施された日時。ISO 8601 形式を推奨。",
-        "en": "The date and time at which this interpretation act was carried out. ISO 8601 format is recommended."
+        "ja": "この時点までには確実に始まっていたと言える時点。全候補の積集合の下限。\nhmke:possibleSince と一致する場合、始期に不確実性がないことを表す。",
+        "en": "The point by which the beginning had certainly occurred. The lower bound of the intersection of all candidate intervals. When it coincides with hmke:possibleSince, the beginning carries no uncertainty."
       },
-      "domain": "class12",
-      "range": "datatype20"
+      "domain": "class11",
+      "range": "literal7"
     },
     {
-      "id": "property17",
+      "id": "property37",
+      "label": {
+        "IRI-based": "hmki_statementType",
+        "ja": "イベント言及の種別",
+        "en": "statement type"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmki_statementType",
+      "comment": {
+        "ja": "Statement の種別を示す。HIMIKO は概念モデルであり、具体的な種別語彙\n(例: 恵与 Benefaction、経歴 CareerEvent、奉献 Dedication、婚姻 Marriage 等) は\n個々のプロジェクトが対象史料に応じて独自に定義することを想定する。\n値には種別を示す URI (プロジェクト独自クラス、SKOS Concept、CIDOC CRM の crm:E55_Type など) を取る。\n1 つの Statement に複数の種別を多重付与することを妨げない。",
+        "en": "Indicates the type of a Statement. HIMIKO is a conceptual model; concrete type vocabularies (e.g. Benefaction, CareerEvent, Dedication, Marriage, and so on) are provided by individual projects according to their target domain."
+      },
+      "domain": "class10",
+      "range": "thing4"
+    },
+    {
+      "id": "property2",
+      "label": {
+        "IRI-based": "Subclass Of"
+      },
+      "domain": "class7",
+      "range": "class13"
+    },
+    {
+      "id": "property1",
+      "label": {
+        "IRI-based": "Subclass Of"
+      },
+      "domain": "class13",
+      "range": "class9"
+    },
+    {
+      "id": "property4",
+      "label": {
+        "IRI-based": "Subclass Of"
+      },
+      "domain": "class14",
+      "range": "class13"
+    },
+    {
+      "id": "property3",
+      "label": {
+        "IRI-based": "Subclass Of"
+      },
+      "domain": "class20",
+      "range": "class13"
+    },
+    {
+      "id": "property22",
       "label": {
         "IRI-based": "hmke_eventSince",
         "ja": "開始基準となる出来事",
@@ -2314,12 +1905,12 @@
       "domain": "class15",
       "range": "class1",
       "subproperty": [
-        "property15",
-        "property25"
+        "property20",
+        "property30"
       ]
     },
     {
-      "id": "property94",
+      "id": "property73",
       "label": {
         "IRI-based": "hmkp_char",
         "ja": "文字値",
@@ -2333,47 +1924,11 @@
       "attributes": [
         "functional"
       ],
-      "domain": "class3",
-      "range": "datatype30"
+      "domain": "class5",
+      "range": "datatype24"
     },
     {
-      "id": "property97",
-      "label": {
-        "IRI-based": "hmkp_end",
-        "ja": "終了オフセット",
-        "en": "end offset"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkp_end",
-      "comment": {
-        "ja": "アノテーション範囲の終了文字オフセット (排他的、Python スライス終端風)。",
-        "en": "The ending character offset of the annotation range (exclusive, Python-slice style)."
-      },
-      "attributes": [
-        "functional"
-      ],
-      "domain": "class10",
-      "range": "datatype33"
-    },
-    {
-      "id": "property33",
-      "label": {
-        "IRI-based": "hmkia_associatedWith",
-        "ja": "実施主体",
-        "en": "associated with (agent)"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkia_associatedWith",
-      "comment": {
-        "ja": "この解釈行為を実施した主体 (Agent)。PROV-O の prov:wasAssociatedWith と対応する。",
-        "en": "The agent (Agent) that performed this interpretation act. Corresponds to prov:wasAssociatedWith in PROV-O."
-      },
-      "domain": "class12",
-      "range": "class13",
-      "superproperty": [
-        "property32"
-      ]
-    },
-    {
-      "id": "property61",
+      "id": "property44",
       "label": {
         "IRI-based": "hmke_endsAtEvent",
         "ja": "出来事の終了をもって終わる",
@@ -2387,12 +1942,27 @@
       "domain": "class15",
       "range": "class1",
       "superproperty": [
-        "property12",
-        "property37"
+        "property14",
+        "property46"
       ]
     },
     {
-      "id": "property77",
+      "id": "property24",
+      "label": {
+        "IRI-based": "hmke_hasRole",
+        "ja": "社会的地位・官職",
+        "en": "has role / position"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmke_hasRole",
+      "comment": {
+        "ja": "EntityInContext が有する社会的地位・官職・所属集団における役割など。\n役職を統制語彙として正規化する場合や外部典拠に接続する場合に Role リソースを参照する。\n史料・典拠の記載をそのまま保持するだけであれば hmke:roleLabel を\nEntityInContext に直接付与すればよく、Role リソースの作成は必須ではない。",
+        "en": "A social status, magistracy, or community role held by the EntityInContext. Reference a Role resource when the office is to be normalised against a controlled vocabulary or linked to an external authority. To record only the designation as given in the source or reference work, attach hmke:roleLabel directly to the EntityInContext; creating a Role resource is not required."
+      },
+      "domain": "class15",
+      "range": "class6"
+    },
+    {
+      "id": "property60",
       "label": {
         "IRI-based": "hmke_roleLabel",
         "ja": "役職名",
@@ -2403,11 +1973,11 @@
         "ja": "官職名・地位の名称。Role と EntityInContext のいずれにも付与できる。\nRole に付与する場合は、その役職の正準的な名称 (例: 'consul', 'aedilis', 'flamen', 'patronus')。\nEntityInContext に付与する場合は、その文脈における役職の記載そのもの\n(例: 'cos. I suff.', 'imp. IV', 'trib. pot. XIX')。\n就任回数 (iteratio) や suffectus / designatus の別を含む記載は、\n正準名への正規化によって失われるため、EntityInContext 側のラベルとして保持する。\n統制語彙への正規化や外部典拠への接続が必要な場合は、\nhmke:hasRole によって Role リソースを併せて参照する。",
         "en": "Name of a magistracy or social status. May be attached to either a Role or an EntityInContext. On a Role it is the canonical name of the office (e.g. 'consul', 'aedilis', 'flamen', 'patronus'). On an EntityInContext it is the designation as recorded for that particular context (e.g. 'cos. I suff.', 'imp. IV', 'trib. pot. XIX'): iteration counts and qualifiers such as suffectus or designatus are lost when normalising to a canonical name, so they are retained on the EntityInContext. Where normalisation to a controlled vocabulary or a link to an external authority is required, reference a Role resource via hmke:hasRole in addition."
       },
-      "domain": "class33",
-      "range": "literal13"
+      "domain": "class35",
+      "range": "literal11"
     },
     {
-      "id": "property36",
+      "id": "property42",
       "label": {
         "IRI-based": "hmki_precedes",
         "ja": "先行する",
@@ -2418,14 +1988,14 @@
         "ja": "この Statement が時系列的に他の Statement に先立つことを示す。",
         "en": "Indicates that this Statement chronologically precedes another Statement."
       },
-      "domain": "class9",
-      "range": "class9",
+      "domain": "class10",
+      "range": "class10",
       "superproperty": [
-        "property20"
+        "property25"
       ]
     },
     {
-      "id": "property70",
+      "id": "property55",
       "label": {
         "IRI-based": "hmkia_confidence",
         "ja": "確信度",
@@ -2436,41 +2006,44 @@
         "ja": "解釈の確信度 (0.0-1.0 の実数、または 'high' / 'medium' / 'low' の質的値)。",
         "en": "Confidence of the interpretation (a real number between 0.0 and 1.0, or a qualitative value 'high' / 'medium' / 'low')."
       },
-      "domain": "class12",
+      "domain": "class13",
       "range": "literal6"
     },
     {
-      "id": "property96",
+      "id": "property23",
       "label": {
-        "IRI-based": "hmkia_agentType",
-        "ja": "主体種別",
-        "en": "agent type"
+        "IRI-based": "hmkia_assessmentStatus",
+        "ja": "評価状態",
+        "en": "assessment status"
       },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkia_agentType",
+      "iri": "http://purl.org/atag/himiko/ontology#hmkia_assessmentStatus",
       "comment": {
-        "ja": "Agent の種別 (person / team / software など)。",
-        "en": "Type of the Agent (person / team / software, etc.)."
+        "ja": "リソースの現在の評価状態。複数の項目からなるリソースでは、含まれる項目のうち最も低い状態を示す。\n評価行為の記録から計算され、データを再生成するたびに作り直される。",
+        "en": "The current assessment status of a resource. For a resource made of several fields, the lowest status among them. Computed from the record of assessment acts and rebuilt each time the data is regenerated."
       },
-      "domain": "class13",
-      "range": "datatype32"
-    },
-    {
-      "id": "property18",
-      "label": {
-        "IRI-based": "wasGeneratedBy"
-      },
-      "iri": "http://www.w3.org/ns/prov#wasGeneratedBy",
-      "attributes": [
-        "external"
-      ],
       "domain": "thing2",
-      "range": "thing2",
-      "subproperty": [
-        "property46"
-      ]
+      "range": "class17"
     },
     {
-      "id": "property76",
+      "id": "property50",
+      "label": {
+        "IRI-based": "hmkp_offset",
+        "ja": "位置",
+        "en": "offset"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmkp_offset",
+      "comment": {
+        "ja": "この Character の、テキストの版の本文中における 0 始まりの位置 (Unicode コードポイント単位)。",
+        "en": "Zero-based position of this Character in the text of its text version (in Unicode code points)."
+      },
+      "attributes": [
+        "functional"
+      ],
+      "domain": "class5",
+      "range": "datatype1"
+    },
+    {
+      "id": "property59",
       "label": {
         "IRI-based": "hmke_lat",
         "ja": "緯度",
@@ -2488,10 +2061,10 @@
         ]
       },
       "domain": "class24",
-      "range": "datatype12"
+      "range": "datatype10"
     },
     {
-      "id": "property88",
+      "id": "property67",
       "label": {
         "IRI-based": "hmkp_origPlace",
         "ja": "出土地",
@@ -2502,11 +2075,11 @@
         "ja": "史料の出土地・原来地 (現代地名 / 古代地名などの複合表記も許容)。Text にも付与されうる。",
         "en": "The find-spot or place of origin of the source. Composite modern/ancient place names are allowed. May also be attached to Text."
       },
-      "domain": "class34",
-      "range": "datatype24"
+      "domain": "class36",
+      "range": "datatype18"
     },
     {
-      "id": "property49",
+      "id": "property26",
       "label": {
         "IRI-based": "wasDerivedFrom"
       },
@@ -2514,39 +2087,142 @@
       "attributes": [
         "external"
       ],
-      "domain": "thing2",
-      "range": "thing2",
+      "domain": "thing3",
+      "range": "thing3",
       "subproperty": [
-        "property22"
+        "property17"
       ]
     },
     {
-      "id": "property67",
+      "id": "property72",
       "label": {
-        "IRI-based": "hmkia_hasCriterion",
-        "ja": "解釈基準",
-        "en": "interpretation criterion"
+        "IRI-based": "hmke_label",
+        "ja": "正準名",
+        "en": "canonical label"
       },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkia_hasCriterion",
+      "iri": "http://purl.org/atag/himiko/ontology#hmke_label",
       "comment": {
-        "ja": "解釈に用いた基準・方法論の記述 (例: 'paleographic analysis', 'prosopographic comparison')。",
-        "en": "Description of the criterion or methodology applied in the interpretation (e.g. 'paleographic analysis', 'prosopographic comparison')."
+        "ja": "Entity の正準的な名称 (現代の研究文献での標準綴り)。言語タグ付き文字列を推奨。",
+        "en": "The canonical name of the Entity (the standard spelling used in modern scholarship). Language-tagged strings recommended."
       },
-      "annotations": {
-        "seeAlso": [
-          {
-            "identifier": "seeAlso",
-            "language": "undefined",
-            "value": "http://purl.org/emmedi/hico/hasInterpretationCriterion",
-            "type": "iri"
-          }
-        ]
-      },
-      "domain": "class12",
-      "range": "datatype3"
+      "domain": "class4",
+      "range": "literal23"
     },
     {
-      "id": "property38",
+      "id": "property20",
+      "label": {
+        "IRI-based": "hmke_startsAfterEvent",
+        "ja": "出来事の後に始まる",
+        "en": "starts after event"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmke_startsAfterEvent",
+      "comment": {
+        "ja": "この EntityInContext の始期が、参照先の出来事の終了より後であることを述べる。\n絶対年代への解決では参照先の hmke:dateUntil を採る。始期の下限のみを与え、上限は与えない。\nOWL-Time の time:intervalAfter に対応する。",
+        "en": "States that the beginning of this EntityInContext falls after the end of the referenced Event. Resolving to absolute dates takes the hmke:dateUntil of the referenced Event. This gives only a lower bound on the beginning, not an upper one. Corresponds to time:intervalAfter in OWL-Time."
+      },
+      "domain": "class15",
+      "range": "class1",
+      "superproperty": [
+        "property22",
+        "property31"
+      ]
+    },
+    {
+      "id": "property35",
+      "label": {
+        "IRI-based": "hmki_referencesEntityInContext",
+        "ja": "参照する文脈付き実体",
+        "en": "references entity in context"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmki_referencesEntityInContext",
+      "comment": {
+        "ja": "EntityReference が指し示す、歴史的コンテキストを伴った実体 (hmke:EntityInContext)。\nこれにより、単なる普遍的実体への対応付けではなく、時間的・社会的・地理的文脈を伴った言及として記述される。",
+        "en": "The historically contextualised entity (hmke:EntityInContext) that the EntityReference points to. Rather than a plain link to a universal entity, this expresses the mention together with its temporal, social, and geographical context."
+      },
+      "domain": "class2",
+      "range": "class15"
+    },
+    {
+      "id": "property61",
+      "label": {
+        "IRI-based": "hmkia_assessmentOutcome",
+        "ja": "評価結果",
+        "en": "assessment outcome"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmkia_assessmentOutcome",
+      "comment": {
+        "ja": "評価行為の結果の区分 (例: LLM judge の合意区分 'agree_all', 'minor_only', 'clean')。",
+        "en": "The outcome class of an assessment act (e.g. the LLM-judge agreement tier 'agree_all', 'minor_only', 'clean')."
+      },
+      "domain": "class7",
+      "range": "datatype12"
+    },
+    {
+      "id": "property33",
+      "label": {
+        "IRI-based": "hmke_endsWithEvent",
+        "ja": "出来事の開始と同時に終わる",
+        "en": "ends with event"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmke_endsWithEvent",
+      "comment": {
+        "ja": "この EntityInContext の終期が、参照先の出来事の開始と一致することを述べる。\n後続の状態が始まることによって当該状態が終わる場合に用いる。\n絶対年代への解決では参照先の hmke:dateSince を採るが、これは排他的な上限であり、\n包含的な hmke:dateUntil へ書き下すには粒度 1 単位を差し引く\n（例：参照先 dateSince が 0202-01-01 なら dateUntil は 0201-12-31）。\nこの差し引きを要するのは本プロパティのみである。\nOWL-Time の time:intervalMeets に対応し、隙間なく隣接することを述べる。",
+        "en": "States that the end of this EntityInContext coincides with the beginning of the referenced Event. Used where the state ends because a subsequent state begins. Resolving to absolute dates takes the hmke:dateSince of the referenced Event, but that value is an exclusive upper bound: writing it out as the inclusive hmke:dateUntil requires subtracting one unit of granularity (e.g. a referenced dateSince of 0202-01-01 yields a dateUntil of 0201-12-31). This adjustment applies to this property alone. Corresponds to time:intervalMeets in OWL-Time, asserting adjacency with no gap."
+      },
+      "domain": "class15",
+      "range": "class1",
+      "superproperty": [
+        "property14",
+        "property34"
+      ]
+    },
+    {
+      "id": "property74",
+      "label": {
+        "IRI-based": "hmke_possibleUntil",
+        "ja": "可能な終期の上限",
+        "en": "possible until"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmke_possibleUntil",
+      "comment": {
+        "ja": "終期としてあり得る最も遅い時点。これより後まで継続した可能性はない。\n全候補の和集合の上限。粒度の記述は hmke:dateUntil に準じる。",
+        "en": "The latest point at which the end could possibly fall; it cannot have continued beyond this. The upper bound of the union of all candidate intervals. Granularity follows hmke:dateUntil."
+      },
+      "domain": "class11",
+      "range": "literal25"
+    },
+    {
+      "id": "property68",
+      "label": {
+        "IRI-based": "hmke_dateSince",
+        "ja": "開始年代",
+        "en": "date since"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmke_dateSince",
+      "comment": {
+        "ja": "TimeSpan の開始年代。xsd:gYear（年のみ）・xsd:gYearMonth（年月）・xsd:date（年月日）のいずれかで記述する。",
+        "en": "Start of the TimeSpan. Written as xsd:gYear (year), xsd:gYearMonth (year and month), or xsd:date (full date), whichever matches the available precision."
+      },
+      "domain": "class11",
+      "range": "literal19"
+    },
+    {
+      "id": "property21",
+      "label": {
+        "IRI-based": "hmke_precedes",
+        "ja": "先行する",
+        "en": "precedes"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmke_precedes",
+      "comment": {
+        "ja": "この EntityInContext が時系列的に他の EntityInContext に先立つことを示す。",
+        "en": "Indicates that this EntityInContext chronologically precedes another EntityInContext."
+      },
+      "domain": "class15",
+      "range": "class15"
+    },
+    {
+      "id": "property47",
       "label": {
         "IRI-based": "hmki_references",
         "ja": "参照する (エンティティ言及)",
@@ -2557,11 +2233,51 @@
         "ja": "Statement を構成する EntityReference への参照。1 つの Statement は複数の EntityReference を参照しうる。",
         "en": "Reference to an EntityReference that constitutes this Statement. A single Statement may reference multiple EntityReferences."
       },
-      "domain": "class9",
+      "domain": "class10",
       "range": "class2"
     },
     {
-      "id": "property51",
+      "id": "property69",
+      "label": {
+        "IRI-based": "hmke_entityType",
+        "ja": "実体種別",
+        "en": "entity type"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmke_entityType",
+      "comment": {
+        "ja": "Entity の種別 (person / place / organization / object など)。",
+        "en": "The type of the Entity (person / place / organization / object, etc.)."
+      },
+      "domain": "class4",
+      "range": "datatype20"
+    },
+    {
+      "id": "property45",
+      "label": {
+        "IRI-based": "hmkia_assesses",
+        "ja": "評価対象",
+        "en": "assesses"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmkia_assesses",
+      "comment": {
+        "ja": "この評価行為が評価したリソース。earl:subject に対応する。",
+        "en": "The resource assessed by this assessment act. Corresponds to earl:subject."
+      },
+      "annotations": {
+        "seeAlso": [
+          {
+            "identifier": "seeAlso",
+            "language": "undefined",
+            "value": "http://www.w3.org/ns/earl#subject",
+            "type": "iri"
+          }
+        ]
+      },
+      "domain": "class7",
+      "range": "thing6"
+    },
+    {
+      "id": "property27",
       "label": {
         "IRI-based": "hmki_causedBy",
         "ja": "起因する",
@@ -2572,14 +2288,14 @@
         "ja": "この Statement が他の Statement を原因として発生したことを示す。",
         "en": "Indicates that this Statement was caused by another Statement."
       },
-      "domain": "class9",
-      "range": "class9",
+      "domain": "class10",
+      "range": "class10",
       "superproperty": [
-        "property20"
+        "property25"
       ]
     },
     {
-      "id": "property68",
+      "id": "property53",
       "label": {
         "IRI-based": "hmke_locationLabel",
         "ja": "場所の名称",
@@ -2594,7 +2310,25 @@
       "range": "literal4"
     },
     {
-      "id": "property20",
+      "id": "property65",
+      "label": {
+        "IRI-based": "hmkp_textContent",
+        "ja": "本文",
+        "en": "text content"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmkp_textContent",
+      "comment": {
+        "ja": "テキストの版の本文。アノテーションの位置 (oa:start, oa:end) と文字の位置 (hmkp:offset) は、この文字列の 0 始まりの Unicode コードポイント位置である。",
+        "en": "The text of a text version. Annotation positions (oa:start, oa:end) and character positions (hmkp:offset) are zero-based Unicode code-point positions in this string."
+      },
+      "attributes": [
+        "functional"
+      ],
+      "domain": "class3",
+      "range": "datatype16"
+    },
+    {
+      "id": "property25",
       "label": {
         "IRI-based": "hmki_relatedTo",
         "ja": "関連する Statement",
@@ -2605,15 +2339,31 @@
         "ja": "Statement 同士の再帰的接続。時系列関係・因果関係などのより具体的な関係を表す\nサブプロパティ (precedes, causedBy 等) を将来的に追加することができる。",
         "en": "A recursive connection between Statements. Sub-properties for finer-grained relations (temporal ordering, causal relations, etc., e.g. precedes, causedBy) can be added in the future."
       },
-      "domain": "class9",
-      "range": "class9",
+      "domain": "class10",
+      "range": "class10",
       "subproperty": [
-        "property51",
-        "property36"
+        "property27",
+        "property40",
+        "property42"
       ]
     },
     {
-      "id": "property14",
+      "id": "property16",
+      "label": {
+        "IRI-based": "hmke_mentionedAsPrecedent",
+        "ja": "先行する出来事として言及",
+        "en": "mentioned as precedent"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmke_mentionedAsPrecedent",
+      "comment": {
+        "ja": "Event 同士の前後関係。この Event が他の Event よりも時系列的に先行することを示す。\n絶対年代が不明でも相対的な時間関係を記述できる。",
+        "en": "Chronological ordering between Events. Indicates that this Event chronologically precedes another Event. Enables relative temporal reasoning even when the absolute dates are unknown."
+      },
+      "domain": "class1",
+      "range": "class1"
+    },
+    {
+      "id": "property18",
       "label": {
         "IRI-based": "hmke_hasLocation",
         "ja": "所在地",
@@ -2628,7 +2378,37 @@
       "range": "class24"
     },
     {
-      "id": "property82",
+      "id": "property46",
+      "label": {
+        "IRI-based": "intervalFinishes"
+      },
+      "iri": "http://www.w3.org/2006/time#intervalFinishes",
+      "attributes": [
+        "external"
+      ],
+      "domain": "thing3",
+      "range": "thing3",
+      "subproperty": [
+        "property44"
+      ]
+    },
+    {
+      "id": "property51",
+      "label": {
+        "IRI-based": "hmkia_assessmentCurrent",
+        "ja": "評価の有効性",
+        "en": "assessment current"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmkia_assessmentCurrent",
+      "comment": {
+        "ja": "この評価行為が対象の現在の値に対してなお有効か (評価後に値が変わっていれば false)。",
+        "en": "Whether this assessment act still applies to the current value of its subject (false if the value changed after assessment)."
+      },
+      "domain": "class7",
+      "range": "datatype2"
+    },
+    {
+      "id": "property64",
       "label": {
         "IRI-based": "hmkp_sourceId",
         "ja": "史料識別子",
@@ -2643,10 +2423,10 @@
         "functional"
       ],
       "domain": "class26",
-      "range": "datatype18"
+      "range": "datatype15"
     },
     {
-      "id": "property75",
+      "id": "property58",
       "label": {
         "IRI-based": "hmke_authorityURI",
         "ja": "典拠 URI",
@@ -2658,25 +2438,61 @@
         "en": "URI of the external authority record to which the Entity is linked (Wikidata Q number, VIAF ID, GeoNames ID, Pleiades ID, etc.). Multiple values are permitted when the entity is linked to several authorities."
       },
       "domain": "class4",
-      "range": "datatype11"
+      "range": "datatype9"
     },
     {
-      "id": "property41",
+      "id": "property39",
       "label": {
-        "IRI-based": "generated"
+        "IRI-based": "P56_bears_feature"
       },
-      "iri": "http://www.w3.org/ns/prov#generated",
+      "iri": "http://www.cidoc-crm.org/cidoc-crm/P56_bears_feature",
       "attributes": [
         "external"
       ],
-      "domain": "thing2",
-      "range": "thing2",
+      "domain": "thing3",
+      "range": "thing3",
       "subproperty": [
-        "property50"
+        "property13"
       ]
     },
     {
-      "id": "property71",
+      "id": "property40",
+      "label": {
+        "IRI-based": "hmki_mentionedBefore",
+        "ja": "先に言及される",
+        "en": "mentioned before"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmki_mentionedBefore",
+      "comment": {
+        "ja": "同一テキスト内で、この Statement が他の Statement より前に言及されることを示す。\n直前に限らない。時系列上の先後 (hmki:precedes) とは独立であり、言及順が出来事の順序と一致するとは限らない。\nStatement がアノテーションによってテキストの範囲に結ばれている場合は、範囲の位置 (oa:start) から導かれる順序が優先し、\n本プロパティはテキスト上の根拠を欠く場合に言及順を直接記述するために用いる。",
+        "en": "Indicates that this Statement is mentioned before another Statement within the same text (not necessarily immediately before). Independent of chronological ordering (hmki:precedes): the order of mention need not match the order of events. When Statements are linked to text ranges by annotations, the order derived from the range positions (oa:start) takes precedence; this property is used to record the order of mention directly when textual evidence is lacking."
+      },
+      "attributes": [
+        "transitive"
+      ],
+      "domain": "class10",
+      "range": "class10",
+      "superproperty": [
+        "property25"
+      ]
+    },
+    {
+      "id": "property34",
+      "label": {
+        "IRI-based": "intervalMeets"
+      },
+      "iri": "http://www.w3.org/2006/time#intervalMeets",
+      "attributes": [
+        "external"
+      ],
+      "domain": "thing3",
+      "range": "thing3",
+      "subproperty": [
+        "property33"
+      ]
+    },
+    {
+      "id": "property57",
       "label": {
         "IRI-based": "hmki_normalizedForm",
         "ja": "正規化表記",
@@ -2688,29 +2504,40 @@
         "en": "The normalised form of the EntityReference (with abbreviations expanded and returned to standard spelling)."
       },
       "domain": "class2",
-      "range": "datatype7"
+      "range": "datatype8"
     },
     {
-      "id": "property50",
+      "id": "property12",
       "label": {
-        "IRI-based": "hmkia_generated",
-        "ja": "生成したリソース",
-        "en": "generated"
+        "IRI-based": "hmke_relatedEntityInContext",
+        "ja": "関連する文脈付き実体",
+        "en": "related entity in context"
       },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkia_generated",
+      "iri": "http://purl.org/atag/himiko/ontology#hmke_relatedEntityInContext",
       "comment": {
-        "ja": "この解釈行為が生成したデータリソース (Annotation, Statement, EntityReference,\nEntityInContext, Entity など)。逆方向は hmkia:generatedBy が担う。",
-        "en": "The data resource that this interpretation act produced (Annotation, Statement, EntityReference, EntityInContext, Entity, and so on). The inverse is hmkia:generatedBy."
+        "ja": "他の EntityInContext との関係 (家族関係・主従関係など)。より具体的な関係はサブプロパティで表現する。",
+        "en": "A relation to another EntityInContext (kinship, patron–client, etc.). More specific relations are expressed via sub-properties."
       },
-      "domain": "class12",
-      "range": "thing4",
-      "inverse": "property46",
-      "superproperty": [
-        "property41"
-      ]
+      "domain": "class15",
+      "range": "class15"
     },
     {
-      "id": "property44",
+      "id": "property38",
+      "label": {
+        "IRI-based": "hmke_memberOf",
+        "ja": "所属集団",
+        "en": "member of"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmke_memberOf",
+      "comment": {
+        "ja": "EntityInContext が所属する共同体・政治勢力・家族などの Entity。",
+        "en": "The Entity (community, political grouping, family, etc.) that the EntityInContext belongs to."
+      },
+      "domain": "class15",
+      "range": "class4"
+    },
+    {
+      "id": "property19",
       "label": {
         "IRI-based": "hmkp_hasAnnotation",
         "ja": "アノテーションを持つ",
@@ -2718,14 +2545,29 @@
       },
       "iri": "http://purl.org/atag/himiko/ontology#hmkp_hasAnnotation",
       "comment": {
-        "ja": "テキストに属するアノテーションへの参照。",
-        "en": "Reference to an annotation attached to this text."
+        "ja": "テキストに属するアノテーション (oa:Annotation) への参照 (検索の便宜のため)。\nアノテーションの対象は oa:hasTarget で oa:SpecificResource を指し、その oa:hasSource にテキストの版を、\noa:hasSelector に oa:TextPositionSelector (oa:start, oa:end) と oa:TextQuoteSelector (oa:exact) を置く。\n範囲が何を指すか (エンティティ言及、イベント言及など) は oa:hasBody で示す。\n用途は oa:motivatedBy で示す: 校訂・テキスト構造は oa:describing、言及への紐付けは oa:identifying。\nアノテーション・対象・指定には空白ノードではなく、アノテーションの URI から決まる URI を与える\n(<annotation>/target, <annotation>/position, <annotation>/quote)。\nアノテーションの範囲がどの版の上の位置かは、アノテーションの対象 (oa:hasSource) が示す。",
+        "en": "Reference to an annotation (oa:Annotation) belonging to this text (for convenience of retrieval). The annotation's target (oa:hasTarget) is an oa:SpecificResource whose oa:hasSource is the text version and whose oa:hasSelector are an oa:TextPositionSelector (oa:start, oa:end) and an oa:TextQuoteSelector (oa:exact). What the range stands for (an entity mention, an event mention, etc.) is given by oa:hasBody. Its purpose is given by oa:motivatedBy: oa:describing for editorial and text-structure annotations, oa:identifying for annotations linking the range to an event or entity mention. The annotation, its target and selectors receive URIs derived from the annotation URI rather than blank nodes (<annotation>/target, <annotation>/position, <annotation>/quote). Which version the annotation's positions refer to is given by the annotation's target (oa:hasSource)."
       },
       "domain": "class26",
-      "range": "class10"
+      "range": "class23"
     },
     {
-      "id": "property29",
+      "id": "property32",
+      "label": {
+        "IRI-based": "hmkia_staleAssessmentStatus",
+        "ja": "失効した評価状態",
+        "en": "stale assessment status"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmkia_staleAssessmentStatus",
+      "comment": {
+        "ja": "評価後に値が変わったため失効した、最も高い評価状態。現在の hmkia:assessmentStatus より上の段階のみを示す。",
+        "en": "The highest assessment status that lapsed because the value changed after assessment. Only levels above the current hmkia:assessmentStatus are given."
+      },
+      "domain": "thing2",
+      "range": "class17"
+    },
+    {
+      "id": "property36",
       "label": {
         "IRI-based": "hmke_hasTimeSpan",
         "ja": "時間幅",
@@ -2736,19 +2578,73 @@
         "ja": "絶対年代による時間的範囲。EntityInContext と Event のいずれにも付与できる。\nEntityInContext に付与する場合は、そのコンテキストが成立している期間を表す。\n出来事基準 (eventSince / eventUntil) と併用する場合、出来事基準が一次的な定位であり、\nTimeSpan はそこから導かれた絶対年代の解釈として扱う。\nEvent に付与する場合は、その出来事自体の年代を表す。",
         "en": "A temporal range given in absolute dates. May be attached to either an EntityInContext or an Event. On an EntityInContext it denotes the period during which that context holds; when used alongside the event-based properties (eventSince / eventUntil), the event-based anchoring is the primary claim and the TimeSpan is the absolute-date reading derived from it. On an Event it denotes the date of the event itself."
       },
-      "domain": "class29",
+      "domain": "class31",
       "range": "class11"
+    },
+    {
+      "id": "property13",
+      "label": {
+        "IRI-based": "hmkp_bears",
+        "ja": "テキストを担う",
+        "en": "bears (source → text)"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmkp_bears",
+      "comment": {
+        "ja": "史料 (Source) がその物質的媒体上に担うテキスト (Text)。\nCIDOC CRM の P56 bears feature (物がその上の特徴を担う) の下位プロパティである。\nP56 は傷や彩色などあらゆる特徴に及ぶので、テキストを担う関係に限るためにこのプロパティを設ける。\nCRMtex は担い手から書く面 (TX4 Writing Field) を経てテキストに至る (TXP2 includes) が、\n書く面を区別しない場合の近道にあたる。",
+        "en": "The Text that a Source (physical medium) bears. A subproperty of CIDOC CRM P56 bears feature, restricted to bearing a text; a shortcut for CRMtex's path through the writing field (TX4 Writing Field, TXP2 includes)."
+      },
+      "domain": "class22",
+      "range": "class26",
+      "superproperty": [
+        "property39"
+      ]
+    },
+    {
+      "id": "property52",
+      "label": {
+        "IRI-based": "hmki_surfaceForm",
+        "ja": "史料上の表記",
+        "en": "surface form"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmki_surfaceForm",
+      "comment": {
+        "ja": "EntityReference の史料上での表記 (綴り字そのまま)。異形・略記なども含めて記録する。",
+        "en": "The form of the EntityReference as it appears in the source (verbatim spelling). Records variant forms and abbreviated forms as-is."
+      },
+      "domain": "class2",
+      "range": "datatype3"
+    },
+    {
+      "id": "property17",
+      "label": {
+        "IRI-based": "hmkp_isReadingOf",
+        "ja": "読みの対象",
+        "en": "is reading of (text version → text)"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmkp_isReadingOf",
+      "comment": {
+        "ja": "版 (TextVersion) が、その読みの対象であるテキスト (Text) を指す。\n版はテキストを限定したもの (prov:specializationOf) ではなく、テキストを読んだ結果であるので、\nprov:wasDerivedFrom の下位プロパティとする。\nCRMtex で、読みの行為 (TX5 Text Recognition) が書かれたテキストを用い (TXP14)、\nその結果を記号の並びとして記録する (TXP15) 経路の近道にあたる。\n2.3.0 までは prov:specializationOf で結んでいた。",
+        "en": "The text (Text) of which this text version is a reading. A version is the result of reading the text, not a specialization of it, so this is a subproperty of prov:wasDerivedFrom; a shortcut for CRMtex's text recognition (TX5) that uses the written text (TXP14) and records the result (TXP15). Up to 2.3.0 versions were linked with prov:specializationOf."
+      },
+      "attributes": [
+        "functional"
+      ],
+      "domain": "class3",
+      "range": "class26",
+      "superproperty": [
+        "property26"
+      ]
     },
     {
       "id": "property9",
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class17",
-      "range": "class21"
+      "domain": "class3",
+      "range": "class19"
     },
     {
-      "id": "property87",
+      "id": "property66",
       "label": {
         "IRI-based": "hmke_long",
         "ja": "経度",
@@ -2766,31 +2662,29 @@
         ]
       },
       "domain": "class24",
-      "range": "datatype23"
+      "range": "datatype17"
     },
     {
-      "id": "property52",
+      "id": "property30",
       "label": {
-        "IRI-based": "hmkp_startChar",
-        "ja": "開始文字",
-        "en": "start character"
+        "IRI-based": "hmke_startsWithEvent",
+        "ja": "出来事と同時に始まる",
+        "en": "starts with event"
       },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkp_startChar",
+      "iri": "http://purl.org/atag/himiko/ontology#hmke_startsWithEvent",
       "comment": {
-        "ja": "アノテーション範囲の先頭 (offset = start) にあたる Character。hmkp:hasRange のサブプロパティ。",
-        "en": "The Character at the start (offset = start) of the annotation range. Sub-property of hmkp:hasRange."
+        "ja": "この EntityInContext の始期が、参照先の出来事の開始と一致することを述べる。\n絶対年代への解決では参照先の hmke:dateSince を採る。\nOWL-Time の time:intervalStarts に対応する。",
+        "en": "States that the beginning of this EntityInContext coincides with the beginning of the referenced Event. Resolving to absolute dates takes the hmke:dateSince of the referenced Event. Corresponds to time:intervalStarts in OWL-Time."
       },
-      "attributes": [
-        "functional"
-      ],
-      "domain": "class10",
-      "range": "class3",
+      "domain": "class15",
+      "range": "class1",
       "superproperty": [
-        "property16"
+        "property22",
+        "property49"
       ]
     },
     {
-      "id": "property64",
+      "id": "property49",
       "label": {
         "IRI-based": "intervalStarts"
       },
@@ -2798,10 +2692,43 @@
       "attributes": [
         "external"
       ],
-      "domain": "thing2",
-      "range": "thing2",
+      "domain": "thing3",
+      "range": "thing3",
       "subproperty": [
-        "property25"
+        "property30"
+      ]
+    },
+    {
+      "id": "property28",
+      "label": {
+        "IRI-based": "hmke_contextualAspectOf",
+        "ja": "文脈的側面",
+        "en": "contextual aspect of"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmke_contextualAspectOf",
+      "comment": {
+        "ja": "EntityInContext が、どの普遍的実体 (Entity) の特定コンテキストにおける側面であるかを示す。\n一つの Entity は複数の EntityInContext を持ちうるが、EntityInContext は必ず 1 つの Entity と対応付けられる。",
+        "en": "Links an EntityInContext to the universal entity (Entity) whose particular context it captures. A single Entity may have multiple EntityInContext instances, but each EntityInContext points to exactly one Entity."
+      },
+      "attributes": [
+        "functional"
+      ],
+      "domain": "class15",
+      "range": "class4"
+    },
+    {
+      "id": "property31",
+      "label": {
+        "IRI-based": "intervalAfter"
+      },
+      "iri": "http://www.w3.org/2006/time#intervalAfter",
+      "attributes": [
+        "external"
+      ],
+      "domain": "thing3",
+      "range": "thing3",
+      "subproperty": [
+        "property20"
       ]
     },
     {
@@ -2809,54 +2736,35 @@
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class19",
-      "range": "class12"
+      "domain": "class22",
+      "range": "class18"
     },
     {
       "id": "property5",
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class22",
-      "range": "class6"
-    },
-    {
-      "id": "property16",
-      "label": {
-        "IRI-based": "hmkp_hasRange",
-        "ja": "Character 範囲を持つ",
-        "en": "has range (character)"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkp_hasRange",
-      "comment": {
-        "ja": "あるリソース (Annotation、Statement、EntityReference など) がテキスト上の\n特定の Character 範囲を参照することを示す抽象的な参照関係。\n具体的な範囲指定は subPropertyOf として定義される startChar / endChar によって表現される。",
-        "en": "Abstract reference relation indicating that some resource (Annotation, Statement, EntityReference, etc.) refers to a specific Character range in the text. The concrete range boundaries are supplied by sub-properties (hmkp:startChar / hmkp:endChar)."
-      },
-      "domain": "thing1",
-      "range": "class3",
-      "subproperty": [
-        "property42",
-        "property52"
-      ]
+      "domain": "class13",
+      "range": "class25"
     },
     {
       "id": "property8",
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class12",
-      "range": "class25"
+      "domain": "class26",
+      "range": "class19"
     },
     {
       "id": "property7",
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class14",
-      "range": "class12"
+      "domain": "class10",
+      "range": "class19"
     },
     {
-      "id": "property78",
+      "id": "property62",
       "label": {
         "IRI-based": "hmke_dateUntil",
         "ja": "終了年代",
@@ -2868,28 +2776,10 @@
         "en": "End of the TimeSpan. Written as xsd:gYear (year), xsd:gYearMonth (year and month), or xsd:date (full date), whichever matches the available precision. This value is inclusive: the point in time itself falls within the range."
       },
       "domain": "class11",
-      "range": "literal14"
+      "range": "literal13"
     },
     {
-      "id": "property43",
-      "label": {
-        "IRI-based": "hmkp_next",
-        "ja": "次の文字",
-        "en": "next character"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkp_next",
-      "comment": {
-        "ja": "文字の連結リストにおける次の Character。最後の文字には付与されない。",
-        "en": "The next Character in the character-linked list. Not set on the final character."
-      },
-      "attributes": [
-        "functional"
-      ],
-      "domain": "class3",
-      "range": "class3"
-    },
-    {
-      "id": "property81",
+      "id": "property63",
       "label": {
         "IRI-based": "hmke_eventLabel",
         "ja": "出来事の記述",
@@ -2901,43 +2791,18 @@
         "en": "Natural-language label describing the content of the Event (e.g. 'Consulship of X in 121 CE')."
       },
       "domain": "class1",
-      "range": "literal17"
+      "range": "literal14"
     },
     {
-      "id": "property85",
+      "id": "property11",
       "label": {
-        "IRI-based": "hmkp_annotatedText",
-        "ja": "対象テキスト",
-        "en": "annotated text"
+        "IRI-based": "Subclass Of"
       },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkp_annotatedText",
-      "comment": {
-        "ja": "アノテーションが対象とする範囲のテキスト内容。",
-        "en": "The textual content of the range that the annotation targets."
-      },
-      "domain": "class10",
-      "range": "datatype21"
+      "domain": "class26",
+      "range": "class16"
     },
     {
-      "id": "property22",
-      "label": {
-        "IRI-based": "hmkia_derivedFrom",
-        "ja": "派生元の解釈行為",
-        "en": "derived from (interpretation)"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkia_derivedFrom",
-      "comment": {
-        "ja": "この解釈行為が他の解釈行為から派生していることを示す。修正・支持・批判の共通上位関係。",
-        "en": "Indicates that this interpretation act is derived from another interpretation act. Common super-relation for revision, support, and critique."
-      },
-      "domain": "class12",
-      "range": "class12",
-      "superproperty": [
-        "property49"
-      ]
-    },
-    {
-      "id": "property62",
+      "id": "property43",
       "label": {
         "IRI-based": "hmki_hasRole",
         "ja": "史料内での役割",
@@ -2952,84 +2817,27 @@
       "range": "thing5"
     },
     {
-      "id": "property79",
+      "id": "property10",
       "label": {
-        "IRI-based": "hmkia_hasType",
-        "ja": "解釈種別",
-        "en": "interpretation type"
+        "IRI-based": "Subclass Of"
       },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkia_hasType",
+      "domain": "class3",
+      "range": "class8"
+    },
+    {
+      "id": "property70",
+      "label": {
+        "IRI-based": "hmki_entityType",
+        "ja": "エンティティ種別",
+        "en": "entity type"
+      },
+      "iri": "http://purl.org/atag/himiko/ontology#hmki_entityType",
       "comment": {
-        "ja": "解釈行為の種別 (例: 'transcription', 'restoration', 'identification', 'dating')。",
-        "en": "Type of the interpretation act (e.g. 'transcription', 'restoration', 'identification', 'dating')."
+        "ja": "EntityReference が指すエンティティの種別 (person / place / organization / object / time など)。",
+        "en": "The type of entity that the EntityReference points to (person / place / organization / object / time, etc.)."
       },
-      "annotations": {
-        "seeAlso": [
-          {
-            "identifier": "seeAlso",
-            "language": "undefined",
-            "value": "http://purl.org/emmedi/hico/hasInterpretationType",
-            "type": "iri"
-          }
-        ]
-      },
-      "domain": "class12",
-      "range": "datatype15"
-    },
-    {
-      "id": "property21",
-      "label": {
-        "IRI-based": "agreesWith"
-      },
-      "iri": "http://purl.org/spar/cito/agreesWith",
-      "attributes": [
-        "external"
-      ],
-      "domain": "thing2",
-      "range": "thing2",
-      "subproperty": [
-        "property54"
-      ]
-    },
-    {
-      "id": "property73",
-      "label": {
-        "IRI-based": "hmkia_agentName",
-        "ja": "主体名",
-        "en": "agent name"
-      },
-      "iri": "http://purl.org/atag/himiko/ontology#hmkia_agentName",
-      "comment": {
-        "ja": "Agent の名前 (研究者名・チーム名・モデル名)。",
-        "en": "Name of the Agent (researcher name, team name, or model name)."
-      },
-      "annotations": {
-        "seeAlso": [
-          {
-            "identifier": "seeAlso",
-            "language": "undefined",
-            "value": "http://xmlns.com/foaf/0.1/name",
-            "type": "iri"
-          }
-        ]
-      },
-      "domain": "class13",
-      "range": "literal9"
-    },
-    {
-      "id": "property26",
-      "label": {
-        "IRI-based": "disagreesWith"
-      },
-      "iri": "http://purl.org/spar/cito/disagreesWith",
-      "attributes": [
-        "external"
-      ],
-      "domain": "thing2",
-      "range": "thing2",
-      "subproperty": [
-        "property57"
-      ]
+      "domain": "class2",
+      "range": "datatype21"
     }
   ]
 }

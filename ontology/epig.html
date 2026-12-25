@@ -106,27 +106,45 @@ footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border
 </ul>
 <h2 style="color:var(--accent)">epig: Classes</h2>
 <ul>
+  <li class="sub"><a href="#epig-BenefactionObjectStatement"><code>epig:BenefactionObjectStatement</code></a></li>
   <li class="sub"><a href="#epig-BenefactionStatement"><code>epig:BenefactionStatement</code></a></li>
   <li class="sub"><a href="#epig-CareerStatement"><code>epig:CareerStatement</code></a></li>
   <li class="sub"><a href="#epig-CommunityReference"><code>epig:CommunityReference</code></a></li>
   <li class="sub"><a href="#epig-DivinityType"><code>epig:DivinityType</code></a></li>
   <li class="sub"><a href="#epig-ExternalDatabaseLink"><code>epig:ExternalDatabaseLink</code></a></li>
+  <li class="sub"><a href="#epig-FundingType"><code>epig:FundingType</code></a></li>
   <li class="sub"><a href="#epig-Inscription"><code>epig:Inscription</code></a></li>
+  <li class="sub"><a href="#epig-ObjectCategory"><code>epig:ObjectCategory</code></a></li>
   <li class="sub"><a href="#epig-PersonReference"><code>epig:PersonReference</code></a></li>
   <li class="sub"><a href="#epig-Place"><code>epig:Place</code></a></li>
+  <li class="sub"><a href="#epig-Position"><code>epig:Position</code></a></li>
+  <li class="sub"><a href="#epig-PositionTier"><code>epig:PositionTier</code></a></li>
+  <li class="sub"><a href="#epig-PositionType"><code>epig:PositionType</code></a></li>
   <li class="sub"><a href="#epig-Province"><code>epig:Province</code></a></li>
   <li class="sub"><a href="#epig-RelationshipStatement"><code>epig:RelationshipStatement</code></a></li>
   <li class="sub"><a href="#epig-SocialStatus"><code>epig:SocialStatus</code></a></li>
+  <li class="sub"><a href="#epig-SocialStatusStatement"><code>epig:SocialStatusStatement</code></a></li>
 </ul>
 <h2 style="color:#6366f1">epig: Object Properties</h2>
 <ul>
   <li class="sub"><a href="#epig-agent"><code>epig:agent</code></a></li>
+  <li class="sub"><a href="#epig-careerMentionedBefore"><code>epig:careerMentionedBefore</code></a></li>
   <li class="sub"><a href="#epig-divinityType"><code>epig:divinityType</code></a></li>
   <li class="sub"><a href="#epig-externalLink"><code>epig:externalLink</code></a></li>
   <li class="sub"><a href="#epig-findspot"><code>epig:findspot</code></a></li>
+  <li class="sub"><a href="#epig-fundingType"><code>epig:fundingType</code></a></li>
+  <li class="sub"><a href="#epig-hasObjectStatement"><code>epig:hasObjectStatement</code></a></li>
+  <li class="sub"><a href="#epig-hasSocialStatusStatement"><code>epig:hasSocialStatusStatement</code></a></li>
   <li class="sub"><a href="#epig-interpretsInscription"><code>epig:interpretsInscription</code></a></li>
+  <li class="sub"><a href="#epig-objectCategory"><code>epig:objectCategory</code></a></li>
+  <li class="sub"><a href="#epig-objectSubtype"><code>epig:objectSubtype</code></a></li>
+  <li class="sub"><a href="#epig-positionCanonical"><code>epig:positionCanonical</code></a></li>
+  <li class="sub"><a href="#epig-positionTier"><code>epig:positionTier</code></a></li>
+  <li class="sub"><a href="#epig-positionType"><code>epig:positionType</code></a></li>
   <li class="sub"><a href="#epig-province"><code>epig:province</code></a></li>
   <li class="sub"><a href="#epig-recipient"><code>epig:recipient</code></a></li>
+  <li class="sub"><a href="#epig-socialStatusCategory"><code>epig:socialStatusCategory</code></a></li>
+  <li class="sub"><a href="#epig-socialStatusSubtype"><code>epig:socialStatusSubtype</code></a></li>
   <li class="sub"><a href="#epig-source"><code>epig:source</code></a></li>
   <li class="sub"><a href="#epig-subject"><code>epig:subject</code></a></li>
   <li class="sub"><a href="#epig-target"><code>epig:target</code></a></li>
@@ -161,6 +179,7 @@ footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border
   <li class="sub"><a href="#epig-ethnicityEvidence"><code>epig:ethnicityEvidence</code></a></li>
   <li class="sub"><a href="#epig-evidence"><code>epig:evidence</code></a></li>
   <li class="sub"><a href="#epig-externalId"><code>epig:externalId</code></a></li>
+  <li class="sub"><a href="#epig-fundingEvidence"><code>epig:fundingEvidence</code></a></li>
   <li class="sub"><a href="#epig-gender"><code>epig:gender</code></a></li>
   <li class="sub"><a href="#epig-genderEvidence"><code>epig:genderEvidence</code></a></li>
   <li class="sub"><a href="#epig-inscriptionText"><code>epig:inscriptionText</code></a></li>
@@ -171,8 +190,8 @@ footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border
   <li class="sub"><a href="#epig-locationEvidence"><code>epig:locationEvidence</code></a></li>
   <li class="sub"><a href="#epig-locationNormalized"><code>epig:locationNormalized</code></a></li>
   <li class="sub"><a href="#epig-nomen"><code>epig:nomen</code></a></li>
-  <li class="sub"><a href="#epig-normalizedName"><code>epig:normalizedName</code></a></li>
   <li class="sub"><a href="#epig-notes"><code>epig:notes</code></a></li>
+  <li class="sub"><a href="#epig-objectCategorySource"><code>epig:objectCategorySource</code></a></li>
   <li class="sub"><a href="#epig-objectDescription"><code>epig:objectDescription</code></a></li>
   <li class="sub"><a href="#epig-objectText"><code>epig:objectText</code></a></li>
   <li class="sub"><a href="#epig-objectType"><code>epig:objectType</code></a></li>
@@ -180,23 +199,32 @@ footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border
   <li class="sub"><a href="#epig-personName"><code>epig:personName</code></a></li>
   <li class="sub"><a href="#epig-pleiadesId"><code>epig:pleiadesId</code></a></li>
   <li class="sub"><a href="#epig-positionAbstract"><code>epig:positionAbstract</code></a></li>
+  <li class="sub"><a href="#epig-positionCanonicalSource"><code>epig:positionCanonicalSource</code></a></li>
   <li class="sub"><a href="#epig-positionDescription"><code>epig:positionDescription</code></a></li>
   <li class="sub"><a href="#epig-positionNormalized"><code>epig:positionNormalized</code></a></li>
   <li class="sub"><a href="#epig-positionText"><code>epig:positionText</code></a></li>
-  <li class="sub"><a href="#epig-positionType"><code>epig:positionType</code></a></li>
   <li class="sub"><a href="#epig-praenomen"><code>epig:praenomen</code></a></li>
   <li class="sub"><a href="#epig-publication"><code>epig:publication</code></a></li>
+  <li class="sub"><a href="#epig-recurrence"><code>epig:recurrence</code></a></li>
   <li class="sub"><a href="#epig-relationshipProperty"><code>epig:relationshipProperty</code></a></li>
   <li class="sub"><a href="#epig-relationshipType"><code>epig:relationshipType</code></a></li>
   <li class="sub"><a href="#epig-script"><code>epig:script</code></a></li>
   <li class="sub"><a href="#epig-socialStatus"><code>epig:socialStatus</code></a></li>
   <li class="sub"><a href="#epig-socialStatusEvidence"><code>epig:socialStatusEvidence</code></a></li>
+  <li class="sub"><a href="#epig-socialStatusSource"><code>epig:socialStatusSource</code></a></li>
+  <li class="sub"><a href="#epig-statusCertainty"><code>epig:statusCertainty</code></a></li>
+  <li class="sub"><a href="#epig-statusEvidence"><code>epig:statusEvidence</code></a></li>
+  <li class="sub"><a href="#epig-statusRank"><code>epig:statusRank</code></a></li>
+  <li class="sub"><a href="#epig-statusReasoning"><code>epig:statusReasoning</code></a></li>
+  <li class="sub"><a href="#epig-victoryTitle"><code>epig:victoryTitle</code></a></li>
 </ul>
 <h2 style="color:var(--hmki-color)">Related — hmki:</h2>
 <ul>
   <li class="sub"><a href="#hmki-EntityReference"><code>hmki:EntityReference</code></a></li>
   <li class="sub"><a href="#hmki-Statement"><code>hmki:Statement</code></a></li>
+  <li class="sub"><a href="#hmki-mentionedBefore"><code>hmki:mentionedBefore</code></a></li>
   <li class="sub"><a href="#hmki-references"><code>hmki:references</code></a></li>
+  <li class="sub"><a href="#hmki-relatedTo"><code>hmki:relatedTo</code></a></li>
 </ul>
   </nav>
   <main>
@@ -250,7 +278,7 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、史料物�
     <section id="summary">
       <h2>Summary</h2>
       <div class="summary-row">
-        <div class="summary-card" style="background:var(--accent)"><h3>Classes</h3><div><span class="n">11</span> <span class="k">owl:Class</span></div></div><div class="summary-card" style="background:#6366f1"><h3>Object Properties</h3><div><span class="n">10</span> <span class="k">owl:ObjectProperty</span></div></div><div class="summary-card" style="background:#10b981"><h3>Datatype Properties</h3><div><span class="n">58</span> <span class="k">owl:DatatypeProperty</span></div></div><div class="summary-card" style="background:var(--hmki-color)"><h3>Related hmki</h3><div><span class="n">3</span> <span class="k">imported entities</span></div></div>
+        <div class="summary-card" style="background:var(--accent)"><h3>Classes</h3><div><span class="n">18</span> <span class="k">owl:Class</span></div></div><div class="summary-card" style="background:#6366f1"><h3>Object Properties</h3><div><span class="n">21</span> <span class="k">owl:ObjectProperty</span></div></div><div class="summary-card" style="background:#10b981"><h3>Datatype Properties</h3><div><span class="n">66</span> <span class="k">owl:DatatypeProperty</span></div></div><div class="summary-card" style="background:var(--hmki-color)"><h3>Related hmki</h3><div><span class="n">5</span> <span class="k">imported entities</span></div></div>
       </div>
     </section>
 
@@ -273,6 +301,18 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、史料物�
 <section id="epig-classes">
 <h2 style="border-bottom-color:var(--accent)">Classes — epig:</h2>
 <div class="layer-intro" style="border-left-color:var(--accent)">Core classes of the epigraphic careers ontology. <code>foaf:Person</code> and other external classes referenced by <code>epig:</code> properties are shown inline in Domain/Range fields.</div>
+<article class="entity class" id="epig-BenefactionObjectStatement" style="border-left-color:var(--accent)">
+<header>
+  <span class="kind-badge" style="background:var(--accent)">Class</span>
+  <h4><code>epig:BenefactionObjectStatement</code></h4>
+  <p class="label">Benefaction Object Statement</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#BenefactionObjectStatement</code></p>
+</header>
+<p class="comment">寄進言及が複数の対象物を挙げる場合の、対象物1件ごとの言明。hmki:Statement のサブクラス。1つの寄進が複数のカテゴリにまたがる対象物を含む場合（arcus と gymnasium 等）、カテゴリとサブタイプを epig:BenefactionStatement に直接付与すると対応関係が失われるため、対象物ごとにノードを分けて記述する。対象物が1件のみの寄進では本ノードを作らず epig:BenefactionStatement に直接付与する。旧 epig:BenefactionObject（非推奨）とは別クラスであり、Statement 層に属する。</p>
+<dl class="meta">
+  <dt>Super-class</dt><dd><a href="#hmki-Statement">hmki:Statement</a></dd>
+</dl>
+</article>
 <article class="entity class" id="epig-BenefactionStatement" style="border-left-color:var(--accent)">
 <header>
   <span class="kind-badge" style="background:var(--accent)">Class</span>
@@ -331,6 +371,18 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、史料物�
 <dl class="meta">
 </dl>
 </article>
+<article class="entity class" id="epig-FundingType" style="border-left-color:var(--accent)">
+<header>
+  <span class="kind-badge" style="background:var(--accent)">Class</span>
+  <h4><code>epig:FundingType</code></h4>
+  <p class="label">Funding Type</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#FundingType</code></p>
+</header>
+<p class="comment">財源の抽象カテゴリを表すコントロールドボキャブラリ。epigf: 名前空間（https://epigratlas.com/ontology/funding/）下のURIとして定義。</p>
+<dl class="meta">
+  <dt>Super-class</dt><dd><a href="http://www.w3.org/2004/02/skos/core#Concept" rel="external" target="_blank">skos:Concept</a></dd>
+</dl>
+</article>
 <article class="entity class" id="epig-Inscription" style="border-left-color:var(--accent)">
 <header>
   <span class="kind-badge" style="background:var(--accent)">Class</span>
@@ -341,6 +393,18 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、史料物�
 <p class="comment">EDCS 由来の 1 碑文。hmkp:Source のサブクラスとして史料物理層に位置付けられる。</p>
 <dl class="meta">
   <dt>Super-class</dt><dd><a href="urn:himiko:ontology:physical:Source" rel="external" target="_blank">hmkp:Source</a></dd>
+</dl>
+</article>
+<article class="entity class" id="epig-ObjectCategory" style="border-left-color:var(--accent)">
+<header>
+  <span class="kind-badge" style="background:var(--accent)">Class</span>
+  <h4><code>epig:ObjectCategory</code></h4>
+  <p class="label">Object Category</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#ObjectCategory</code></p>
+</header>
+<p class="comment">寄進対象の抽象カテゴリを表すコントロールドボキャブラリ。epigo: 名前空間（https://epigratlas.com/ontology/object/）下のURIとして定義。第1階層（9種・固定）と第2階層（拡張可能）の2階層からなり、階層関係は skos:broader で表す。第2階層の個体はすべて第1階層のいずれかを skos:broader に持つため、第1階層への集約は skos:broader を辿ることで行える。</p>
+<dl class="meta">
+  <dt>Super-class</dt><dd><a href="http://www.w3.org/2004/02/skos/core#Concept" rel="external" target="_blank">skos:Concept</a></dd>
 </dl>
 </article>
 <article class="entity class" id="epig-PersonReference" style="border-left-color:var(--accent)">
@@ -365,6 +429,42 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、史料物�
 <p class="comment">碑文の出土地。可能なら owl:sameAs で Pleiades に連結される。</p>
 <dl class="meta">
   <dt>See also</dt><dd><a href="https://schema.org/Place" rel="external" target="_blank">schema:Place</a></dd>
+</dl>
+</article>
+<article class="entity class" id="epig-Position" style="border-left-color:var(--accent)">
+<header>
+  <span class="kind-badge" style="background:var(--accent)">Class</span>
+  <h4><code>epig:Position</code></h4>
+  <p class="label">Position</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#Position</code></p>
+</header>
+<p class="comment">官職・称号のコントロールドボキャブラリ。epigp: 名前空間（https://epigratlas.com/ontology/position/）下のURIとして定義。epig:ObjectCategory / epig:SocialStatus と異なり全件の統制は行わない。position は役職名そのものでありローマの官職は本来多様であるため、全659種のうち主要な52種（89.7%）のみを定義する。統制対象外は epig:positionAbstract に文字列として残る。階層は原則としてフラットで、skos:broader は pontifex_maximus → pontifex のように意味上の包含が明らかな場合にのみ用いる。</p>
+<dl class="meta">
+  <dt>Super-class</dt><dd><a href="http://www.w3.org/2004/02/skos/core#Concept" rel="external" target="_blank">skos:Concept</a></dd>
+</dl>
+</article>
+<article class="entity class" id="epig-PositionTier" style="border-left-color:var(--accent)">
+<header>
+  <span class="kind-badge" style="background:var(--accent)">Class</span>
+  <h4><code>epig:PositionTier</code></h4>
+  <p class="label">Position Tier</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#PositionTier</code></p>
+</header>
+<p class="comment">官職の序列軸（7種）。epig:positionType（行政単位）とは直交する。同じ consul でも属州総督として記録されれば positionType は provincial-administration になるが、tier は常に senatorial である。</p>
+<dl class="meta">
+  <dt>Super-class</dt><dd><a href="http://www.w3.org/2004/02/skos/core#Concept" rel="external" target="_blank">skos:Concept</a></dd>
+</dl>
+</article>
+<article class="entity class" id="epig-PositionType" style="border-left-color:var(--accent)">
+<header>
+  <span class="kind-badge" style="background:var(--accent)">Class</span>
+  <h4><code>epig:PositionType</code></h4>
+  <p class="label">Position Type</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#PositionType</code></p>
+</header>
+<p class="comment">官職を行政単位で区分するコントロールドボキャブラリ（11種・固定）。抽出時点から10種が使われており、2026-10-17 に title を追加した。称号（imperator, pater patriae 等）が役職に混在していた 5,693 件を分離するため。</p>
+<dl class="meta">
+  <dt>Super-class</dt><dd><a href="http://www.w3.org/2004/02/skos/core#Concept" rel="external" target="_blank">skos:Concept</a></dd>
 </dl>
 </article>
 <article class="entity class" id="epig-Province" style="border-left-color:var(--accent)">
@@ -398,8 +498,21 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、史料物�
   <p class="label">Social Status</p>
   <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#SocialStatus</code></p>
 </header>
-<p class="comment">人物の社会的身分の共有リソース (例: decurio)。</p>
+<p class="comment">人物の社会的身分を表すコントロールドボキャブラリ。epigs: 名前空間（https://epigratlas.com/ontology/status/）下のURIとして定義。第1階層（6種・固定）と第2階層（拡張可能）の2階層からなり、階層関係は skos:broader で表す。epig:ObjectCategory と異なり、1人物が複数の身分を同時に持ちうるため、epig:SocialStatusStatement を介して多値で記述する。役職（aedilis, flamen 等）は本語彙では扱わず epig:CareerStatement / epig:CareerPosition に委ねる。宗教については『役職』を career_path に、『立場』（martyr, monk 等）を本語彙の epigs:religious に振り分ける。</p>
 <dl class="meta">
+  <dt>Super-class</dt><dd><a href="http://www.w3.org/2004/02/skos/core#Concept" rel="external" target="_blank">skos:Concept</a></dd>
+</dl>
+</article>
+<article class="entity class" id="epig-SocialStatusStatement" style="border-left-color:var(--accent)">
+<header>
+  <span class="kind-badge" style="background:var(--accent)">Class</span>
+  <h4><code>epig:SocialStatusStatement</code></h4>
+  <p class="label">Social Status Statement</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#SocialStatusStatement</code></p>
+</header>
+<p class="comment">碑文中で言及される人物の社会的身分の言明。hmki:Statement のサブクラス。1人物が法的身分・身分階層・職業等の複数の軸に同時に属しうるため、人物ごとに複数の言明を持つ。各言明は根拠となる原文（epig:statusEvidence）と、それが明示か推論かの区別（epig:statusCertainty）を伴う。</p>
+<dl class="meta">
+  <dt>Super-class</dt><dd><a href="#hmki-Statement">hmki:Statement</a></dd>
 </dl>
 </article>
 </section>
@@ -419,6 +532,24 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、史料物�
   <dt>Domain</dt><dd><a href="#epig-BenefactionStatement">epig:BenefactionStatement</a></dd>
   <dt>Range</dt><dd>(<a href="#epig-PersonReference">epig:PersonReference</a> ∪ <a href="#epig-CommunityReference">epig:CommunityReference</a>)</dd>
   <dt>Super-property</dt><dd><a href="#hmki-references">hmki:references</a></dd>
+</dl>
+</article>
+<article class="entity objectproperty" id="epig-careerMentionedBefore" style="border-left-color:#6366f1">
+<header>
+  <span class="kind-badge" style="background:#6366f1">Object Property</span>
+  <h4><code>epig:careerMentionedBefore</code></h4>
+  <p class="label">career mentioned before</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#careerMentionedBefore</code></p>
+</header>
+<p class="comment">同一人物の経歴において、この役職が次の役職の直前に言及されることを示す。hmki:mentionedBefore のサブプロパティ。
+主語・目的語は同じ epig:subject を持つ CareerStatement に限る (OWL では表現できない制約のため運用で担保する)。
+epig:order で隣り合う CareerStatement 間にのみ付与し、推移的ではない。経歴中の任意の前後関係は
+SPARQL のプロパティパス (epig:careerMentionedBefore+) で、テキスト全体での言及順は hmki:mentionedBefore の推移性で導く。
+経歴の間に他の言及が挟まりうるため、テキスト全体で直前に言及されることは含意しない。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-CareerStatement">epig:CareerStatement</a></dd>
+  <dt>Range</dt><dd><a href="#epig-CareerStatement">epig:CareerStatement</a></dd>
+  <dt>Super-property</dt><dd><a href="#hmki-mentionedBefore">hmki:mentionedBefore</a></dd>
 </dl>
 </article>
 <article class="entity objectproperty" id="epig-divinityType" style="border-left-color:#6366f1">
@@ -457,6 +588,45 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、史料物�
   <dt>Range</dt><dd><a href="#epig-Place">epig:Place</a></dd>
 </dl>
 </article>
+<article class="entity objectproperty" id="epig-fundingType" style="border-left-color:#6366f1">
+<header>
+  <span class="kind-badge" style="background:#6366f1">Object Property</span>
+  <h4><code>epig:fundingType</code></h4>
+  <p class="label">funding type</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#fundingType</code></p>
+</header>
+<p class="comment">財源の抽象カテゴリ。複数値可（例：private かつ bequest）。値は epig:FundingType のコントロールドボキャブラリ（epigf:private 等）を使用。碑文に財源が明示されない場合は本プロパティを付与しない。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-BenefactionStatement">epig:BenefactionStatement</a></dd>
+  <dt>Range</dt><dd><a href="#epig-FundingType">epig:FundingType</a></dd>
+</dl>
+</article>
+<article class="entity objectproperty" id="epig-hasObjectStatement" style="border-left-color:#6366f1">
+<header>
+  <span class="kind-badge" style="background:#6366f1">Object Property</span>
+  <h4><code>epig:hasObjectStatement</code></h4>
+  <p class="label">has object statement</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#hasObjectStatement</code></p>
+</header>
+<p class="comment">寄進言及が挙げる対象物ごとの言明。対象物が複数ありカテゴリが分かれる場合にのみ用いる。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-BenefactionStatement">epig:BenefactionStatement</a></dd>
+  <dt>Range</dt><dd><a href="#epig-BenefactionObjectStatement">epig:BenefactionObjectStatement</a></dd>
+</dl>
+</article>
+<article class="entity objectproperty" id="epig-hasSocialStatusStatement" style="border-left-color:#6366f1">
+<header>
+  <span class="kind-badge" style="background:#6366f1">Object Property</span>
+  <h4><code>epig:hasSocialStatusStatement</code></h4>
+  <p class="label">has social status statement</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#hasSocialStatusStatement</code></p>
+</header>
+<p class="comment">人物の社会的身分の言明。1人物が法的身分・身分階層・職業等の複数の軸に同時に属しうるため多値をとる。各言明は根拠となる原文と確信度を伴う。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-PersonReference">epig:PersonReference</a></dd>
+  <dt>Range</dt><dd><a href="#epig-SocialStatusStatement">epig:SocialStatusStatement</a></dd>
+</dl>
+</article>
 <article class="entity objectproperty" id="epig-interpretsInscription" style="border-left-color:#6366f1">
 <header>
   <span class="kind-badge" style="background:#6366f1">Object Property</span>
@@ -468,6 +638,71 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、史料物�
 <dl class="meta">
   <dt>Domain</dt><dd><a href="http://www.w3.org/ns/prov#Entity" rel="external" target="_blank">prov:Entity</a></dd>
   <dt>Range</dt><dd><a href="#epig-Inscription">epig:Inscription</a></dd>
+</dl>
+</article>
+<article class="entity objectproperty" id="epig-objectCategory" style="border-left-color:#6366f1">
+<header>
+  <span class="kind-badge" style="background:#6366f1">Object Property</span>
+  <h4><code>epig:objectCategory</code></h4>
+  <p class="label">object category</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#objectCategory</code></p>
+</header>
+<p class="comment">寄進対象の第1階層カテゴリ。値は epig:ObjectCategory のコントロールドボキャブラリのうち第1階層の9個体（epigo:structure 等）を使用する。分類が確定した対象には必ず付与する。カテゴリが確定できない場合は epigo:unknown 配下の値を用い、本プロパティ自体の省略は行わない。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd>(<a href="#epig-BenefactionStatement">epig:BenefactionStatement</a> ∪ <a href="#epig-BenefactionObjectStatement">epig:BenefactionObjectStatement</a>)</dd>
+  <dt>Range</dt><dd><a href="#epig-ObjectCategory">epig:ObjectCategory</a></dd>
+</dl>
+</article>
+<article class="entity objectproperty" id="epig-objectSubtype" style="border-left-color:#6366f1">
+<header>
+  <span class="kind-badge" style="background:#6366f1">Object Property</span>
+  <h4><code>epig:objectSubtype</code></h4>
+  <p class="label">object subtype</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#objectSubtype</code></p>
+</header>
+<p class="comment">寄進対象の第2階層カテゴリ。値は skos:broader で第1階層に接続する個体（epigo:structure.portico 等）を使用する。原文から細分が確定できない場合は無理に付与せず省略し、第1階層のみで記述する。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd>(<a href="#epig-BenefactionStatement">epig:BenefactionStatement</a> ∪ <a href="#epig-BenefactionObjectStatement">epig:BenefactionObjectStatement</a>)</dd>
+  <dt>Range</dt><dd><a href="#epig-ObjectCategory">epig:ObjectCategory</a></dd>
+</dl>
+</article>
+<article class="entity objectproperty" id="epig-positionCanonical" style="border-left-color:#6366f1">
+<header>
+  <span class="kind-badge" style="background:#6366f1">Object Property</span>
+  <h4><code>epig:positionCanonical</code></h4>
+  <p class="label">position (canonical)</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#positionCanonical</code></p>
+</header>
+<p class="comment">官職・称号の統制語彙。値は epig:Position の個体（epigp:consul 等）。全659種のうち主要な52種のみを定義しているため、統制語彙に対応しない役職には付与しない。その場合は epig:positionAbstract のみで記述する。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-CareerStatement">epig:CareerStatement</a></dd>
+  <dt>Range</dt><dd><a href="#epig-Position">epig:Position</a></dd>
+</dl>
+</article>
+<article class="entity objectproperty" id="epig-positionTier" style="border-left-color:#6366f1">
+<header>
+  <span class="kind-badge" style="background:#6366f1">Object Property</span>
+  <h4><code>epig:positionTier</code></h4>
+  <p class="label">position tier</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#positionTier</code></p>
+</header>
+<p class="comment">官職の序列軸。epig:positionType とは直交する。多くの官職では epig:Position 個体に対して定義され、epig:positionCanonical を辿れば得られる。集計の便宜のため epig:CareerStatement にも直接付与しうる。序列が文脈で変わる官職（epigp:adlectus）は個体に序列を持たず、epig:CareerStatement にのみ付与する。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd>(<a href="#epig-CareerStatement">epig:CareerStatement</a> ∪ <a href="#epig-Position">epig:Position</a>)</dd>
+  <dt>Range</dt><dd><a href="#epig-PositionTier">epig:PositionTier</a></dd>
+</dl>
+</article>
+<article class="entity objectproperty" id="epig-positionType" style="border-left-color:#6366f1">
+<header>
+  <span class="kind-badge" style="background:#6366f1">Object Property</span>
+  <h4><code>epig:positionType</code></h4>
+  <p class="label">position type</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#positionType</code></p>
+</header>
+<p class="comment">官職の行政単位による区分。値は epig:PositionType の11個体（epigp:imperial_administration 等）を使用する。2026-10-17 に xsd:string から本クラスへ range を変更した。抽出時点で実質10種に統制されていたが、スキーマ上は自由文字列であり、どれが統制語彙かオントロジーから判別できなかったため。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-CareerStatement">epig:CareerStatement</a></dd>
+  <dt>Range</dt><dd><a href="#epig-PositionType">epig:PositionType</a></dd>
 </dl>
 </article>
 <article class="entity objectproperty" id="epig-province" style="border-left-color:#6366f1">
@@ -496,6 +731,32 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、史料物�
   <dt>Super-property</dt><dd><a href="#hmki-references">hmki:references</a></dd>
 </dl>
 </article>
+<article class="entity objectproperty" id="epig-socialStatusCategory" style="border-left-color:#6366f1">
+<header>
+  <span class="kind-badge" style="background:#6366f1">Object Property</span>
+  <h4><code>epig:socialStatusCategory</code></h4>
+  <p class="label">social status category</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#socialStatusCategory</code></p>
+</header>
+<p class="comment">身分の第1階層カテゴリ。値は epig:SocialStatus のうち第1階層の6個体（epigs:legal 等）を使用する。言明には必ず付与する。確定できない場合は epigs:unknown 配下の値を用い、本プロパティ自体の省略は行わない。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-SocialStatusStatement">epig:SocialStatusStatement</a></dd>
+  <dt>Range</dt><dd><a href="#epig-SocialStatus">epig:SocialStatus</a></dd>
+</dl>
+</article>
+<article class="entity objectproperty" id="epig-socialStatusSubtype" style="border-left-color:#6366f1">
+<header>
+  <span class="kind-badge" style="background:#6366f1">Object Property</span>
+  <h4><code>epig:socialStatusSubtype</code></h4>
+  <p class="label">social status subtype</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#socialStatusSubtype</code></p>
+</header>
+<p class="comment">身分の第2階層カテゴリ。値は skos:broader で第1階層に接続する個体（epigs:legal.freedman 等）を使用する。原文から細分が確定できない場合は無理に付与せず省略し、第1階層のみで記述する。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-SocialStatusStatement">epig:SocialStatusStatement</a></dd>
+  <dt>Range</dt><dd><a href="#epig-SocialStatus">epig:SocialStatus</a></dd>
+</dl>
+</article>
 <article class="entity objectproperty" id="epig-source" style="border-left-color:#6366f1">
 <header>
   <span class="kind-badge" style="background:#6366f1">Object Property</span>
@@ -503,10 +764,10 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、史料物�
   <p class="label">source</p>
   <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#source</code></p>
 </header>
-<p class="comment">RelationshipStatement の起点となる言及。hmki:references のサブプロパティ。</p>
+<p class="comment">RelationshipStatement の起点となる言及。共同体が奉献者である場合は共同体言及。hmki:references のサブプロパティ。</p>
 <dl class="meta">
   <dt>Domain</dt><dd><a href="#epig-RelationshipStatement">epig:RelationshipStatement</a></dd>
-  <dt>Range</dt><dd><a href="#epig-PersonReference">epig:PersonReference</a></dd>
+  <dt>Range</dt><dd>(<a href="#epig-PersonReference">epig:PersonReference</a> ∪ <a href="#epig-CommunityReference">epig:CommunityReference</a>)</dd>
   <dt>Super-property</dt><dd><a href="#hmki-references">hmki:references</a></dd>
 </dl>
 </article>
@@ -887,6 +1148,19 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
+<article class="entity datatypeproperty" id="epig-fundingEvidence" style="border-left-color:#10b981">
+<header>
+  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
+  <h4><code>epig:fundingEvidence</code></h4>
+  <p class="label">funding evidence</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#fundingEvidence</code></p>
+</header>
+<p class="comment">財源種別の根拠となる碑文原文（ラテン語）。epig:fundingType の抽象カテゴリに対する証拠テキスト。例：'ex sua liberalitate', 'ex usuris', 'testamento'。epig:fundingType を伴う場合にのみ付与する。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-BenefactionStatement">epig:BenefactionStatement</a></dd>
+  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
+</dl>
+</article>
 <article class="entity datatypeproperty" id="epig-gender" style="border-left-color:#10b981">
 <header>
   <span class="kind-badge" style="background:#10b981">Datatype Property</span>
@@ -1009,18 +1283,6 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
-<article class="entity datatypeproperty" id="epig-normalizedName" style="border-left-color:#10b981">
-<header>
-  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
-  <h4><code>epig:normalizedName</code></h4>
-  <p class="label">normalized name</p>
-  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#normalizedName</code></p>
-</header>
-<dl class="meta">
-  <dt>Domain</dt><dd>(<a href="#epig-PersonReference">epig:PersonReference</a> ∪ <a href="#epig-CommunityReference">epig:CommunityReference</a>)</dd>
-  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
-</dl>
-</article>
 <article class="entity datatypeproperty" id="epig-notes" style="border-left-color:#10b981">
 <header>
   <span class="kind-badge" style="background:#10b981">Datatype Property</span>
@@ -1031,6 +1293,19 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
 <p class="comment">寄進・共同体・関係などに付随する自由記述の注記。</p>
 <dl class="meta">
   <dt>Domain</dt><dd><span class='none'>—</span></dd>
+  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
+</dl>
+</article>
+<article class="entity datatypeproperty" id="epig-objectCategorySource" style="border-left-color:#10b981">
+<header>
+  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
+  <h4><code>epig:objectCategorySource</code></h4>
+  <p class="label">object category source</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#objectCategorySource</code></p>
+</header>
+<p class="comment">epig:objectCategory / epig:objectSubtype をどの経路で決定したかの識別子。'surface:<rule_id>'（表層形ルール）/ 'ambiguous'（既知の多重割当形）/ 'direct'（旧 object_type からの対応付け）/ 'llm'（文脈判定）のいずれか。機械的規則による分類と文脈解釈による分類を事後に区別するために付与する。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd>(<a href="#epig-BenefactionStatement">epig:BenefactionStatement</a> ∪ <a href="#epig-BenefactionObjectStatement">epig:BenefactionObjectStatement</a>)</dd>
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
@@ -1054,7 +1329,7 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
   <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#objectText</code></p>
 </header>
 <dl class="meta">
-  <dt>Domain</dt><dd><a href="#epig-BenefactionStatement">epig:BenefactionStatement</a></dd>
+  <dt>Domain</dt><dd>(<a href="#epig-BenefactionStatement">epig:BenefactionStatement</a> ∪ <a href="#epig-BenefactionObjectStatement">epig:BenefactionObjectStatement</a>)</dd>
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
@@ -1066,7 +1341,7 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
   <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#objectType</code></p>
 </header>
 <dl class="meta">
-  <dt>Domain</dt><dd><a href="#epig-BenefactionStatement">epig:BenefactionStatement</a></dd>
+  <dt>Domain</dt><dd>(<a href="#epig-BenefactionStatement">epig:BenefactionStatement</a> ∪ <a href="#epig-BenefactionObjectStatement">epig:BenefactionObjectStatement</a>)</dd>
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
@@ -1116,6 +1391,20 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
   <p class="label">position (abstract)</p>
   <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#positionAbstract</code></p>
 </header>
+<p class="comment">抽出時点の役職名（統制されていない自由文字列）。659種に及ぶ。主要な52種については epig:positionCanonical が統制語彙を与えるが、残りは本プロパティにのみ現れる。抽出の生成来歴を保持するため温存する（epig:objectType と epig:objectCategory の関係と同じ）。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-CareerStatement">epig:CareerStatement</a></dd>
+  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
+</dl>
+</article>
+<article class="entity datatypeproperty" id="epig-positionCanonicalSource" style="border-left-color:#10b981">
+<header>
+  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
+  <h4><code>epig:positionCanonicalSource</code></h4>
+  <p class="label">position canonical source</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#positionCanonicalSource</code></p>
+</header>
+<p class="comment">epig:positionCanonical をどの経路で決定したかの識別子。'direct'（position_abstract からの対応付け）/ 'variant'（表記ゆれの統合）/ 'llm'（文脈判定）/ 'pending_llm'（未判定）のいずれか。機械的規則による分類と文脈解釈による分類を事後に区別するために付与する。</p>
 <dl class="meta">
   <dt>Domain</dt><dd><a href="#epig-CareerStatement">epig:CareerStatement</a></dd>
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
@@ -1157,18 +1446,6 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
-<article class="entity datatypeproperty" id="epig-positionType" style="border-left-color:#10b981">
-<header>
-  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
-  <h4><code>epig:positionType</code></h4>
-  <p class="label">position type</p>
-  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#positionType</code></p>
-</header>
-<dl class="meta">
-  <dt>Domain</dt><dd><a href="#epig-CareerStatement">epig:CareerStatement</a></dd>
-  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
-</dl>
-</article>
 <article class="entity datatypeproperty" id="epig-praenomen" style="border-left-color:#10b981">
 <header>
   <span class="kind-badge" style="background:#10b981">Datatype Property</span>
@@ -1191,6 +1468,19 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
 <p class="comment">CIL 等の刊行参照 (例: CIL 08 23112)。</p>
 <dl class="meta">
   <dt>Domain</dt><dd><a href="#epig-Inscription">epig:Inscription</a></dd>
+  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
+</dl>
+</article>
+<article class="entity datatypeproperty" id="epig-recurrence" style="border-left-color:#10b981">
+<header>
+  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
+  <h4><code>epig:recurrence</code></h4>
+  <p class="label">recurrence</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#recurrence</code></p>
+</header>
+<p class="comment">行為の反復性。'annual'（毎年）/ 'perpetual'（永続）のいずれか。quotannis, in perpetuum 等の定型句が碑文に認められる場合にのみ付与し、言及がない場合は一度限りと断定せず本プロパティを省略する。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-BenefactionStatement">epig:BenefactionStatement</a></dd>
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
@@ -1238,6 +1528,7 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
   <p class="label">social status</p>
   <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#socialStatus</code></p>
 </header>
+<p class="comment">抽出時点の社会的身分（統制されていない自由文字列）。91種に発散しており多軸を表現できないため、分類には epig:hasSocialStatusStatement を用いる。本プロパティは抽出の生成来歴を保持するために温存する（epig:objectType と epig:objectCategory の関係と同じ）。</p>
 <dl class="meta">
   <dt>Domain</dt><dd><a href="#epig-PersonReference">epig:PersonReference</a></dd>
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
@@ -1252,6 +1543,84 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
 </header>
 <dl class="meta">
   <dt>Domain</dt><dd><a href="#epig-PersonReference">epig:PersonReference</a></dd>
+  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
+</dl>
+</article>
+<article class="entity datatypeproperty" id="epig-socialStatusSource" style="border-left-color:#10b981">
+<header>
+  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
+  <h4><code>epig:socialStatusSource</code></h4>
+  <p class="label">social status source</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#socialStatusSource</code></p>
+</header>
+<p class="comment">身分カテゴリをどの経路で決定したかの識別子。'direct'（旧 social_status からの対応付け）/ 'ambiguous'（文脈依存の既知形）/ 'llm'（文脈判定）/ 'pending_llm'（未判定）のいずれか。機械的規則による分類と文脈解釈による分類を事後に区別するために付与する。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-SocialStatusStatement">epig:SocialStatusStatement</a></dd>
+  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
+</dl>
+</article>
+<article class="entity datatypeproperty" id="epig-statusCertainty" style="border-left-color:#10b981">
+<header>
+  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
+  <h4><code>epig:statusCertainty</code></h4>
+  <p class="label">status certainty</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#statusCertainty</code></p>
+</header>
+<p class="comment">身分が碑文に明示されているか推論によるかの区別。'explicit'（原文に当該身分が明示）/ 'inferred'（名前・投票部族・filiation 等からの推論）のいずれか。市民権の多くは tribus 名からの推論であり、明示された身分と区別して集計できるようにするために付与する。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-SocialStatusStatement">epig:SocialStatusStatement</a></dd>
+  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
+</dl>
+</article>
+<article class="entity datatypeproperty" id="epig-statusEvidence" style="border-left-color:#10b981">
+<header>
+  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
+  <h4><code>epig:statusEvidence</code></h4>
+  <p class="label">status evidence</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#statusEvidence</code></p>
+</header>
+<p class="comment">当該身分の根拠となる碑文原文の逐語引用。軸ごとに分割して記録する。推論による判定の場合、原文部分のみを本プロパティに入れ、解釈は epig:statusReasoning に分離する。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-SocialStatusStatement">epig:SocialStatusStatement</a></dd>
+  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
+</dl>
+</article>
+<article class="entity datatypeproperty" id="epig-statusRank" style="border-left-color:#10b981">
+<header>
+  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
+  <h4><code>epig:statusRank</code></h4>
+  <p class="label">status rank</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#statusRank</code></p>
+</header>
+<p class="comment">身分階層内の位階。clarissimus, consularis, praetorius, perfectissimus, egregius 等。身分（epigs:ordo.senator 等）とは別の軸であるため分離して記述する。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-SocialStatusStatement">epig:SocialStatusStatement</a></dd>
+  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
+</dl>
+</article>
+<article class="entity datatypeproperty" id="epig-statusReasoning" style="border-left-color:#10b981">
+<header>
+  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
+  <h4><code>epig:statusReasoning</code></h4>
+  <p class="label">status reasoning</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#statusReasoning</code></p>
+</header>
+<p class="comment">epig:statusCertainty が 'inferred' の場合の推論内容。原文ではないため epig:statusEvidence とは分けて記述する。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-SocialStatusStatement">epig:SocialStatusStatement</a></dd>
+  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
+</dl>
+</article>
+<article class="entity datatypeproperty" id="epig-victoryTitle" style="border-left-color:#10b981">
+<header>
+  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
+  <h4><code>epig:victoryTitle</code></h4>
+  <p class="label">victory title</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#victoryTitle</code></p>
+</header>
+<p class="comment">epigp:victory_title の具体的な対象地域（Germania, Parthia, Dacia 等）。勝利称号は新たな征服のたびに増えうるため個体を分けず、本プロパティで区別する。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-CareerStatement">epig:CareerStatement</a></dd>
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
@@ -1271,7 +1640,7 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
 <p class="comment">史料中における人物・場所・組織などへの個別の言及。
 史料横断的で普遍的な実体そのもの (hmke:Entity) ではなく、あくまでその史料における一回的な言及として記述される。
 史料上での表記や、史料内での役割 (hmki:hasRole) など、史料固有の情報を保持する。
-史料物理層の Character 範囲を hmki:hasRange によって参照することでテキスト上の位置を指定する。</p>
+テキスト上の位置は、その範囲を対象とし、この EntityReference を oa:hasBody とする oa:Annotation で示す。</p>
 <dl class="meta">
 </dl>
 </article>
@@ -1286,7 +1655,8 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
 論文中では MicroKnowledge とも呼ばれる。「出来事」に限定されず、エンティティに付随する
 継続的な状態・属性やエンティティ間の継続的な関係性も含む。
 Statement 同士は時系列・因果などの意味的関係性によって再帰的に接続されうる。
-史料中の Character を hmki:mentions によって直接指し、その根拠を保持する。
+テキスト上の根拠は、その範囲を対象とし、この Statement を oa:hasBody とする oa:Annotation で示す。
+複数箇所にまたがるイベント言及は、複数のアノテーション (または複数の対象を持つアノテーション) で表す。
 InterpretationUpdateAct によって更新された Statement は新しい URI を持つ別インスタンスとして生成され、
 prov:wasRevisionOf によって前バージョンの Statement を参照する。
 現在の最新版は、他のいかなる Statement からも prov:wasRevisionOf で参照されていないインスタンスである。</p>
@@ -1295,6 +1665,23 @@ prov:wasRevisionOf によって前バージョンの Statement を参照する�
 </dl>
 </article>
 <h3>Object Properties</h3>
+<article class="entity objectproperty" id="hmki-mentionedBefore" style="border-left-color:var(--hmki-color)">
+<header>
+  <span class="kind-badge" style="background:var(--hmki-color)">Object Property</span>
+  <h4><code>hmki:mentionedBefore</code></h4>
+  <p class="label">mentioned before</p>
+  <p class="iri"><span class="k">IRI:</span> <code>urn:himiko:ontology:intrinsic:mentionedBefore</code></p>
+</header>
+<p class="comment">同一テキスト内で、この Statement が他の Statement より前に言及されることを示す。
+直前に限らない。時系列上の先後 (hmki:precedes) とは独立であり、言及順が出来事の順序と一致するとは限らない。
+Statement がアノテーションによってテキストの範囲に結ばれている場合は、範囲の位置 (oa:start) から導かれる順序が優先し、
+本プロパティはテキスト上の根拠を欠く場合に言及順を直接記述するために用いる。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#hmki-Statement">hmki:Statement</a></dd>
+  <dt>Range</dt><dd><a href="#hmki-Statement">hmki:Statement</a></dd>
+  <dt>Super-property</dt><dd><a href="#hmki-relatedTo">hmki:relatedTo</a></dd>
+</dl>
+</article>
 <article class="entity objectproperty" id="hmki-references" style="border-left-color:var(--hmki-color)">
 <header>
   <span class="kind-badge" style="background:var(--hmki-color)">Object Property</span>
@@ -1306,6 +1693,21 @@ prov:wasRevisionOf によって前バージョンの Statement を参照する�
 <dl class="meta">
   <dt>Domain</dt><dd><a href="#hmki-Statement">hmki:Statement</a></dd>
   <dt>Range</dt><dd><a href="#hmki-EntityReference">hmki:EntityReference</a></dd>
+</dl>
+</article>
+<article class="entity objectproperty" id="hmki-relatedTo" style="border-left-color:var(--hmki-color)">
+<header>
+  <span class="kind-badge" style="background:var(--hmki-color)">Object Property</span>
+  <h4><code>hmki:relatedTo</code></h4>
+  <p class="label">related to (statement)</p>
+  <p class="iri"><span class="k">IRI:</span> <code>urn:himiko:ontology:intrinsic:relatedTo</code></p>
+</header>
+<p class="comment">Statement 同士の再帰的接続。時系列関係・因果関係などのより具体的な関係を表す
+サブプロパティ (precedes, causedBy 等) を将来的に追加することができる。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#hmki-Statement">hmki:Statement</a></dd>
+  <dt>Range</dt><dd><a href="#hmki-Statement">hmki:Statement</a></dd>
+  <dt>Sub-property(ies)</dt><dd><a href="urn:himiko:ontology:intrinsic:precedes" rel="external" target="_blank">hmki:precedes</a>, <a href="urn:himiko:ontology:intrinsic:causedBy" rel="external" target="_blank">hmki:causedBy</a>, <a href="#hmki-mentionedBefore">hmki:mentionedBefore</a></dd>
 </dl>
 </article>
 </section>

@@ -88,7 +88,8 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 凡例 — <strong>URI</strong> は修飾名 (プレフィックス:ローカル名) で表記する。
 プロパティ欄の補足のうち <strong>(逆向き: …)</strong> は <code>owl:inverseOf</code>、
 <strong>(上位: …)</strong> は <code>rdfs:subPropertyOf</code>、
-<strong>関数的プロパティ</strong> は <code>owl:FunctionalProperty</code> を示す。
+<strong>関数的プロパティ</strong> は <code>owl:FunctionalProperty</code>、
+<strong>推移的プロパティ</strong> は <code>owl:TransitiveProperty</code> を示す。
 <strong>値域</strong> の <code>(A ∪ B)</code> は <code>owl:unionOf</code> による直和を表す。
 外部語彙 (rdfs, owl, xsd, oa, prov, foaf, hico, cito, geo, owltime, dcterms) は
 省略形のまま表記する。
@@ -99,34 +100,25 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 <table class="sform">
   <thead><tr><th style="width:26%">クラス URI</th><th style="width:40%">ラベル</th><th>上位クラス</th></tr></thead>
   <tbody>
-<tr><td class="uri"><code>hmkp:Annotation</code></td><td class="label">アノテーション</td><td class="val"><span class="none">—</span></td></tr>
 <tr><td class="uri"><code>hmkp:Character</code></td><td class="label">文字</td><td class="val"><span class="none">—</span></td></tr>
-<tr><td class="uri"><code>hmkp:Source</code></td><td class="label">史料</td><td class="val"><span class="none">—</span></td></tr>
-<tr><td class="uri"><code>hmkp:Text</code></td><td class="label">テキスト</td><td class="val"><span class="none">—</span></td></tr>
+<tr><td class="uri"><code>hmkp:Source</code></td><td class="label">史料</td><td class="val"><code>http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object</code></td></tr>
+<tr><td class="uri"><code>hmkp:Text</code></td><td class="label">テキスト</td><td class="val"><code>prov:Entity</code>, <code>http://www.cidoc-crm.org/extensions/crmtex/TX1_Written_Text</code></td></tr>
+<tr><td class="uri"><code>hmkp:TextVersion</code></td><td class="label">テキストの版</td><td class="val"><code>prov:Entity</code>, <code>http://www.cidoc-crm.org/cidoc-crm/E90_Symbolic_Object</code></td></tr>
   </tbody>
 </table>
-<p class="caption">表 2　史料物理層 のプロパティ（18 件）</p>
+<p class="caption">表 2　史料物理層 のプロパティ（9 件）</p>
 <table class="sform">
   <thead><tr><th style="width:22%">プロパティ URI</th><th style="width:34%">ラベル</th><th style="width:22%">定義域</th><th style="width:22%">値域</th></tr></thead>
   <tbody>
-<tr><td class="uri"><code>hmkp:annotatedText</code></td><td class="label">対象テキスト</td><td class="val"><code>hmkp:Annotation</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>hmkp:bears</code></td><td class="label">テキストを担う</td><td class="val"><code>hmkp:Source</code></td><td class="val"><code>hmkp:Text</code></td></tr>
+<tr><td class="uri"><code>hmkp:bears</code></td><td class="label">テキストを担う <span class="note">(上位: <code>http://www.cidoc-crm.org/cidoc-crm/P56_bears_feature</code>)</span></td><td class="val"><code>hmkp:Source</code></td><td class="val"><code>hmkp:Text</code></td></tr>
 <tr><td class="uri"><code>hmkp:char</code></td><td class="label">文字値 <span class="note">(関数的プロパティ)</span></td><td class="val"><code>hmkp:Character</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>hmkp:end</code></td><td class="label">終了オフセット <span class="note">(関数的プロパティ)</span></td><td class="val"><code>hmkp:Annotation</code></td><td class="val"><code>xsd:nonNegativeInteger</code></td></tr>
-<tr><td class="uri"><code>hmkp:endChar</code></td><td class="label">終了文字 <span class="note">(上位: <code>hmkp:hasRange</code> / 関数的プロパティ)</span></td><td class="val"><code>hmkp:Annotation</code></td><td class="val"><code>hmkp:Character</code></td></tr>
-<tr><td class="uri"><code>hmkp:firstChar</code></td><td class="label">先頭文字 <span class="note">(関数的プロパティ)</span></td><td class="val"><code>hmkp:Text</code></td><td class="val"><code>hmkp:Character</code></td></tr>
-<tr><td class="uri"><code>hmkp:hasAnnotation</code></td><td class="label">アノテーションを持つ</td><td class="val"><code>hmkp:Text</code></td><td class="val"><code>hmkp:Annotation</code></td></tr>
-<tr><td class="uri"><code>hmkp:hasRange</code></td><td class="label">Character 範囲を持つ</td><td class="val"><span class="none">—</span></td><td class="val"><code>hmkp:Character</code></td></tr>
-<tr><td class="uri"><code>hmkp:mentions</code></td><td class="label">言及する</td><td class="val"><code>hmkp:Source</code></td><td class="val"><code>hmki:Statement</code></td></tr>
-<tr><td class="uri"><code>hmkp:next</code></td><td class="label">次の文字 <span class="note">(関数的プロパティ)</span></td><td class="val"><code>hmkp:Character</code></td><td class="val"><code>hmkp:Character</code></td></tr>
-<tr><td class="uri"><code>hmkp:offset</code></td><td class="label">オフセット <span class="note">(関数的プロパティ)</span></td><td class="val"><code>hmkp:Character</code></td><td class="val"><code>xsd:nonNegativeInteger</code></td></tr>
+<tr><td class="uri"><code>hmkp:hasAnnotation</code></td><td class="label">アノテーションを持つ</td><td class="val"><code>hmkp:Text</code></td><td class="val"><code>oa:Annotation</code></td></tr>
+<tr><td class="uri"><code>hmkp:isReadingOf</code></td><td class="label">読みの対象 <span class="note">(上位: <code>prov:wasDerivedFrom</code> / 関数的プロパティ)</span></td><td class="val"><code>hmkp:TextVersion</code></td><td class="val"><code>hmkp:Text</code></td></tr>
+<tr><td class="uri"><code>hmkp:mentions</code></td><td class="label">言及する</td><td class="val"><code>hmkp:TextVersion</code></td><td class="val"><code>(hmki:Statement ∪ hmki:EntityReference)</code></td></tr>
+<tr><td class="uri"><code>hmkp:offset</code></td><td class="label">位置 <span class="note">(関数的プロパティ)</span></td><td class="val"><code>hmkp:Character</code></td><td class="val"><code>xsd:nonNegativeInteger</code></td></tr>
 <tr><td class="uri"><code>hmkp:origPlace</code></td><td class="label">出土地</td><td class="val"><code>(hmkp:Source ∪ hmkp:Text)</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>hmkp:refersToEntity</code></td><td class="label">参照するエンティティ言及</td><td class="val"><code>hmkp:Annotation</code></td><td class="val"><code>hmki:EntityReference</code></td></tr>
 <tr><td class="uri"><code>hmkp:sourceId</code></td><td class="label">史料識別子 <span class="note">(関数的プロパティ)</span></td><td class="val"><code>hmkp:Text</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>hmkp:start</code></td><td class="label">開始オフセット <span class="note">(関数的プロパティ)</span></td><td class="val"><code>hmkp:Annotation</code></td><td class="val"><code>xsd:nonNegativeInteger</code></td></tr>
-<tr><td class="uri"><code>hmkp:startChar</code></td><td class="label">開始文字 <span class="note">(上位: <code>hmkp:hasRange</code> / 関数的プロパティ)</span></td><td class="val"><code>hmkp:Annotation</code></td><td class="val"><code>hmkp:Character</code></td></tr>
-<tr><td class="uri"><code>hmkp:textContent</code></td><td class="label">全文テキスト <span class="note">(関数的プロパティ)</span></td><td class="val"><code>hmkp:Text</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>hmkp:uuid</code></td><td class="label">UUID <span class="note">(関数的プロパティ)</span></td><td class="val"><code>hmkp:Character</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>hmkp:textContent</code></td><td class="label">本文 <span class="note">(関数的プロパティ)</span></td><td class="val"><code>hmkp:TextVersion</code></td><td class="val"><code>xsd:string</code></td></tr>
   </tbody>
 </table>
 <h2 style="background:#f59e0b">史料内在知識層  <code style="background:rgba(255,255,255,0.2); color:#fff; padding:1px 6px; border-radius:2px; font-size:11px">hmki:</code></h2>
@@ -138,23 +130,20 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 <tr><td class="uri"><code>hmki:Statement</code></td><td class="label">イベント言及</td><td class="val"><code>prov:Entity</code></td></tr>
   </tbody>
 </table>
-<p class="caption">表 4　史料内在知識層 のプロパティ（15 件）</p>
+<p class="caption">表 4　史料内在知識層 のプロパティ（12 件）</p>
 <table class="sform">
   <thead><tr><th style="width:22%">プロパティ URI</th><th style="width:34%">ラベル</th><th style="width:22%">定義域</th><th style="width:22%">値域</th></tr></thead>
   <tbody>
 <tr><td class="uri"><code>hmki:causedBy</code></td><td class="label">起因する <span class="note">(上位: <code>hmki:relatedTo</code>)</span></td><td class="val"><code>hmki:Statement</code></td><td class="val"><code>hmki:Statement</code></td></tr>
-<tr><td class="uri"><code>hmki:endChar</code></td><td class="label">終了文字 <span class="note">(上位: <code>hmki:hasRange</code> / 関数的プロパティ)</span></td><td class="val"><code>hmki:EntityReference</code></td><td class="val"><code>hmkp:Character</code></td></tr>
 <tr><td class="uri"><code>hmki:entityType</code></td><td class="label">エンティティ種別</td><td class="val"><code>hmki:EntityReference</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>hmki:hasRange</code></td><td class="label">Character 範囲を指す</td><td class="val"><code>hmki:EntityReference</code></td><td class="val"><code>hmkp:Character</code></td></tr>
 <tr><td class="uri"><code>hmki:hasRole</code></td><td class="label">史料内での役割</td><td class="val"><code>hmki:EntityReference</code></td><td class="val"><span class="none">—</span></td></tr>
-<tr><td class="uri"><code>hmki:mentions</code></td><td class="label">言及する (Statement → Character)</td><td class="val"><code>hmki:Statement</code></td><td class="val"><code>hmkp:Character</code></td></tr>
+<tr><td class="uri"><code>hmki:mentionedBefore</code></td><td class="label">先に言及される <span class="note">(上位: <code>hmki:relatedTo</code> / 推移的プロパティ)</span></td><td class="val"><code>hmki:Statement</code></td><td class="val"><code>hmki:Statement</code></td></tr>
 <tr><td class="uri"><code>hmki:normalizedForm</code></td><td class="label">正規化表記</td><td class="val"><code>hmki:EntityReference</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>hmki:precedes</code></td><td class="label">先行する <span class="note">(上位: <code>hmki:relatedTo</code>)</span></td><td class="val"><code>hmki:Statement</code></td><td class="val"><code>hmki:Statement</code></td></tr>
 <tr><td class="uri"><code>hmki:references</code></td><td class="label">参照する (エンティティ言及)</td><td class="val"><code>hmki:Statement</code></td><td class="val"><code>hmki:EntityReference</code></td></tr>
 <tr><td class="uri"><code>hmki:referencesEntity</code></td><td class="label">参照する実体 (普遍)</td><td class="val"><code>hmki:EntityReference</code></td><td class="val"><code>hmke:Entity</code></td></tr>
 <tr><td class="uri"><code>hmki:referencesEntityInContext</code></td><td class="label">参照する文脈付き実体</td><td class="val"><code>hmki:EntityReference</code></td><td class="val"><code>hmke:EntityInContext</code></td></tr>
 <tr><td class="uri"><code>hmki:relatedTo</code></td><td class="label">関連する Statement</td><td class="val"><code>hmki:Statement</code></td><td class="val"><code>hmki:Statement</code></td></tr>
-<tr><td class="uri"><code>hmki:startChar</code></td><td class="label">開始文字 <span class="note">(上位: <code>hmki:hasRange</code> / 関数的プロパティ)</span></td><td class="val"><code>hmki:EntityReference</code></td><td class="val"><code>hmkp:Character</code></td></tr>
 <tr><td class="uri"><code>hmki:statementType</code></td><td class="label">イベント言及の種別</td><td class="val"><code>hmki:Statement</code></td><td class="val"><span class="none">—</span></td></tr>
 <tr><td class="uri"><code>hmki:surfaceForm</code></td><td class="label">史料上の表記</td><td class="val"><code>hmki:EntityReference</code></td><td class="val"><code>xsd:string</code></td></tr>
   </tbody>
@@ -207,38 +196,30 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
   </tbody>
 </table>
 <h2 style="background:#8b5cf6">解釈行為層  <code style="background:rgba(255,255,255,0.2); color:#fff; padding:1px 6px; border-radius:2px; font-size:11px">hmkia:</code></h2>
-<p class="caption">表 7　解釈行為層 のクラス（7 件）</p>
+<p class="caption">表 7　解釈行為層 のクラス（6 件）</p>
 <table class="sform">
   <thead><tr><th style="width:26%">クラス URI</th><th style="width:40%">ラベル</th><th>上位クラス</th></tr></thead>
   <tbody>
-<tr><td class="uri"><code>hmkia:Agent</code></td><td class="label">解釈主体</td><td class="val"><code>prov:Agent</code></td></tr>
-<tr><td class="uri"><code>hmkia:AgentRole</code></td><td class="label">主体役割</td><td class="val"><code>prov:Role</code></td></tr>
-<tr><td class="uri"><code>hmkia:HumanAgent</code></td><td class="label">人間主体</td><td class="val"><code>hmkia:Agent</code>, <code>prov:Person</code></td></tr>
+<tr><td class="uri"><code>hmkia:AssessmentAct</code></td><td class="label">評価行為</td><td class="val"><code>hmkia:InterpretationAct</code></td></tr>
+<tr><td class="uri"><code>hmkia:AssessmentStatus</code></td><td class="label">評価状態</td><td class="val"><span class="none">—</span></td></tr>
 <tr><td class="uri"><code>hmkia:InterpretationAct</code></td><td class="label">解釈行為</td><td class="val"><code>hico:InterpretationAct</code>, <code>prov:Activity</code></td></tr>
 <tr><td class="uri"><code>hmkia:InterpretationCreationAct</code></td><td class="label">解釈生成行為</td><td class="val"><code>hmkia:InterpretationAct</code></td></tr>
 <tr><td class="uri"><code>hmkia:InterpretationUpdateAct</code></td><td class="label">解釈更新行為</td><td class="val"><code>hmkia:InterpretationAct</code></td></tr>
-<tr><td class="uri"><code>hmkia:SoftwareAgent</code></td><td class="label">ソフトウェア主体</td><td class="val"><code>hmkia:Agent</code>, <code>prov:SoftwareAgent</code></td></tr>
+<tr><td class="uri"><code>hmkia:JudgeOutcome</code></td><td class="label">判定結果</td><td class="val"><span class="none">—</span></td></tr>
   </tbody>
 </table>
-<p class="caption">表 8　解釈行為層 のプロパティ（15 件）</p>
+<p class="caption">表 8　解釈行為層 のプロパティ（8 件）</p>
 <table class="sform">
   <thead><tr><th style="width:22%">プロパティ URI</th><th style="width:34%">ラベル</th><th style="width:22%">定義域</th><th style="width:22%">値域</th></tr></thead>
   <tbody>
-<tr><td class="uri"><code>hmkia:agentName</code></td><td class="label">主体名</td><td class="val"><code>hmkia:Agent</code></td><td class="val"><span class="none">—</span></td></tr>
-<tr><td class="uri"><code>hmkia:agentType</code></td><td class="label">主体種別</td><td class="val"><code>hmkia:Agent</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>hmkia:associatedWith</code></td><td class="label">実施主体 <span class="note">(上位: <code>prov:wasAssociatedWith</code>)</span></td><td class="val"><code>hmkia:InterpretationAct</code></td><td class="val"><code>hmkia:Agent</code></td></tr>
-<tr><td class="uri"><code>hmkia:basedOn</code></td><td class="label">依拠した資料</td><td class="val"><code>hmkia:InterpretationAct</code></td><td class="val"><span class="none">—</span></td></tr>
+<tr><td class="uri"><code>hmkia:assesses</code></td><td class="label">評価対象</td><td class="val"><code>hmkia:AssessmentAct</code></td><td class="val"><span class="none">—</span></td></tr>
+<tr><td class="uri"><code>hmkia:assessmentCurrent</code></td><td class="label">評価の有効性</td><td class="val"><code>hmkia:AssessmentAct</code></td><td class="val"><code>xsd:boolean</code></td></tr>
+<tr><td class="uri"><code>hmkia:assessmentOutcome</code></td><td class="label">評価結果</td><td class="val"><code>hmkia:AssessmentAct</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>hmkia:assessmentStatus</code></td><td class="label">評価状態</td><td class="val"><span class="none">—</span></td><td class="val"><code>hmkia:AssessmentStatus</code></td></tr>
 <tr><td class="uri"><code>hmkia:confidence</code></td><td class="label">確信度</td><td class="val"><code>hmkia:InterpretationAct</code></td><td class="val"><span class="none">—</span></td></tr>
-<tr><td class="uri"><code>hmkia:critiques</code></td><td class="label">批判する <span class="note">(上位: <code>cito:disagreesWith</code>)</span></td><td class="val"><code>hmkia:InterpretationAct</code></td><td class="val"><code>hmkia:InterpretationAct</code></td></tr>
-<tr><td class="uri"><code>hmkia:derivedFrom</code></td><td class="label">派生元の解釈行為 <span class="note">(上位: <code>prov:wasDerivedFrom</code>)</span></td><td class="val"><code>hmkia:InterpretationAct</code></td><td class="val"><code>hmkia:InterpretationAct</code></td></tr>
-<tr><td class="uri"><code>hmkia:generated</code></td><td class="label">生成したリソース <span class="note">(逆向き: <code>hmkia:generatedBy</code> / 上位: <code>prov:generated</code>)</span></td><td class="val"><code>hmkia:InterpretationAct</code></td><td class="val"><span class="none">—</span></td></tr>
-<tr><td class="uri"><code>hmkia:generatedBy</code></td><td class="label">解釈行為による生成 <span class="note">(逆向き: <code>hmkia:generated</code> / 上位: <code>prov:wasGeneratedBy</code>)</span></td><td class="val"><span class="none">—</span></td><td class="val"><code>hmkia:InterpretationAct</code></td></tr>
-<tr><td class="uri"><code>hmkia:hasCriterion</code></td><td class="label">解釈基準</td><td class="val"><code>hmkia:InterpretationAct</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>hmkia:hasDate</code></td><td class="label">解釈日時</td><td class="val"><code>hmkia:InterpretationAct</code></td><td class="val"><code>xsd:dateTime</code></td></tr>
-<tr><td class="uri"><code>hmkia:hasType</code></td><td class="label">解釈種別</td><td class="val"><code>hmkia:InterpretationAct</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>hmkia:note</code></td><td class="label">備考</td><td class="val"><code>hmkia:InterpretationAct</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>hmkia:judgeOutcome</code></td><td class="label">判定結果</td><td class="val"><span class="none">—</span></td><td class="val"><code>hmkia:JudgeOutcome</code></td></tr>
 <tr><td class="uri"><code>hmkia:revises</code></td><td class="label">修正する</td><td class="val"><code>hmkia:InterpretationAct</code></td><td class="val"><code>hmkia:InterpretationAct</code></td></tr>
-<tr><td class="uri"><code>hmkia:supports</code></td><td class="label">支持する <span class="note">(上位: <code>cito:agreesWith</code>)</span></td><td class="val"><code>hmkia:InterpretationAct</code></td><td class="val"><code>hmkia:InterpretationAct</code></td></tr>
+<tr><td class="uri"><code>hmkia:staleAssessmentStatus</code></td><td class="label">失効した評価状態</td><td class="val"><span class="none">—</span></td><td class="val"><code>hmkia:AssessmentStatus</code></td></tr>
   </tbody>
 </table>
 

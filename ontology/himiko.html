@@ -184,34 +184,25 @@ html[lang="en"] img[data-lang="ja"] { display: none; }
 <ul>
   <li><a href="#hmkp-classes"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></a>
     <ul>
-      <li class="sub"><a href="#hmkp-Annotation"><code>hmkp:Annotation</code></a></li>
       <li class="sub"><a href="#hmkp-Character"><code>hmkp:Character</code></a></li>
       <li class="sub"><a href="#hmkp-Source"><code>hmkp:Source</code></a></li>
       <li class="sub"><a href="#hmkp-Text"><code>hmkp:Text</code></a></li>
+      <li class="sub"><a href="#hmkp-TextVersion"><code>hmkp:TextVersion</code></a></li>
     </ul></li>
   <li><a href="#hmkp-object-properties"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Properties</span></a>
     <ul>
       <li class="sub"><a href="#hmkp-bears"><code>hmkp:bears</code></a></li>
-      <li class="sub"><a href="#hmkp-endChar"><code>hmkp:endChar</code></a></li>
-      <li class="sub"><a href="#hmkp-firstChar"><code>hmkp:firstChar</code></a></li>
       <li class="sub"><a href="#hmkp-hasAnnotation"><code>hmkp:hasAnnotation</code></a></li>
-      <li class="sub"><a href="#hmkp-hasRange"><code>hmkp:hasRange</code></a></li>
+      <li class="sub"><a href="#hmkp-isReadingOf"><code>hmkp:isReadingOf</code></a></li>
       <li class="sub"><a href="#hmkp-mentions"><code>hmkp:mentions</code></a></li>
-      <li class="sub"><a href="#hmkp-next"><code>hmkp:next</code></a></li>
-      <li class="sub"><a href="#hmkp-refersToEntity"><code>hmkp:refersToEntity</code></a></li>
-      <li class="sub"><a href="#hmkp-startChar"><code>hmkp:startChar</code></a></li>
     </ul></li>
   <li><a href="#hmkp-datatype-properties"><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Properties</span></a>
     <ul>
-      <li class="sub"><a href="#hmkp-annotatedText"><code>hmkp:annotatedText</code></a></li>
       <li class="sub"><a href="#hmkp-char"><code>hmkp:char</code></a></li>
-      <li class="sub"><a href="#hmkp-end"><code>hmkp:end</code></a></li>
       <li class="sub"><a href="#hmkp-offset"><code>hmkp:offset</code></a></li>
       <li class="sub"><a href="#hmkp-origPlace"><code>hmkp:origPlace</code></a></li>
       <li class="sub"><a href="#hmkp-sourceId"><code>hmkp:sourceId</code></a></li>
-      <li class="sub"><a href="#hmkp-start"><code>hmkp:start</code></a></li>
       <li class="sub"><a href="#hmkp-textContent"><code>hmkp:textContent</code></a></li>
-      <li class="sub"><a href="#hmkp-uuid"><code>hmkp:uuid</code></a></li>
     </ul></li>
 </ul>
 <h2 style="color:#60a5fa">hmktei: <span data-lang="ja">史料物理層 — TEI 変換プロファイル</span><span data-lang="en">Physical Layer — TEI Conversion Profile</span></h2>
@@ -221,6 +212,7 @@ html[lang="en"] img[data-lang="ja"] { display: none; }
       <li class="sub"><a href="#hmktei-Abbr"><code>hmktei:Abbr</code></a></li>
       <li class="sub"><a href="#hmktei-Choice"><code>hmktei:Choice</code></a></li>
       <li class="sub"><a href="#hmktei-Closer"><code>hmktei:Closer</code></a></li>
+      <li class="sub"><a href="#hmktei-ColumnBeginning"><code>hmktei:ColumnBeginning</code></a></li>
       <li class="sub"><a href="#hmktei-Del"><code>hmktei:Del</code></a></li>
       <li class="sub"><a href="#hmktei-Ex"><code>hmktei:Ex</code></a></li>
       <li class="sub"><a href="#hmktei-Expan"><code>hmktei:Expan</code></a></li>
@@ -252,16 +244,13 @@ html[lang="en"] img[data-lang="ja"] { display: none; }
   <li><a href="#hmki-object-properties"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Properties</span></a>
     <ul>
       <li class="sub"><a href="#hmki-causedBy"><code>hmki:causedBy</code></a></li>
-      <li class="sub"><a href="#hmki-endChar"><code>hmki:endChar</code></a></li>
-      <li class="sub"><a href="#hmki-hasRange"><code>hmki:hasRange</code></a></li>
       <li class="sub"><a href="#hmki-hasRole"><code>hmki:hasRole</code></a></li>
-      <li class="sub"><a href="#hmki-mentions"><code>hmki:mentions</code></a></li>
+      <li class="sub"><a href="#hmki-mentionedBefore"><code>hmki:mentionedBefore</code></a></li>
       <li class="sub"><a href="#hmki-precedes"><code>hmki:precedes</code></a></li>
       <li class="sub"><a href="#hmki-references"><code>hmki:references</code></a></li>
       <li class="sub"><a href="#hmki-referencesEntity"><code>hmki:referencesEntity</code></a></li>
       <li class="sub"><a href="#hmki-referencesEntityInContext"><code>hmki:referencesEntityInContext</code></a></li>
       <li class="sub"><a href="#hmki-relatedTo"><code>hmki:relatedTo</code></a></li>
-      <li class="sub"><a href="#hmki-startChar"><code>hmki:startChar</code></a></li>
       <li class="sub"><a href="#hmki-statementType"><code>hmki:statementType</code></a></li>
     </ul></li>
   <li><a href="#hmki-datatype-properties"><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Properties</span></a>
@@ -321,34 +310,26 @@ html[lang="en"] img[data-lang="ja"] { display: none; }
 <ul>
   <li><a href="#hmkia-classes"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></a>
     <ul>
-      <li class="sub"><a href="#hmkia-Agent"><code>hmkia:Agent</code></a></li>
-      <li class="sub"><a href="#hmkia-AgentRole"><code>hmkia:AgentRole</code></a></li>
-      <li class="sub"><a href="#hmkia-HumanAgent"><code>hmkia:HumanAgent</code></a></li>
+      <li class="sub"><a href="#hmkia-AssessmentAct"><code>hmkia:AssessmentAct</code></a></li>
+      <li class="sub"><a href="#hmkia-AssessmentStatus"><code>hmkia:AssessmentStatus</code></a></li>
       <li class="sub"><a href="#hmkia-InterpretationAct"><code>hmkia:InterpretationAct</code></a></li>
       <li class="sub"><a href="#hmkia-InterpretationCreationAct"><code>hmkia:InterpretationCreationAct</code></a></li>
       <li class="sub"><a href="#hmkia-InterpretationUpdateAct"><code>hmkia:InterpretationUpdateAct</code></a></li>
-      <li class="sub"><a href="#hmkia-SoftwareAgent"><code>hmkia:SoftwareAgent</code></a></li>
+      <li class="sub"><a href="#hmkia-JudgeOutcome"><code>hmkia:JudgeOutcome</code></a></li>
     </ul></li>
   <li><a href="#hmkia-object-properties"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Properties</span></a>
     <ul>
-      <li class="sub"><a href="#hmkia-associatedWith"><code>hmkia:associatedWith</code></a></li>
-      <li class="sub"><a href="#hmkia-basedOn"><code>hmkia:basedOn</code></a></li>
-      <li class="sub"><a href="#hmkia-critiques"><code>hmkia:critiques</code></a></li>
-      <li class="sub"><a href="#hmkia-derivedFrom"><code>hmkia:derivedFrom</code></a></li>
-      <li class="sub"><a href="#hmkia-generated"><code>hmkia:generated</code></a></li>
-      <li class="sub"><a href="#hmkia-generatedBy"><code>hmkia:generatedBy</code></a></li>
+      <li class="sub"><a href="#hmkia-assesses"><code>hmkia:assesses</code></a></li>
+      <li class="sub"><a href="#hmkia-assessmentStatus"><code>hmkia:assessmentStatus</code></a></li>
+      <li class="sub"><a href="#hmkia-judgeOutcome"><code>hmkia:judgeOutcome</code></a></li>
       <li class="sub"><a href="#hmkia-revises"><code>hmkia:revises</code></a></li>
-      <li class="sub"><a href="#hmkia-supports"><code>hmkia:supports</code></a></li>
+      <li class="sub"><a href="#hmkia-staleAssessmentStatus"><code>hmkia:staleAssessmentStatus</code></a></li>
     </ul></li>
   <li><a href="#hmkia-datatype-properties"><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Properties</span></a>
     <ul>
-      <li class="sub"><a href="#hmkia-agentName"><code>hmkia:agentName</code></a></li>
-      <li class="sub"><a href="#hmkia-agentType"><code>hmkia:agentType</code></a></li>
+      <li class="sub"><a href="#hmkia-assessmentCurrent"><code>hmkia:assessmentCurrent</code></a></li>
+      <li class="sub"><a href="#hmkia-assessmentOutcome"><code>hmkia:assessmentOutcome</code></a></li>
       <li class="sub"><a href="#hmkia-confidence"><code>hmkia:confidence</code></a></li>
-      <li class="sub"><a href="#hmkia-hasCriterion"><code>hmkia:hasCriterion</code></a></li>
-      <li class="sub"><a href="#hmkia-hasDate"><code>hmkia:hasDate</code></a></li>
-      <li class="sub"><a href="#hmkia-hasType"><code>hmkia:hasType</code></a></li>
-      <li class="sub"><a href="#hmkia-note"><code>hmkia:note</code></a></li>
     </ul></li>
 </ul>
   </nav>
@@ -442,15 +423,15 @@ html[lang="en"] img[data-lang="ja"] { display: none; }
     <section id="summary">
       <h2><span data-lang="ja">要約</span><span data-lang="en">Summary</span></h2>
       <div class="summary-row">
-        <div class="summary-card" style="background:#3b82f6"><h3><span data-lang="ja">史料物理層</span><span data-lang="en">Physical Layer</span> <code style="background:rgba(255,255,255,0.2); color:#fff">hmkp:</code></h3><div><span class="n">4</span> <span class="k"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></span> · <span class="n">9</span> <span class="k"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Obj Prop</span></span> · <span class="n">9</span> <span class="k"><span data-lang="ja">データプロパティ</span><span data-lang="en">Data Prop</span></span></div></div>
-<div class="summary-card" style="background:#60a5fa"><h3><span data-lang="ja">史料物理層 — TEI 変換プロファイル</span><span data-lang="en">Physical Layer — TEI Conversion Profile</span> <code style="background:rgba(255,255,255,0.2); color:#fff">hmktei:</code></h3><div><span class="n">12</span> <span class="k"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></span> · <span class="n">0</span> <span class="k"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Obj Prop</span></span> · <span class="n">7</span> <span class="k"><span data-lang="ja">データプロパティ</span><span data-lang="en">Data Prop</span></span></div></div>
-<div class="summary-card" style="background:#f59e0b"><h3><span data-lang="ja">史料内在知識層</span><span data-lang="en">Intrinsic Knowledge Layer</span> <code style="background:rgba(255,255,255,0.2); color:#fff">hmki:</code></h3><div><span class="n">2</span> <span class="k"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></span> · <span class="n">12</span> <span class="k"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Obj Prop</span></span> · <span class="n">3</span> <span class="k"><span data-lang="ja">データプロパティ</span><span data-lang="en">Data Prop</span></span></div></div>
+        <div class="summary-card" style="background:#3b82f6"><h3><span data-lang="ja">史料物理層</span><span data-lang="en">Physical Layer</span> <code style="background:rgba(255,255,255,0.2); color:#fff">hmkp:</code></h3><div><span class="n">4</span> <span class="k"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></span> · <span class="n">4</span> <span class="k"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Obj Prop</span></span> · <span class="n">5</span> <span class="k"><span data-lang="ja">データプロパティ</span><span data-lang="en">Data Prop</span></span></div></div>
+<div class="summary-card" style="background:#60a5fa"><h3><span data-lang="ja">史料物理層 — TEI 変換プロファイル</span><span data-lang="en">Physical Layer — TEI Conversion Profile</span> <code style="background:rgba(255,255,255,0.2); color:#fff">hmktei:</code></h3><div><span class="n">13</span> <span class="k"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></span> · <span class="n">0</span> <span class="k"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Obj Prop</span></span> · <span class="n">7</span> <span class="k"><span data-lang="ja">データプロパティ</span><span data-lang="en">Data Prop</span></span></div></div>
+<div class="summary-card" style="background:#f59e0b"><h3><span data-lang="ja">史料内在知識層</span><span data-lang="en">Intrinsic Knowledge Layer</span> <code style="background:rgba(255,255,255,0.2); color:#fff">hmki:</code></h3><div><span class="n">2</span> <span class="k"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></span> · <span class="n">9</span> <span class="k"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Obj Prop</span></span> · <span class="n">3</span> <span class="k"><span data-lang="ja">データプロパティ</span><span data-lang="en">Data Prop</span></span></div></div>
 <div class="summary-card" style="background:#10b981"><h3><span data-lang="ja">外在知識層</span><span data-lang="en">Extrinsic Knowledge Layer</span> <code style="background:rgba(255,255,255,0.2); color:#fff">hmke:</code></h3><div><span class="n">6</span> <span class="k"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></span> · <span class="n">14</span> <span class="k"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Obj Prop</span></span> · <span class="n">14</span> <span class="k"><span data-lang="ja">データプロパティ</span><span data-lang="en">Data Prop</span></span></div></div>
-<div class="summary-card" style="background:#8b5cf6"><h3><span data-lang="ja">解釈行為層</span><span data-lang="en">Interpretation Act Layer</span> <code style="background:rgba(255,255,255,0.2); color:#fff">hmkia:</code></h3><div><span class="n">7</span> <span class="k"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></span> · <span class="n">8</span> <span class="k"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Obj Prop</span></span> · <span class="n">7</span> <span class="k"><span data-lang="ja">データプロパティ</span><span data-lang="en">Data Prop</span></span></div></div>
+<div class="summary-card" style="background:#8b5cf6"><h3><span data-lang="ja">解釈行為層</span><span data-lang="en">Interpretation Act Layer</span> <code style="background:rgba(255,255,255,0.2); color:#fff">hmkia:</code></h3><div><span class="n">6</span> <span class="k"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></span> · <span class="n">5</span> <span class="k"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Obj Prop</span></span> · <span class="n">3</span> <span class="k"><span data-lang="ja">データプロパティ</span><span data-lang="en">Data Prop</span></span></div></div>
       </div>
       <p style="font-size:14px; color:var(--muted)">
-        <span data-lang="ja">合計: <strong>31</strong> クラス · <strong>43</strong> オブジェクトプロパティ · <strong>40</strong> データプロパティ</span>
-        <span data-lang="en">Total: <strong>31</strong> classes · <strong>43</strong> object properties · <strong>40</strong> datatype properties</span>
+        <span data-lang="ja">合計: <strong>31</strong> クラス · <strong>32</strong> オブジェクトプロパティ · <strong>32</strong> データプロパティ</span>
+        <span data-lang="en">Total: <strong>31</strong> classes · <strong>32</strong> object properties · <strong>32</strong> datatype properties</span>
       </p>
     </section>
 
@@ -459,19 +440,6 @@ html[lang="en"] img[data-lang="ja"] { display: none; }
 <div class="layer-intro" style="border-left-color:#3b82f6"><span data-lang="ja">史料そのものの物質的・文字情報的特徴を記述する層。Source (物理的媒体) が bears によって Text (テキスト) を担い、Text は Character の連結リストとして展開される。Annotation は Character 範囲を hasRange (startChar / endChar) で指定する。現行の ATAG 実装で最も稠密に構築されているのがこの層である。</span><span data-lang="en">Layer for describing the material and textual characteristics of the source itself. A Source (physical medium) bears a Text via bears, and Text is expanded as a linked list of Characters. Annotation specifies a Character range via hasRange (startChar / endChar). This layer is the most densely modelled in the current ATAG implementation.</span></div>
 <details class="section-group" id="hmkp-classes">
   <summary><span data-lang="ja">クラス</span><span data-lang="en">Classes</span> <span class="count">(4)</span></summary>
-<article class="entity class" id="hmkp-Annotation" style="border-left-color:#3b82f6">
-<header>
-  <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">クラス</span><span data-lang="en">Class</span></span>
-  <h4><code>hmkp:Annotation</code></h4>
-  <p class="label"><span data-lang="ja">アノテーション</span><span data-lang="en">Annotation</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:Annotation</code></p>
-</header>
-<p class="comment"><span data-lang="ja">文字範囲 [start, end) に対する注釈。種別ごとの下位クラス (欠損 hmktei:Gap、略号 hmktei:Abbr など) は TEI 変換プロファイル (hmktei:) 側で hmkp:Annotation のサブクラスとして定義される。欠損理由など種別固有の細目プロパティも hmktei: 側で付与される。</span><span data-lang="en">An annotation over a character range [start, end). Kind-specific subclasses (e.g. hmktei:Gap for lacunae, hmktei:Abbr for abbreviations) are defined in the TEI conversion profile (hmktei:) as subclasses of hmkp:Annotation, along with kind-specific detail properties such as the gap reason.</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">下位クラス</span><span data-lang="en">Sub-class(es)</span></dt><dd><a href="#hmktei-Line">hmktei:Line</a>, <a href="#hmktei-Expan">hmktei:Expan</a>, <a href="#hmktei-Abbr">hmktei:Abbr</a>, <a href="#hmktei-Ex">hmktei:Ex</a>, <a href="#hmktei-Supplied">hmktei:Supplied</a>, <a href="#hmktei-Gap">hmktei:Gap</a>, <a href="#hmktei-Choice">hmktei:Choice</a>, <a href="#hmktei-Surplus">hmktei:Surplus</a>, <a href="#hmktei-Del">hmktei:Del</a>, <a href="#hmktei-Seg">hmktei:Seg</a>, <a href="#hmktei-Opener">hmktei:Opener</a>, <a href="#hmktei-Closer">hmktei:Closer</a></dd>
-  <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://www.w3.org/ns/oa#Annotation" rel="external" target="_blank">oa:Annotation</a></dd>
-</dl>
-</article>
 <article class="entity class" id="hmkp-Character" style="border-left-color:#3b82f6">
 <header>
   <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">クラス</span><span data-lang="en">Class</span></span>
@@ -479,7 +447,12 @@ html[lang="en"] img[data-lang="ja"] { display: none; }
   <p class="label"><span data-lang="ja">文字</span><span data-lang="en">Character</span></p>
   <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:Character</code></p>
 </header>
-<p class="comment"><span data-lang="ja">テキストを構成する 1 文字。URI は UUID ベース (urn:himiko:resource:char:<uuid>) で、テキスト編集に対して安定した参照を提供する。hmkp:next で次の文字へ連結する。</span><span data-lang="en">A single character constituting the text. Its URI is UUID-based (urn:himiko:resource:char:<uuid>), providing a stable reference across edits of the text. hmkp:next links to the following character.</span></p>
+<p class="comment"><span data-lang="ja">テキストの版を構成する 1 文字のうち、その文字そのものに記述が付くもの
+(字形、文字ごとの読みの確かさ、画像上の領域との対応など)。すべての文字に作るのではなく、記述があるときにだけ作る。
+URI はテキストの版と位置から決まる (<テキストの版>/char/<位置>)。dcterms:isPartOf で版を、
+hmkp:offset で位置を、hmkp:char で文字そのものを示す。
+画像上の領域との対応は、この文字と IIIF の画像の領域 (oa:FragmentSelector, xywh) を対象とする oa:Annotation (oa:motivatedBy oa:linking) で記述する。
+テキストの版が改まったときは、新しい版の対応する文字を作り、prov:wasDerivedFrom で旧版の文字を指して記述を引き継ぐ。</span><span data-lang="en">A character of a text version that carries a description of its own (letter form, per-character certainty of the reading, correspondence to an image region, etc.). Created only when there is such a description, not for every character. Its URI is derived from the text version and the position (<text version>/char/<position>); dcterms:isPartOf points to the version, hmkp:offset gives the position, hmkp:char the character itself. Correspondence to an image region is described by an oa:Annotation (oa:motivatedBy oa:linking) targeting this character and a IIIF image region (oa:FragmentSelector, xywh). When the text version changes, the corresponding character of the new version is created and points to the old one with prov:wasDerivedFrom, carrying the descriptions over.</span></p>
 <dl class="meta">
 </dl>
 </article>
@@ -492,8 +465,12 @@ html[lang="en"] img[data-lang="ja"] { display: none; }
 </header>
 <p class="comment"><span data-lang="ja">史料そのものが有する物質的実体 (碑文の石材、パピルス、写本の紙・冊子など)。
 テキスト情報を担う物理的な媒体を表現する。1 つの Source は hmkp:bears によって Text を担う。
-また、hmkp:mentions によって史料内在知識層の Statement (イベント言及) に直接接続される。</span><span data-lang="en">The material embodiment of the source itself (the stone of an inscription, papyrus, or the paper/codex of a manuscript). Represents the physical medium that carries textual information. A Source bears a Text via hmkp:bears, and it is also directly connected to Statements (event mentions) in the intrinsic knowledge layer via hmkp:mentions.</span></p>
+1 つの媒体が複数のテキストを担うこと (両面の碑文、刻み直し、パリンプセストなど) もある。
+史料内在知識層への接続は、媒体ではなくテキストの版が持つ (hmkp:mentions は hmkp:TextVersion から伸びる)。
+CIDOC CRM の E22 Human-Made Object の下位クラスである。E22 はあらゆる人工物を含むので、
+テキストを担う物に限るためにこのクラスを設ける。</span><span data-lang="en">The material embodiment of the source itself (the stone of an inscription, papyrus, or the paper/codex of a manuscript), i.e. the physical medium that carries textual information. A Source bears one or more Texts via hmkp:bears (e.g. an opisthograph or a re-inscribed stone bears several). The connection to the intrinsic knowledge layer is made by the Text, not by the medium (hmkp:mentions starts from hmkp:TextVersion). A subclass of CIDOC CRM E22 Human-Made Object, restricted to objects that bear a text.</span></p>
 <dl class="meta">
+  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object" rel="external" target="_blank">http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object</a></dd>
 </dl>
 </article>
 <article class="entity class" id="hmkp-Text" style="border-left-color:#3b82f6">
@@ -503,13 +480,41 @@ html[lang="en"] img[data-lang="ja"] { display: none; }
   <p class="label"><span data-lang="ja">テキスト</span><span data-lang="en">Text</span></p>
   <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:Text</code></p>
 </header>
-<p class="comment"><span data-lang="ja">1 つの碑文または書簡に相当するテキスト全体。連結された文字列と、その上に載るアノテーションを束ねる。</span><span data-lang="en">The whole text corresponding to a single inscription or letter. It bundles the concatenated character list together with the annotations laid over it.</span></p>
+<p class="comment"><span data-lang="ja">担い手 (Source) の上に書かれた (刻まれた) テキストそのもの。1 つの碑文、または書簡の 1 つの証本に相当する。
+読み (版) の対象であり、読みが改まっても同じ URI を保つ。本文の読みそのもの (hmkp:textContent) は版 (hmkp:TextVersion) が持ち、
+版は hmkp:isReadingOf でこのテキストを指す。テキストが言及するイベントとエンティティ (史料内在知識層) へは、版から hmkp:mentions で結ぶ。
+CRMtex の TX1 Written Text (担い手の上の、言語の単位に体系的に対応する目に見える痕跡) の下位クラスである。
+TX1 には文字列の一部 (TX7 Written Text Segment) や個々の字形 (TX9 Glyph) も含まれるので、
+テキストの全体として読みの対象となるものに限るためにこのクラスを設ける。
+写本で伝わるテキストでは、写本ごとに別のテキストとなる。
+URI に既存のデータベースの番号 (例: EDCS の目録番号) を用いることがあるが、それは目録番号を名前に借りているだけであり、
+テキストの同一性は特定の資料の読みに依存しない。本文がどの資料の読みに基づくかは、版の来歴 (prov:wasDerivedFrom) で示す。</span><span data-lang="en">The text as written (inscribed) on its support (Source): a single inscription, or a single witness of a letter. It is the object of readings (versions) and keeps the same URI when the reading changes; the reading itself (hmkp:textContent) is held by the versions (hmkp:TextVersion), which point to the text with hmkp:isReadingOf. A subclass of CRMtex TX1 Written Text, restricted to a text as a whole (TX1 also covers segments, TX7, and glyphs, TX9); a text transmitted in manuscripts is a separate text in each manuscript. The events and entities the text mentions (intrinsic knowledge layer) are linked from its versions with hmkp:mentions. Its URI may borrow the catalogue number of an existing database (e.g. EDCS), but that is only a name: the identity of the text does not depend on the reading of any particular resource. Which resource a text is based on is given by the provenance of its versions (prov:wasDerivedFrom).</span></p>
 <dl class="meta">
+  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/prov#Entity" rel="external" target="_blank">prov:Entity</a>, <a href="http://www.cidoc-crm.org/extensions/crmtex/TX1_Written_Text" rel="external" target="_blank">http://www.cidoc-crm.org/extensions/crmtex/TX1_Written_Text</a></dd>
+</dl>
+</article>
+<article class="entity class" id="hmkp-TextVersion" style="border-left-color:#3b82f6">
+<header>
+  <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">クラス</span><span data-lang="en">Class</span></span>
+  <h4><code>hmkp:TextVersion</code></h4>
+  <p class="label"><span data-lang="ja">テキストの版</span><span data-lang="en">Text Version</span></p>
+  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:TextVersion</code></p>
+</header>
+<p class="comment"><span data-lang="ja">テキストのある読みによる本文 (校訂者による省略の展開や欠損の補いを含む)。URI は本文の内容のハッシュを含む
+(<テキスト>/v/<本文の SHA-256 の先頭 8 桁>)。同じ本文からは常に同じ URI が得られる。
+本文が依拠する資料 (データベースのレコードや刊本) は prov:wasDerivedFrom で示す。
+読みの対象であるテキストには hmkp:isReadingOf で、直前の版には prov:wasRevisionOf で結ぶ。
+アノテーションの位置は常にいずれかの版の本文上の位置であり、本文が改まっても古い範囲指定の意味は変わらない。
+現在の版は、他のいかなる版からも prov:wasRevisionOf で参照されていない版である。
+CIDOC CRM の E90 Symbolic Object の下位クラスである。碑面にない字 (省略の展開や補い) を含むので、
+CRMtex の TX12 Grapheme Sequence (碑面の字の並び) ではなく、その上位の E90 に対応させる。</span><span data-lang="en">The text of a text under a given reading (including the editor's expansions of abbreviations and restorations). Its URI contains a hash of the text (<text>/v/<first 8 hex digits of its SHA-256>), so the same text always yields the same URI. The resource on which the text is based (a database record or a printed edition) is given by prov:wasDerivedFrom. It points to the text it is a reading of with hmkp:isReadingOf and to the preceding version with prov:wasRevisionOf. Annotation positions always refer to the text of some version, so older range specifications keep their meaning when the text changes. The current version is the one not referenced by any other version via prov:wasRevisionOf. A subclass of CIDOC CRM E90 Symbolic Object rather than CRMtex TX12 Grapheme Sequence, since it contains characters not on the support (expansions and restorations).</span></p>
+<dl class="meta">
+  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/prov#Entity" rel="external" target="_blank">prov:Entity</a>, <a href="http://www.cidoc-crm.org/cidoc-crm/E90_Symbolic_Object" rel="external" target="_blank">http://www.cidoc-crm.org/cidoc-crm/E90_Symbolic_Object</a></dd>
 </dl>
 </article>
 </details>
 <details class="section-group" id="hmkp-object-properties">
-  <summary><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Properties</span> <span class="count">(9)</span></summary>
+  <summary><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Properties</span> <span class="count">(4)</span></summary>
 <article class="entity objectproperty" id="hmkp-bears" style="border-left-color:#3b82f6">
 <header>
   <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
@@ -517,39 +522,15 @@ html[lang="en"] img[data-lang="ja"] { display: none; }
   <p class="label"><span data-lang="ja">テキストを担う</span><span data-lang="en">bears (source → text)</span></p>
   <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:bears</code></p>
 </header>
-<p class="comment"><span data-lang="ja">史料 (Source) がその物質的媒体上に担うテキスト (Text)。</span><span data-lang="en">The Text that a Source (physical medium) bears.</span></p>
+<p class="comment"><span data-lang="ja">史料 (Source) がその物質的媒体上に担うテキスト (Text)。
+CIDOC CRM の P56 bears feature (物がその上の特徴を担う) の下位プロパティである。
+P56 は傷や彩色などあらゆる特徴に及ぶので、テキストを担う関係に限るためにこのプロパティを設ける。
+CRMtex は担い手から書く面 (TX4 Writing Field) を経てテキストに至る (TXP2 includes) が、
+書く面を区別しない場合の近道にあたる。</span><span data-lang="en">The Text that a Source (physical medium) bears. A subproperty of CIDOC CRM P56 bears feature, restricted to bearing a text; a shortcut for CRMtex's path through the writing field (TX4 Writing Field, TXP2 includes).</span></p>
 <dl class="meta">
   <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-Source">hmkp:Source</a></dd>
   <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkp-Text">hmkp:Text</a></dd>
-</dl>
-</article>
-<article class="entity objectproperty" id="hmkp-endChar" style="border-left-color:#3b82f6">
-<header>
-  <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
-  <span class="kind-badge functional">functional</span>
-  <h4><code>hmkp:endChar</code></h4>
-  <p class="label"><span data-lang="ja">終了文字</span><span data-lang="en">end character</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:endChar</code></p>
-</header>
-<p class="comment"><span data-lang="ja">アノテーション範囲の末尾 (offset = end - 1) にあたる Character。end は排他的境界のため end-1 を指す。hmkp:hasRange のサブプロパティ。</span><span data-lang="en">The Character at the end of the annotation range (offset = end - 1). Since end is an exclusive boundary, this points to end-1. Sub-property of hmkp:hasRange.</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkp-Character">hmkp:Character</a></dd>
-  <dt><span data-lang="ja">上位プロパティ</span><span data-lang="en">Super-property</span></dt><dd><a href="#hmkp-hasRange">hmkp:hasRange</a></dd>
-</dl>
-</article>
-<article class="entity objectproperty" id="hmkp-firstChar" style="border-left-color:#3b82f6">
-<header>
-  <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
-  <span class="kind-badge functional">functional</span>
-  <h4><code>hmkp:firstChar</code></h4>
-  <p class="label"><span data-lang="ja">先頭文字</span><span data-lang="en">first character</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:firstChar</code></p>
-</header>
-<p class="comment"><span data-lang="ja">テキストの先頭にあたる Character への参照。ここから hmkp:next を辿ると全文字を走査できる。</span><span data-lang="en">Reference to the first Character in the text. Following hmkp:next from here iterates over the entire character stream.</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-Text">hmkp:Text</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkp-Character">hmkp:Character</a></dd>
+  <dt><span data-lang="ja">上位プロパティ</span><span data-lang="en">Super-property</span></dt><dd><a href="http://www.cidoc-crm.org/cidoc-crm/P56_bears_feature" rel="external" target="_blank">http://www.cidoc-crm.org/cidoc-crm/P56_bears_feature</a></dd>
 </dl>
 </article>
 <article class="entity objectproperty" id="hmkp-hasAnnotation" style="border-left-color:#3b82f6">
@@ -559,106 +540,67 @@ html[lang="en"] img[data-lang="ja"] { display: none; }
   <p class="label"><span data-lang="ja">アノテーションを持つ</span><span data-lang="en">has annotation</span></p>
   <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:hasAnnotation</code></p>
 </header>
-<p class="comment"><span data-lang="ja">テキストに属するアノテーションへの参照。</span><span data-lang="en">Reference to an annotation attached to this text.</span></p>
+<p class="comment"><span data-lang="ja">テキストに属するアノテーション (oa:Annotation) への参照 (検索の便宜のため)。
+アノテーションの対象は oa:hasTarget で oa:SpecificResource を指し、その oa:hasSource にテキストの版を、
+oa:hasSelector に oa:TextPositionSelector (oa:start, oa:end) と oa:TextQuoteSelector (oa:exact) を置く。
+範囲が何を指すか (エンティティ言及、イベント言及など) は oa:hasBody で示す。
+用途は oa:motivatedBy で示す: 校訂・テキスト構造は oa:describing、言及への紐付けは oa:identifying。
+アノテーション・対象・指定には空白ノードではなく、アノテーションの URI から決まる URI を与える
+(<annotation>/target, <annotation>/position, <annotation>/quote)。
+アノテーションの範囲がどの版の上の位置かは、アノテーションの対象 (oa:hasSource) が示す。</span><span data-lang="en">Reference to an annotation (oa:Annotation) belonging to this text (for convenience of retrieval). The annotation's target (oa:hasTarget) is an oa:SpecificResource whose oa:hasSource is the text version and whose oa:hasSelector are an oa:TextPositionSelector (oa:start, oa:end) and an oa:TextQuoteSelector (oa:exact). What the range stands for (an entity mention, an event mention, etc.) is given by oa:hasBody. Its purpose is given by oa:motivatedBy: oa:describing for editorial and text-structure annotations, oa:identifying for annotations linking the range to an event or entity mention. The annotation, its target and selectors receive URIs derived from the annotation URI rather than blank nodes (<annotation>/target, <annotation>/position, <annotation>/quote). Which version the annotation's positions refer to is given by the annotation's target (oa:hasSource).</span></p>
 <dl class="meta">
   <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-Text">hmkp:Text</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
+  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="http://www.w3.org/ns/oa#Annotation" rel="external" target="_blank">oa:Annotation</a></dd>
 </dl>
 </article>
-<article class="entity objectproperty" id="hmkp-hasRange" style="border-left-color:#3b82f6">
+<article class="entity objectproperty" id="hmkp-isReadingOf" style="border-left-color:#3b82f6">
 <header>
   <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
-  <h4><code>hmkp:hasRange</code></h4>
-  <p class="label"><span data-lang="ja">Character 範囲を持つ</span><span data-lang="en">has range (character)</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:hasRange</code></p>
+  <span class="kind-badge functional">functional</span>
+  <h4><code>hmkp:isReadingOf</code></h4>
+  <p class="label"><span data-lang="ja">読みの対象</span><span data-lang="en">is reading of (text version → text)</span></p>
+  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:isReadingOf</code></p>
 </header>
-<p class="comment"><span data-lang="ja">あるリソース (Annotation、Statement、EntityReference など) がテキスト上の
-特定の Character 範囲を参照することを示す抽象的な参照関係。
-具体的な範囲指定は subPropertyOf として定義される startChar / endChar によって表現される。</span><span data-lang="en">Abstract reference relation indicating that some resource (Annotation, Statement, EntityReference, etc.) refers to a specific Character range in the text. The concrete range boundaries are supplied by sub-properties (hmkp:startChar / hmkp:endChar).</span></p>
+<p class="comment"><span data-lang="ja">版 (TextVersion) が、その読みの対象であるテキスト (Text) を指す。
+版はテキストを限定したもの (prov:specializationOf) ではなく、テキストを読んだ結果であるので、
+prov:wasDerivedFrom の下位プロパティとする。
+CRMtex で、読みの行為 (TX5 Text Recognition) が書かれたテキストを用い (TXP14)、
+その結果を記号の並びとして記録する (TXP15) 経路の近道にあたる。
+2.3.0 までは prov:specializationOf で結んでいた。</span><span data-lang="en">The text (Text) of which this text version is a reading. A version is the result of reading the text, not a specialization of it, so this is a subproperty of prov:wasDerivedFrom; a shortcut for CRMtex's text recognition (TX5) that uses the written text (TXP14) and records the result (TXP15). Up to 2.3.0 versions were linked with prov:specializationOf.</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><span class='none'>—</span></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkp-Character">hmkp:Character</a></dd>
-  <dt><span data-lang="ja">下位プロパティ</span><span data-lang="en">Sub-property(ies)</span></dt><dd><a href="#hmkp-startChar">hmkp:startChar</a>, <a href="#hmkp-endChar">hmkp:endChar</a></dd>
+  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-TextVersion">hmkp:TextVersion</a></dd>
+  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkp-Text">hmkp:Text</a></dd>
+  <dt><span data-lang="ja">上位プロパティ</span><span data-lang="en">Super-property</span></dt><dd><a href="http://www.w3.org/ns/prov#wasDerivedFrom" rel="external" target="_blank">prov:wasDerivedFrom</a></dd>
 </dl>
 </article>
 <article class="entity objectproperty" id="hmkp-mentions" style="border-left-color:#3b82f6">
 <header>
   <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
   <h4><code>hmkp:mentions</code></h4>
-  <p class="label"><span data-lang="ja">言及する</span><span data-lang="en">mentions (source → statement)</span></p>
+  <p class="label"><span data-lang="ja">言及する</span><span data-lang="en">mentions (text version → statement / entity reference)</span></p>
   <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:mentions</code></p>
 </header>
-<p class="comment"><span data-lang="ja">Source がその内容として言及するイベント (Statement)。
-史料が物理的レベルで意味的内容 (史料内在知識層の Statement) に接続することを示す抽象的関係。
-Statement が実際にどの Character 範囲を指しているかは、Statement 側の hmki:mentions
-プロパティで表現される (Statement は複数の Character を指すため多重関係)。</span><span data-lang="en">The Statement (event mention) that this Source refers to as part of its content. This is an abstract relation showing that a source connects, at the physical level, to semantic content (a Statement in the intrinsic knowledge layer). The specific Character range that a Statement occupies is expressed at the Statement level via hmki:mentions.</span></p>
+<p class="comment"><span data-lang="ja">テキストの版 (TextVersion) がその内容として言及するイベント (Statement) またはエンティティ言及 (EntityReference)。
+史料のテキストが意味的内容 (史料内在知識層) に接続することを示す。言及するのは媒体ではなくテキストであり、
+1 つの媒体が複数のテキストを担う場合にも、どのテキストの言及かが区別される。
+何に言及しているかは本文の読みについての判断であるから、版から結ぶ。
+同じ碑文に別の資料の読み (別の版) があれば、言及はそれぞれの読みについて区別される。
+新しい版ができたとき、言及を新しい版に結び直すことは、その言及が新しい読みでも成り立つという判断である。
+テキストが現在言及するものは、現在の版 (他の版から prov:wasRevisionOf で参照されていない版) の言及として求める
+(SPARQL では ?v hmkp:isReadingOf ?text ; hmkp:mentions ?m)。
+Statement や EntityReference がテキストのどの範囲に基づくかは、その範囲を対象とし、
+Statement / EntityReference を oa:hasBody とする oa:Annotation で表現する。
+range に EntityReference を含めるのは、いかなる Statement にも参加しないエンティティ言及
+(例: 碑文中で単に名を挙げられるだけの共同体) が存在するためである。
+1.x では domain を hmkp:Source、2.0.0〜2.3.0 では hmkp:Text としていた。</span><span data-lang="en">The Statement (event mention) or EntityReference (entity mention) that this text version refers to as part of its content. It is the text, not the medium, that mentions, so when one medium bears several texts it remains clear which text makes the mention. What a text mentions is a judgement about a reading of it, so the link starts from the TextVersion: readings from different resources keep their mentions apart, and re-attaching a mention to a new version is a judgement that it still holds for the new reading. What a text currently mentions is given by the mentions of its current version (in SPARQL: ?v hmkp:isReadingOf ?text ; hmkp:mentions ?m). The text range on which a Statement or EntityReference is based is expressed by an oa:Annotation that targets the range and has the Statement / EntityReference as its oa:hasBody. EntityReference is included in the range because some entity mentions take part in no Statement (e.g. a community that is merely named in an inscription). Up to 1.x the domain was hmkp:Source, and from 2.0.0 to 2.3.0 it was hmkp:Text.</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-Source">hmkp:Source</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmki-Statement">hmki:Statement</a></dd>
-</dl>
-</article>
-<article class="entity objectproperty" id="hmkp-next" style="border-left-color:#3b82f6">
-<header>
-  <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
-  <span class="kind-badge functional">functional</span>
-  <h4><code>hmkp:next</code></h4>
-  <p class="label"><span data-lang="ja">次の文字</span><span data-lang="en">next character</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:next</code></p>
-</header>
-<p class="comment"><span data-lang="ja">文字の連結リストにおける次の Character。最後の文字には付与されない。</span><span data-lang="en">The next Character in the character-linked list. Not set on the final character.</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-Character">hmkp:Character</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkp-Character">hmkp:Character</a></dd>
-</dl>
-</article>
-<article class="entity objectproperty" id="hmkp-refersToEntity" style="border-left-color:#3b82f6">
-<header>
-  <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
-  <h4><code>hmkp:refersToEntity</code></h4>
-  <p class="label"><span data-lang="ja">参照するエンティティ言及</span><span data-lang="en">refers to entity reference</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:refersToEntity</code></p>
-</header>
-<p class="comment"><span data-lang="ja">アノテーションが指し示す史料内在知識層のエンティティ言及 (hmki:EntityReference)。
-テキスト範囲 (hmkp:start/end/startChar/endChar) と外部エンティティを結ぶ Annotation で使用する。
-このアノテーションを生成した解釈行為の記述は prov:wasGeneratedBy によって hmkia:InterpretationAct に接続する。</span><span data-lang="en">アノテーションが指し示す史料内在知識層のエンティティ言及 (hmki:EntityReference)。
-テキスト範囲 (hmkp:start/end/startChar/endChar) と外部エンティティを結ぶ Annotation で使用する。
-このアノテーションを生成した解釈行為の記述は prov:wasGeneratedBy によって hmkia:InterpretationAct に接続する。</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmki-EntityReference">hmki:EntityReference</a></dd>
-</dl>
-</article>
-<article class="entity objectproperty" id="hmkp-startChar" style="border-left-color:#3b82f6">
-<header>
-  <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
-  <span class="kind-badge functional">functional</span>
-  <h4><code>hmkp:startChar</code></h4>
-  <p class="label"><span data-lang="ja">開始文字</span><span data-lang="en">start character</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:startChar</code></p>
-</header>
-<p class="comment"><span data-lang="ja">アノテーション範囲の先頭 (offset = start) にあたる Character。hmkp:hasRange のサブプロパティ。</span><span data-lang="en">The Character at the start (offset = start) of the annotation range. Sub-property of hmkp:hasRange.</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkp-Character">hmkp:Character</a></dd>
-  <dt><span data-lang="ja">上位プロパティ</span><span data-lang="en">Super-property</span></dt><dd><a href="#hmkp-hasRange">hmkp:hasRange</a></dd>
+  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-TextVersion">hmkp:TextVersion</a></dd>
+  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd>(<a href="#hmki-Statement">hmki:Statement</a> ∪ <a href="#hmki-EntityReference">hmki:EntityReference</a>)</dd>
 </dl>
 </article>
 </details>
 <details class="section-group" id="hmkp-datatype-properties">
-  <summary><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Properties</span> <span class="count">(9)</span></summary>
-<article class="entity datatypeproperty" id="hmkp-annotatedText" style="border-left-color:#3b82f6">
-<header>
-  <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Property</span></span>
-  <h4><code>hmkp:annotatedText</code></h4>
-  <p class="label"><span data-lang="ja">対象テキスト</span><span data-lang="en">annotated text</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:annotatedText</code></p>
-</header>
-<p class="comment"><span data-lang="ja">アノテーションが対象とする範囲のテキスト内容。</span><span data-lang="en">The textual content of the range that the annotation targets.</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
-</dl>
-</article>
+  <summary><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Properties</span> <span class="count">(5)</span></summary>
 <article class="entity datatypeproperty" id="hmkp-char" style="border-left-color:#3b82f6">
 <header>
   <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Property</span></span>
@@ -673,29 +615,15 @@ Statement が実際にどの Character 範囲を指しているかは、Statemen
   <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
-<article class="entity datatypeproperty" id="hmkp-end" style="border-left-color:#3b82f6">
-<header>
-  <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Property</span></span>
-  <span class="kind-badge functional">functional</span>
-  <h4><code>hmkp:end</code></h4>
-  <p class="label"><span data-lang="ja">終了オフセット</span><span data-lang="en">end offset</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:end</code></p>
-</header>
-<p class="comment"><span data-lang="ja">アノテーション範囲の終了文字オフセット (排他的、Python スライス終端風)。</span><span data-lang="en">The ending character offset of the annotation range (exclusive, Python-slice style).</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="http://www.w3.org/2001/XMLSchema#nonNegativeInteger" rel="external" target="_blank">xsd:nonNegativeInteger</a></dd>
-</dl>
-</article>
 <article class="entity datatypeproperty" id="hmkp-offset" style="border-left-color:#3b82f6">
 <header>
   <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Property</span></span>
   <span class="kind-badge functional">functional</span>
   <h4><code>hmkp:offset</code></h4>
-  <p class="label"><span data-lang="ja">オフセット</span><span data-lang="en">offset</span></p>
+  <p class="label"><span data-lang="ja">位置</span><span data-lang="en">offset</span></p>
   <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:offset</code></p>
 </header>
-<p class="comment"><span data-lang="ja">全文テキスト中における 0 始まりの文字位置。</span><span data-lang="en">Zero-based character position within the whole text.</span></p>
+<p class="comment"><span data-lang="ja">この Character の、テキストの版の本文中における 0 始まりの位置 (Unicode コードポイント単位)。</span><span data-lang="en">Zero-based position of this Character in the text of its text version (in Unicode code points).</span></p>
 <dl class="meta">
   <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-Character">hmkp:Character</a></dd>
   <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="http://www.w3.org/2001/XMLSchema#nonNegativeInteger" rel="external" target="_blank">xsd:nonNegativeInteger</a></dd>
@@ -731,45 +659,17 @@ EDH 由来なら "HD000001"、パピルスなら Trismegistos ID など)。
   <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
-<article class="entity datatypeproperty" id="hmkp-start" style="border-left-color:#3b82f6">
-<header>
-  <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Property</span></span>
-  <span class="kind-badge functional">functional</span>
-  <h4><code>hmkp:start</code></h4>
-  <p class="label"><span data-lang="ja">開始オフセット</span><span data-lang="en">start offset</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:start</code></p>
-</header>
-<p class="comment"><span data-lang="ja">アノテーション範囲の開始文字オフセット (含む)。</span><span data-lang="en">The starting character offset of the annotation range (inclusive).</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="http://www.w3.org/2001/XMLSchema#nonNegativeInteger" rel="external" target="_blank">xsd:nonNegativeInteger</a></dd>
-</dl>
-</article>
 <article class="entity datatypeproperty" id="hmkp-textContent" style="border-left-color:#3b82f6">
 <header>
   <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Property</span></span>
   <span class="kind-badge functional">functional</span>
   <h4><code>hmkp:textContent</code></h4>
-  <p class="label"><span data-lang="ja">全文テキスト</span><span data-lang="en">text content</span></p>
+  <p class="label"><span data-lang="ja">本文</span><span data-lang="en">text content</span></p>
   <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:textContent</code></p>
 </header>
-<p class="comment"><span data-lang="ja">テキストの連結全文。hmkp:Character 列と同一内容を表す冗長コピー。</span><span data-lang="en">The concatenated full text. A redundant copy carrying the same content as the hmkp:Character sequence.</span></p>
+<p class="comment"><span data-lang="ja">テキストの版の本文。アノテーションの位置 (oa:start, oa:end) と文字の位置 (hmkp:offset) は、この文字列の 0 始まりの Unicode コードポイント位置である。</span><span data-lang="en">The text of a text version. Annotation positions (oa:start, oa:end) and character positions (hmkp:offset) are zero-based Unicode code-point positions in this string.</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-Text">hmkp:Text</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
-</dl>
-</article>
-<article class="entity datatypeproperty" id="hmkp-uuid" style="border-left-color:#3b82f6">
-<header>
-  <span class="kind-badge" style="background:#3b82f6"><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Property</span></span>
-  <span class="kind-badge functional">functional</span>
-  <h4><code>hmkp:uuid</code></h4>
-  <p class="label"><span data-lang="ja">UUID</span><span data-lang="en">UUID</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:uuid</code></p>
-</header>
-<p class="comment"><span data-lang="ja">Character URI の生成に用いた UUID 文字列。</span><span data-lang="en">The UUID string used to construct the Character URI.</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-Character">hmkp:Character</a></dd>
+  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-TextVersion">hmkp:TextVersion</a></dd>
   <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
@@ -777,9 +677,9 @@ EDH 由来なら "HD000001"、パピルスなら Trismegistos ID など)。
 </section>
 <section id="layer-hmktei">
 <h2 id="hmktei" style="border-bottom-color:#60a5fa"><span data-lang="ja">史料物理層 — TEI 変換プロファイル</span><span data-lang="en">Physical Layer — TEI Conversion Profile</span> — <code>hmktei:</code></h2>
-<div class="layer-intro" style="border-left-color:#60a5fa"><span data-lang="ja">TEI/EDCS の要素・属性に由来する、アノテーションの種別クラスと細目プロパティを定義するプロファイル。アノテーション種別は hmkp:Annotation のサブクラス (欠損 hmktei:Gap、略号 hmktei:Abbr など) として表現し、欠損理由 (reason)・単位 (unit) などの細目プロパティは対応する種別クラスを domain とする。これらは特定の入力フォーマット (TEI Guidelines) の語彙に対応するものであり、史料種別に依存しない抽象的枠組みである物理層コアからは意図的に分離してある。各クラス・プロパティは対応する TEI の要素・属性を rdfs:seeAlso で示す。互換用の文字列プロパティ hmktei:kind は移行期のため残置 (deprecated)。</span><span data-lang="en">A profile defining annotation kind classes and fine-grained properties derived from TEI/EDCS elements and attributes. Annotation kinds are modelled as subclasses of hmkp:Annotation (e.g. hmktei:Gap for lacunae, hmktei:Abbr for abbreviations), and detail properties such as gap reason and unit are scoped to the corresponding kind class via rdfs:domain. These correspond to the vocabulary of a specific input format (TEI Guidelines) and are deliberately separated from the physical-layer core, a source-type-independent abstract framework. Each class or property points to the corresponding TEI element or attribute via rdfs:seeAlso. The legacy string property hmktei:kind is retained during the migration period (deprecated).</span></div>
+<div class="layer-intro" style="border-left-color:#60a5fa"><span data-lang="ja">TEI/EDCS の要素・属性に由来する、アノテーションの種別クラスと細目プロパティを定義するプロファイル。アノテーション種別は oa:Annotation のサブクラス (欠損 hmktei:Gap、略号 hmktei:Abbr など) として表現し、欠損理由 (reason)・単位 (unit) などの細目プロパティは対応する種別クラスを domain とする。これらは特定の入力フォーマット (TEI Guidelines) の語彙に対応するものであり、史料種別に依存しない抽象的枠組みである物理層コアからは意図的に分離してある。各クラス・プロパティは対応する TEI の要素・属性を rdfs:seeAlso で示す。互換用の文字列プロパティ hmktei:kind は移行期のため残置 (deprecated)。</span><span data-lang="en">A profile defining annotation kind classes and fine-grained properties derived from TEI/EDCS elements and attributes. Annotation kinds are modelled as subclasses of oa:Annotation (e.g. hmktei:Gap for lacunae, hmktei:Abbr for abbreviations), and detail properties such as gap reason and unit are scoped to the corresponding kind class via rdfs:domain. These correspond to the vocabulary of a specific input format (TEI Guidelines) and are deliberately separated from the physical-layer core, a source-type-independent abstract framework. Each class or property points to the corresponding TEI element or attribute via rdfs:seeAlso. The legacy string property hmktei:kind is retained during the migration period (deprecated).</span></div>
 <details class="section-group" id="hmktei-classes">
-  <summary><span data-lang="ja">クラス</span><span data-lang="en">Classes</span> <span class="count">(12)</span></summary>
+  <summary><span data-lang="ja">クラス</span><span data-lang="en">Classes</span> <span class="count">(13)</span></summary>
 <article class="entity class" id="hmktei-Abbr" style="border-left-color:#60a5fa">
 <header>
   <span class="kind-badge" style="background:#60a5fa"><span data-lang="ja">クラス</span><span data-lang="en">Class</span></span>
@@ -789,7 +689,7 @@ EDH 由来なら "HD000001"、パピルスなら Trismegistos ID など)。
 </header>
 <p class="comment"><span data-lang="ja">実際に刻まれた略号形 (TEI <abbr>)。</span><span data-lang="en">実際に刻まれた略号形 (TEI <abbr>)。</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
+  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/oa#Annotation" rel="external" target="_blank">oa:Annotation</a></dd>
   <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://www.tei-c.org/ns/1.0#abbr" rel="external" target="_blank">http://www.tei-c.org/ns/1.0#abbr</a></dd>
 </dl>
 </article>
@@ -802,7 +702,7 @@ EDH 由来なら "HD000001"、パピルスなら Trismegistos ID など)。
 </header>
 <p class="comment"><span data-lang="ja">原文の読み (sic) と編者の訂正 (corr) の対 (TEI <choice>)。本文には corr を採り、元の読みを hmktei:sic に記録する。</span><span data-lang="en">原文の読み (sic) と編者の訂正 (corr) の対 (TEI <choice>)。本文には corr を採り、元の読みを hmktei:sic に記録する。</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
+  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/oa#Annotation" rel="external" target="_blank">oa:Annotation</a></dd>
   <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://www.tei-c.org/ns/1.0#choice" rel="external" target="_blank">http://www.tei-c.org/ns/1.0#choice</a></dd>
 </dl>
 </article>
@@ -815,8 +715,21 @@ EDH 由来なら "HD000001"、パピルスなら Trismegistos ID など)。
 </header>
 <p class="comment"><span data-lang="ja">書簡の結尾挨拶ブロック (TEI <closer>)。</span><span data-lang="en">書簡の結尾挨拶ブロック (TEI <closer>)。</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
+  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/oa#Annotation" rel="external" target="_blank">oa:Annotation</a></dd>
   <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://www.tei-c.org/ns/1.0#closer" rel="external" target="_blank">http://www.tei-c.org/ns/1.0#closer</a></dd>
+</dl>
+</article>
+<article class="entity class" id="hmktei-ColumnBeginning" style="border-left-color:#60a5fa">
+<header>
+  <span class="kind-badge" style="background:#60a5fa"><span data-lang="ja">クラス</span><span data-lang="en">Class</span></span>
+  <h4><code>hmktei:ColumnBeginning</code></h4>
+  <p class="label"><span data-lang="ja">欄の開始</span><span data-lang="en">Column Beginning</span></p>
+  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:physical:tei:ColumnBeginning</code></p>
+</header>
+<p class="comment"><span data-lang="ja">碑文の別の欄・面・部分の始まりを示す構造マーカー (TEI <cb>。EDCS の「//」に当たる)。テキストスパンではなく開始位置を表し、hmktei:n に番号を持つ。</span><span data-lang="en">碑文の別の欄・面・部分の始まりを示す構造マーカー (TEI <cb>。EDCS の「//」に当たる)。テキストスパンではなく開始位置を表し、hmktei:n に番号を持つ。</span></p>
+<dl class="meta">
+  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/oa#Annotation" rel="external" target="_blank">oa:Annotation</a></dd>
+  <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://www.tei-c.org/ns/1.0#cb" rel="external" target="_blank">http://www.tei-c.org/ns/1.0#cb</a></dd>
 </dl>
 </article>
 <article class="entity class" id="hmktei-Del" style="border-left-color:#60a5fa">
@@ -828,7 +741,7 @@ EDH 由来なら "HD000001"、パピルスなら Trismegistos ID など)。
 </header>
 <p class="comment"><span data-lang="ja">古代に削除された文字 (TEI <del>)。</span><span data-lang="en">古代に削除された文字 (TEI <del>)。</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
+  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/oa#Annotation" rel="external" target="_blank">oa:Annotation</a></dd>
   <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://www.tei-c.org/ns/1.0#del" rel="external" target="_blank">http://www.tei-c.org/ns/1.0#del</a></dd>
 </dl>
 </article>
@@ -841,7 +754,7 @@ EDH 由来なら "HD000001"、パピルスなら Trismegistos ID など)。
 </header>
 <p class="comment"><span data-lang="ja">略号を展開する際に編者が補った文字 (TEI <ex>)。</span><span data-lang="en">略号を展開する際に編者が補った文字 (TEI <ex>)。</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
+  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/oa#Annotation" rel="external" target="_blank">oa:Annotation</a></dd>
   <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://www.tei-c.org/ns/1.0#ex" rel="external" target="_blank">http://www.tei-c.org/ns/1.0#ex</a></dd>
 </dl>
 </article>
@@ -854,7 +767,7 @@ EDH 由来なら "HD000001"、パピルスなら Trismegistos ID など)。
 </header>
 <p class="comment"><span data-lang="ja">略号とその展開の全体 (TEI <expan>)。内側に略号形 (abbr) と補われた文字 (ex) を含む。</span><span data-lang="en">略号とその展開の全体 (TEI <expan>)。内側に略号形 (abbr) と補われた文字 (ex) を含む。</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
+  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/oa#Annotation" rel="external" target="_blank">oa:Annotation</a></dd>
   <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://www.tei-c.org/ns/1.0#expan" rel="external" target="_blank">http://www.tei-c.org/ns/1.0#expan</a></dd>
 </dl>
 </article>
@@ -867,7 +780,7 @@ EDH 由来なら "HD000001"、パピルスなら Trismegistos ID など)。
 </header>
 <p class="comment"><span data-lang="ja">判読不能または失われた箇所 (TEI <gap>)。hmktei:reason / extent / quantity / unit を持ちうる。</span><span data-lang="en">判読不能または失われた箇所 (TEI <gap>)。hmktei:reason / extent / quantity / unit を持ちうる。</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
+  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/oa#Annotation" rel="external" target="_blank">oa:Annotation</a></dd>
   <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://www.tei-c.org/ns/1.0#gap" rel="external" target="_blank">http://www.tei-c.org/ns/1.0#gap</a></dd>
 </dl>
 </article>
@@ -880,7 +793,7 @@ EDH 由来なら "HD000001"、パピルスなら Trismegistos ID など)。
 </header>
 <p class="comment"><span data-lang="ja">行の開始を示す構造マーカー (TEI <lb>)。テキストスパンではなく行頭位置を表し、hmktei:n に行番号を持つ。</span><span data-lang="en">行の開始を示す構造マーカー (TEI <lb>)。テキストスパンではなく行頭位置を表し、hmktei:n に行番号を持つ。</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
+  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/oa#Annotation" rel="external" target="_blank">oa:Annotation</a></dd>
   <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://www.tei-c.org/ns/1.0#lb" rel="external" target="_blank">http://www.tei-c.org/ns/1.0#lb</a></dd>
 </dl>
 </article>
@@ -893,7 +806,7 @@ EDH 由来なら "HD000001"、パピルスなら Trismegistos ID など)。
 </header>
 <p class="comment"><span data-lang="ja">書簡の冒頭挨拶ブロック (TEI <opener>)。</span><span data-lang="en">書簡の冒頭挨拶ブロック (TEI <opener>)。</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
+  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/oa#Annotation" rel="external" target="_blank">oa:Annotation</a></dd>
   <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://www.tei-c.org/ns/1.0#opener" rel="external" target="_blank">http://www.tei-c.org/ns/1.0#opener</a></dd>
 </dl>
 </article>
@@ -906,7 +819,7 @@ EDH 由来なら "HD000001"、パピルスなら Trismegistos ID など)。
 </header>
 <p class="comment"><span data-lang="ja">任意の意味的・構造的テキスト区分 (TEI <seg>)。主に書簡で用いる。</span><span data-lang="en">任意の意味的・構造的テキスト区分 (TEI <seg>)。主に書簡で用いる。</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
+  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/oa#Annotation" rel="external" target="_blank">oa:Annotation</a></dd>
   <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://www.tei-c.org/ns/1.0#seg" rel="external" target="_blank">http://www.tei-c.org/ns/1.0#seg</a></dd>
 </dl>
 </article>
@@ -919,7 +832,7 @@ EDH 由来なら "HD000001"、パピルスなら Trismegistos ID など)。
 </header>
 <p class="comment"><span data-lang="ja">原文で失われ編者が補った文字 (TEI <supplied>)。hmktei:reason に補完理由を持つ。</span><span data-lang="en">原文で失われ編者が補った文字 (TEI <supplied>)。hmktei:reason に補完理由を持つ。</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
+  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/oa#Annotation" rel="external" target="_blank">oa:Annotation</a></dd>
   <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://www.tei-c.org/ns/1.0#supplied" rel="external" target="_blank">http://www.tei-c.org/ns/1.0#supplied</a></dd>
 </dl>
 </article>
@@ -932,7 +845,7 @@ EDH 由来なら "HD000001"、パピルスなら Trismegistos ID など)。
 </header>
 <p class="comment"><span data-lang="ja">刻まれているが削除すべき余分な文字 (TEI <surplus>)。</span><span data-lang="en">刻まれているが削除すべき余分な文字 (TEI <surplus>)。</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
+  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/oa#Annotation" rel="external" target="_blank">oa:Annotation</a></dd>
   <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://www.tei-c.org/ns/1.0#surplus" rel="external" target="_blank">http://www.tei-c.org/ns/1.0#surplus</a></dd>
 </dl>
 </article>
@@ -973,7 +886,7 @@ seg / opener / closer。対応する下位クラスは同名 (先頭大文字) �
 line, expan / abbr / ex, supplied, gap, choice, surplus, del,
 seg / opener / closer。対応する下位クラスは同名 (先頭大文字) の hmktei: クラス。</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkp-Annotation">hmkp:Annotation</a></dd>
+  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="http://www.w3.org/ns/oa#Annotation" rel="external" target="_blank">oa:Annotation</a></dd>
   <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
   <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://www.tei-c.org/ns/1.0" rel="external" target="_blank">http://www.tei-c.org/ns/1.0</a></dd>
 </dl>
@@ -1065,7 +978,7 @@ seg / opener / closer。対応する下位クラスは同名 (先頭大文字) �
 <p class="comment"><span data-lang="ja">史料中における人物・場所・組織などへの個別の言及。
 史料横断的で普遍的な実体そのもの (hmke:Entity) ではなく、あくまでその史料における一回的な言及として記述される。
 史料上での表記や、史料内での役割 (hmki:hasRole) など、史料固有の情報を保持する。
-史料物理層の Character 範囲を hmki:hasRange によって参照することでテキスト上の位置を指定する。</span><span data-lang="en">An individual mention of a person, place, organisation, and so on in a source. Not the cross-source universal entity itself (hmke:Entity) but a single, source-bound mention. Records the surface form in the source and the role the mention plays within the source (hmki:hasRole).</span></p>
+テキスト上の位置は、その範囲を対象とし、この EntityReference を oa:hasBody とする oa:Annotation で示す。</span><span data-lang="en">An individual mention of a person, place, organisation, and so on in a source. Not the cross-source universal entity itself (hmke:Entity) but a single, source-bound mention. Records the surface form in the source and the role the mention plays within the source (hmki:hasRole).</span></p>
 <dl class="meta">
 </dl>
 </article>
@@ -1080,17 +993,18 @@ seg / opener / closer。対応する下位クラスは同名 (先頭大文字) �
 論文中では MicroKnowledge とも呼ばれる。「出来事」に限定されず、エンティティに付随する
 継続的な状態・属性やエンティティ間の継続的な関係性も含む。
 Statement 同士は時系列・因果などの意味的関係性によって再帰的に接続されうる。
-史料中の Character を hmki:mentions によって直接指し、その根拠を保持する。
+テキスト上の根拠は、その範囲を対象とし、この Statement を oa:hasBody とする oa:Annotation で示す。
+複数箇所にまたがるイベント言及は、複数のアノテーション (または複数の対象を持つアノテーション) で表す。
 InterpretationUpdateAct によって更新された Statement は新しい URI を持つ別インスタンスとして生成され、
 prov:wasRevisionOf によって前バージョンの Statement を参照する。
-現在の最新版は、他のいかなる Statement からも prov:wasRevisionOf で参照されていないインスタンスである。</span><span data-lang="en">The basic unit of an event (occurrence, state, or relation) mentioned in a source. Called MicroKnowledge in the accompanying papers. Not restricted to "events": it also covers continuous states and attributes of entities, and continuous relations between entities. A Statement holds its textual evidence by mentioning Characters directly, and takes EntityReferences as its constituents.</span></p>
+現在の最新版は、他のいかなる Statement からも prov:wasRevisionOf で参照されていないインスタンスである。</span><span data-lang="en">The basic unit of an event (occurrence, state, or relation) mentioned in a source. Called MicroKnowledge in the accompanying papers. Not restricted to "events": it also covers continuous states and attributes of entities, and continuous relations between entities. Its textual evidence is given by an oa:Annotation that targets the text range and has the Statement as oa:hasBody; it takes EntityReferences as its constituents.</span></p>
 <dl class="meta">
   <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/prov#Entity" rel="external" target="_blank">prov:Entity</a></dd>
 </dl>
 </article>
 </details>
 <details class="section-group" id="hmki-object-properties">
-  <summary><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Properties</span> <span class="count">(12)</span></summary>
+  <summary><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Properties</span> <span class="count">(9)</span></summary>
 <article class="entity objectproperty" id="hmki-causedBy" style="border-left-color:#f59e0b">
 <header>
   <span class="kind-badge" style="background:#f59e0b"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
@@ -1103,37 +1017,6 @@ prov:wasRevisionOf によって前バージョンの Statement を参照する�
   <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmki-Statement">hmki:Statement</a></dd>
   <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmki-Statement">hmki:Statement</a></dd>
   <dt><span data-lang="ja">上位プロパティ</span><span data-lang="en">Super-property</span></dt><dd><a href="#hmki-relatedTo">hmki:relatedTo</a></dd>
-</dl>
-</article>
-<article class="entity objectproperty" id="hmki-endChar" style="border-left-color:#f59e0b">
-<header>
-  <span class="kind-badge" style="background:#f59e0b"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
-  <span class="kind-badge functional">functional</span>
-  <h4><code>hmki:endChar</code></h4>
-  <p class="label"><span data-lang="ja">終了文字</span><span data-lang="en">end character</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:intrinsic:endChar</code></p>
-</header>
-<p class="comment"><span data-lang="ja">EntityReference が指す範囲の末尾 Character。hmki:hasRange のサブプロパティ。</span><span data-lang="en">The last Character of the range that the EntityReference points to. Sub-property of hmki:hasRange.</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmki-EntityReference">hmki:EntityReference</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkp-Character">hmkp:Character</a></dd>
-  <dt><span data-lang="ja">上位プロパティ</span><span data-lang="en">Super-property</span></dt><dd><a href="#hmki-hasRange">hmki:hasRange</a></dd>
-</dl>
-</article>
-<article class="entity objectproperty" id="hmki-hasRange" style="border-left-color:#f59e0b">
-<header>
-  <span class="kind-badge" style="background:#f59e0b"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
-  <h4><code>hmki:hasRange</code></h4>
-  <p class="label"><span data-lang="ja">Character 範囲を指す</span><span data-lang="en">has range (character)</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:intrinsic:hasRange</code></p>
-</header>
-<p class="comment"><span data-lang="ja">EntityReference が指し示す史料上の Character 範囲。
-これによりエンティティ言及は Character レベルの根拠を持つ。
-より詳細な範囲 (先頭・末尾) はサブプロパティ hmki:startChar / hmki:endChar で表現しうる。</span><span data-lang="en">The Character range in the source that this EntityReference points to, giving each entity mention a Character-level textual foothold. Finer-grained boundaries (start / end) are provided by the sub-properties hmki:startChar / hmki:endChar.</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmki-EntityReference">hmki:EntityReference</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkp-Character">hmkp:Character</a></dd>
-  <dt><span data-lang="ja">下位プロパティ</span><span data-lang="en">Sub-property(ies)</span></dt><dd><a href="#hmki-startChar">hmki:startChar</a>, <a href="#hmki-endChar">hmki:endChar</a></dd>
 </dl>
 </article>
 <article class="entity objectproperty" id="hmki-hasRole" style="border-left-color:#f59e0b">
@@ -1150,19 +1033,22 @@ FPO における fpo:hasRole と対応する。</span><span data-lang="en">The r
   <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><span class='none'>—</span></dd>
 </dl>
 </article>
-<article class="entity objectproperty" id="hmki-mentions" style="border-left-color:#f59e0b">
+<article class="entity objectproperty" id="hmki-mentionedBefore" style="border-left-color:#f59e0b">
 <header>
   <span class="kind-badge" style="background:#f59e0b"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
-  <h4><code>hmki:mentions</code></h4>
-  <p class="label"><span data-lang="ja">言及する (Statement → Character)</span><span data-lang="en">mentions (statement → character)</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:intrinsic:mentions</code></p>
+  <span class="kind-badge functional">transitive</span>
+  <h4><code>hmki:mentionedBefore</code></h4>
+  <p class="label"><span data-lang="ja">先に言及される</span><span data-lang="en">mentioned before</span></p>
+  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:intrinsic:mentionedBefore</code></p>
 </header>
-<p class="comment"><span data-lang="ja">Statement が指し示す史料上の Character (テキスト範囲)。
-Statement は複数の Character を同時に mentions することによって、
-テキスト上の複数箇所にまたがるイベント言及を表現できる。</span><span data-lang="en">The Characters (text range) in the source that this Statement points to. A Statement can mention multiple Characters at once, allowing event mentions that span several non-contiguous locations in the text.</span></p>
+<p class="comment"><span data-lang="ja">同一テキスト内で、この Statement が他の Statement より前に言及されることを示す。
+直前に限らない。時系列上の先後 (hmki:precedes) とは独立であり、言及順が出来事の順序と一致するとは限らない。
+Statement がアノテーションによってテキストの範囲に結ばれている場合は、範囲の位置 (oa:start) から導かれる順序が優先し、
+本プロパティはテキスト上の根拠を欠く場合に言及順を直接記述するために用いる。</span><span data-lang="en">Indicates that this Statement is mentioned before another Statement within the same text (not necessarily immediately before). Independent of chronological ordering (hmki:precedes): the order of mention need not match the order of events. When Statements are linked to text ranges by annotations, the order derived from the range positions (oa:start) takes precedence; this property is used to record the order of mention directly when textual evidence is lacking.</span></p>
 <dl class="meta">
   <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmki-Statement">hmki:Statement</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkp-Character">hmkp:Character</a></dd>
+  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmki-Statement">hmki:Statement</a></dd>
+  <dt><span data-lang="ja">上位プロパティ</span><span data-lang="en">Super-property</span></dt><dd><a href="#hmki-relatedTo">hmki:relatedTo</a></dd>
 </dl>
 </article>
 <article class="entity objectproperty" id="hmki-precedes" style="border-left-color:#f59e0b">
@@ -1231,22 +1117,7 @@ Statement は複数の Character を同時に mentions することによって�
 <dl class="meta">
   <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmki-Statement">hmki:Statement</a></dd>
   <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmki-Statement">hmki:Statement</a></dd>
-  <dt><span data-lang="ja">下位プロパティ</span><span data-lang="en">Sub-property(ies)</span></dt><dd><a href="#hmki-precedes">hmki:precedes</a>, <a href="#hmki-causedBy">hmki:causedBy</a></dd>
-</dl>
-</article>
-<article class="entity objectproperty" id="hmki-startChar" style="border-left-color:#f59e0b">
-<header>
-  <span class="kind-badge" style="background:#f59e0b"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
-  <span class="kind-badge functional">functional</span>
-  <h4><code>hmki:startChar</code></h4>
-  <p class="label"><span data-lang="ja">開始文字</span><span data-lang="en">start character</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:intrinsic:startChar</code></p>
-</header>
-<p class="comment"><span data-lang="ja">EntityReference が指す範囲の先頭 Character。hmki:hasRange のサブプロパティ。</span><span data-lang="en">The first Character of the range that the EntityReference points to. Sub-property of hmki:hasRange.</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmki-EntityReference">hmki:EntityReference</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkp-Character">hmkp:Character</a></dd>
-  <dt><span data-lang="ja">上位プロパティ</span><span data-lang="en">Super-property</span></dt><dd><a href="#hmki-hasRange">hmki:hasRange</a></dd>
+  <dt><span data-lang="ja">下位プロパティ</span><span data-lang="en">Sub-property(ies)</span></dt><dd><a href="#hmki-precedes">hmki:precedes</a>, <a href="#hmki-causedBy">hmki:causedBy</a>, <a href="#hmki-mentionedBefore">hmki:mentionedBefore</a></dd>
 </dl>
 </article>
 <article class="entity objectproperty" id="hmki-statementType" style="border-left-color:#f59e0b">
@@ -1835,43 +1706,34 @@ hmke:hasRole によって Role リソースを併せて参照する。</span><sp
 <h2 id="hmkia" style="border-bottom-color:#8b5cf6"><span data-lang="ja">解釈行為層</span><span data-lang="en">Interpretation Act Layer</span> — <code>hmkia:</code></h2>
 <div class="layer-intro" style="border-left-color:#8b5cf6"><span data-lang="ja">三層すべてのデータ生成に介在する研究者の「解釈」を独立したリソースとして実体化する層。Annotation・Statement・EntityInContext などは generatedBy によって必ず InterpretationAct を参照する。InterpretationAct 同士は supports / critiques / revises などで再帰的に接続される。基本モデルは HiCO を踏襲する。</span><span data-lang="en">Layer that materialises the researcher&#x27;s interpretation—present in the data generation of all three layers—as an independent resource. Annotation, Statement, EntityInContext, and others always reference an InterpretationAct via generatedBy. Interpretation Acts are recursively linked to each other with supports / critiques / revises. The base model follows HiCO.</span></div>
 <details class="section-group" id="hmkia-classes">
-  <summary><span data-lang="ja">クラス</span><span data-lang="en">Classes</span> <span class="count">(7)</span></summary>
-<article class="entity class" id="hmkia-Agent" style="border-left-color:#8b5cf6">
+  <summary><span data-lang="ja">クラス</span><span data-lang="en">Classes</span> <span class="count">(6)</span></summary>
+<article class="entity class" id="hmkia-AssessmentAct" style="border-left-color:#8b5cf6">
 <header>
   <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">クラス</span><span data-lang="en">Class</span></span>
-  <h4><code>hmkia:Agent</code></h4>
-  <p class="label"><span data-lang="ja">解釈主体</span><span data-lang="en">Agent</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:Agent</code></p>
+  <h4><code>hmkia:AssessmentAct</code></h4>
+  <p class="label"><span data-lang="ja">評価行為</span><span data-lang="en">Assessment Act</span></p>
+  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:AssessmentAct</code></p>
 </header>
-<p class="comment"><span data-lang="ja">解釈行為を実施した主体 (研究者・研究チーム・機械学習モデルなど)。</span><span data-lang="en">The agent that carried out the interpretation act (a researcher, research team, machine-learning model, etc.).</span></p>
+<p class="comment"><span data-lang="ja">既存の知識リソース (Statement, EntityReference, Inscription など) の妥当性を評価する解釈行為。
+LLM による判定 (種別 llm_judge) と人による確認 (種別 human_review) を含む。種別は hico:hasInterpretationType で記述する。
+評価対象は hmkia:assesses で参照する。評価そのものはリソースを生成も更新もしない点で
+InterpretationCreationAct / InterpretationUpdateAct と区別される。人による値の修正は
+InterpretationUpdateAct として記録し、評価行為には含めない。W3C EARL の earl:Assertion に対応する。</span><span data-lang="en">An interpretation act that assesses the validity of existing knowledge resources (Statements, EntityReferences, Inscriptions, and so on). Covers judgement by an LLM (type llm_judge) and checking by a person (type human_review); the type is given with hico:hasInterpretationType. The assessed resource is referenced with hmkia:assesses. It is distinguished from InterpretationCreationAct / InterpretationUpdateAct in that it neither creates nor updates resources; a human correction of a value is recorded as an InterpretationUpdateAct, not as an assessment. Corresponds to W3C EARL earl:Assertion.</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/prov#Agent" rel="external" target="_blank">prov:Agent</a></dd>
-  <dt><span data-lang="ja">下位クラス</span><span data-lang="en">Sub-class(es)</span></dt><dd><a href="#hmkia-HumanAgent">hmkia:HumanAgent</a>, <a href="#hmkia-SoftwareAgent">hmkia:SoftwareAgent</a></dd>
-  <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://xmlns.com/foaf/0.1/Agent" rel="external" target="_blank">foaf:Agent</a></dd>
+  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
+  <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://www.w3.org/ns/earl#Assertion" rel="external" target="_blank">http://www.w3.org/ns/earl#Assertion</a></dd>
 </dl>
 </article>
-<article class="entity class" id="hmkia-AgentRole" style="border-left-color:#8b5cf6">
+<article class="entity class" id="hmkia-AssessmentStatus" style="border-left-color:#8b5cf6">
 <header>
   <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">クラス</span><span data-lang="en">Class</span></span>
-  <h4><code>hmkia:AgentRole</code></h4>
-  <p class="label"><span data-lang="ja">主体役割</span><span data-lang="en">Agent Role</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:AgentRole</code></p>
+  <h4><code>hmkia:AssessmentStatus</code></h4>
+  <p class="label"><span data-lang="ja">評価状態</span><span data-lang="en">Assessment Status</span></p>
+  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:AssessmentStatus</code></p>
 </header>
-<p class="comment"><span data-lang="ja">解釈行為における主体の役割。prov:Role のサブクラス。</span><span data-lang="en">解釈行為における主体の役割。prov:Role のサブクラス。</span></p>
+<p class="comment"><span data-lang="ja">リソースの現在の値がどこまで評価されているかを示す段階。評価行為の記録から計算される派生値であり、
+値が評価後に変わると下の段階に戻る。上位から human_corrected > human_reviewed > llm_judged > unassessed。</span><span data-lang="en">The level to which the current value of a resource has been assessed. A derived value computed from the record of assessment acts; when a value changes after assessment it falls back to a lower level. From highest: human_corrected > human_reviewed > llm_judged > unassessed.</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://www.w3.org/ns/prov#Role" rel="external" target="_blank">prov:Role</a></dd>
-</dl>
-</article>
-<article class="entity class" id="hmkia-HumanAgent" style="border-left-color:#8b5cf6">
-<header>
-  <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">クラス</span><span data-lang="en">Class</span></span>
-  <h4><code>hmkia:HumanAgent</code></h4>
-  <p class="label"><span data-lang="ja">人間主体</span><span data-lang="en">Human Agent</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:HumanAgent</code></p>
-</header>
-<p class="comment"><span data-lang="ja">解釈行為に関与した人間の研究者または研究チーム。学術的責任を担う主体。</span><span data-lang="en">解釈行為に関与した人間の研究者または研究チーム。学術的責任を担う主体。</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="#hmkia-Agent">hmkia:Agent</a>, <a href="http://www.w3.org/ns/prov#Person" rel="external" target="_blank">prov:Person</a></dd>
 </dl>
 </article>
 <article class="entity class" id="hmkia-InterpretationAct" style="border-left-color:#8b5cf6">
@@ -1883,13 +1745,16 @@ hmke:hasRole によって Role リソースを併せて参照する。</span><sp
 </header>
 <p class="comment"><span data-lang="ja">歴史研究者による解釈行為そのものを実体化したリソース。
 Annotation・Statement・EntityInContext などの知識リソースは、必ずいずれかの InterpretationAct
-から生成される。InterpretationAct 自体は生成主体 (Agent)・生成日時 (Date) を保持し、
-他の InterpretationAct と支持・批判・修正などの関係で接続されうる。HiCO における hico:InterpretationAct を継承する。
+から生成され、prov:wasGeneratedBy によってそれを参照する。HiCO における hico:InterpretationAct を継承する。
+解釈行為の記述には既存の語彙を用いる。実施主体は prov:wasAssociatedWith (主体の役割は prov:qualifiedAssociation)、
+実行の時刻は prov:startedAtTime、解釈の種別と基準は hico:hasInterpretationType / hico:hasInterpretationCriterion、
+依拠した資料は prov:used、他の解釈行為の支持・批判は cito:agreesWith / cito:disagreesWith で記述する。
+PROV の生成の一意性に従い、一つのリソース (版・値) を生成する解釈行為は一つとする。
 サブクラスとして InterpretationCreationAct (知識リソースの初回生成) と
-InterpretationUpdateAct (既存リソースの更新) を持つ。</span><span data-lang="en">A resource that materialises the interpretation act performed by a historical researcher. Knowledge resources such as Annotation, Statement, and EntityInContext are always generated from some InterpretationAct. Interpretation acts are recursively linked to one another (supports, critiques, revises, etc.), enabling scholarly dialogue and reasoning to be captured as a graph.</span></p>
+InterpretationUpdateAct (既存リソースの更新) を持つ。</span><span data-lang="en">A resource that materialises the interpretation act performed by a historical researcher. Knowledge resources such as Annotation, Statement, and EntityInContext are always generated from some InterpretationAct and refer to it with prov:wasGeneratedBy. Interpretation acts are described with existing vocabularies: the agent with prov:wasAssociatedWith (its role with prov:qualifiedAssociation), the time with prov:startedAtTime, the type and criterion with hico:hasInterpretationType / hico:hasInterpretationCriterion, the materials relied on with prov:used, and support or critique of other acts with cito:agreesWith / cito:disagreesWith. Following the PROV uniqueness of generation, each resource (version or value) is generated by exactly one interpretation act.</span></p>
 <dl class="meta">
   <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="http://purl.org/emmedi/hico/InterpretationAct" rel="external" target="_blank">hico:InterpretationAct</a>, <a href="http://www.w3.org/ns/prov#Activity" rel="external" target="_blank">prov:Activity</a></dd>
-  <dt><span data-lang="ja">下位クラス</span><span data-lang="en">Sub-class(es)</span></dt><dd><a href="#hmkia-InterpretationCreationAct">hmkia:InterpretationCreationAct</a>, <a href="#hmkia-InterpretationUpdateAct">hmkia:InterpretationUpdateAct</a></dd>
+  <dt><span data-lang="ja">下位クラス</span><span data-lang="en">Sub-class(es)</span></dt><dd><a href="#hmkia-InterpretationCreationAct">hmkia:InterpretationCreationAct</a>, <a href="#hmkia-InterpretationUpdateAct">hmkia:InterpretationUpdateAct</a>, <a href="#hmkia-AssessmentAct">hmkia:AssessmentAct</a></dd>
 </dl>
 </article>
 <article class="entity class" id="hmkia-InterpretationCreationAct" style="border-left-color:#8b5cf6">
@@ -1900,8 +1765,8 @@ InterpretationUpdateAct (既存リソースの更新) を持つ。</span><span d
   <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:InterpretationCreationAct</code></p>
 </header>
 <p class="comment"><span data-lang="ja">知識リソース (Statement, EntityReference など) を初めて生成する解釈行為。
-生成されたリソースは hmkia:generatedBy によってこの行為を参照する。</span><span data-lang="en">知識リソース (Statement, EntityReference など) を初めて生成する解釈行為。
-生成されたリソースは hmkia:generatedBy によってこの行為を参照する。</span></p>
+生成されたリソースは prov:wasGeneratedBy によってこの行為を参照する。</span><span data-lang="en">知識リソース (Statement, EntityReference など) を初めて生成する解釈行為。
+生成されたリソースは prov:wasGeneratedBy によってこの行為を参照する。</span></p>
 <dl class="meta">
   <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
 </dl>
@@ -1914,119 +1779,84 @@ InterpretationUpdateAct (既存リソースの更新) を持つ。</span><span d
   <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:InterpretationUpdateAct</code></p>
 </header>
 <p class="comment"><span data-lang="ja">既存の知識リソース (Statement など) を更新する解釈行為。
-UpdateAct が生成したリソースは新しい URI を持つ別インスタンスとして生成され、
-prov:wasRevisionOf によって前バージョンのリソースを参照する。
+更新の記録には二つの方式がある。版ごとに URI を与えるリソース (Statement など) では、
+UpdateAct が新しい URI の版を生成し (prov:wasGeneratedBy)、その版は prov:wasRevisionOf によって
+直前の版を参照する。URI を固定するリソース (EntityReference・EntityInContext など) では、
+置き換えられた値を prov:specializationOf で元のリソースに結ばれた prov:Entity として履歴に残し、
+その値を無効にした UpdateAct を prov:wasInvalidatedBy で示す。元のリソースは、
+自身を更新した UpdateAct を prov:wasInfluencedBy で参照する。
 UpdateAct 自身は hmkia:revises によって先行する InterpretationAct
 (CreationAct または UpdateAct) を参照する。</span><span data-lang="en">既存の知識リソース (Statement など) を更新する解釈行為。
-UpdateAct が生成したリソースは新しい URI を持つ別インスタンスとして生成され、
-prov:wasRevisionOf によって前バージョンのリソースを参照する。
+更新の記録には二つの方式がある。版ごとに URI を与えるリソース (Statement など) では、
+UpdateAct が新しい URI の版を生成し (prov:wasGeneratedBy)、その版は prov:wasRevisionOf によって
+直前の版を参照する。URI を固定するリソース (EntityReference・EntityInContext など) では、
+置き換えられた値を prov:specializationOf で元のリソースに結ばれた prov:Entity として履歴に残し、
+その値を無効にした UpdateAct を prov:wasInvalidatedBy で示す。元のリソースは、
+自身を更新した UpdateAct を prov:wasInfluencedBy で参照する。
 UpdateAct 自身は hmkia:revises によって先行する InterpretationAct
 (CreationAct または UpdateAct) を参照する。</span></p>
 <dl class="meta">
   <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
 </dl>
 </article>
-<article class="entity class" id="hmkia-SoftwareAgent" style="border-left-color:#8b5cf6">
+<article class="entity class" id="hmkia-JudgeOutcome" style="border-left-color:#8b5cf6">
 <header>
   <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">クラス</span><span data-lang="en">Class</span></span>
-  <h4><code>hmkia:SoftwareAgent</code></h4>
-  <p class="label"><span data-lang="ja">ソフトウェア主体</span><span data-lang="en">Software Agent</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:SoftwareAgent</code></p>
+  <h4><code>hmkia:JudgeOutcome</code></h4>
+  <p class="label"><span data-lang="ja">判定結果</span><span data-lang="en">Judge Outcome</span></p>
+  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:JudgeOutcome</code></p>
 </header>
-<p class="comment"><span data-lang="ja">解釈行為を計算的に実行したソフトウェア (LLM・スクリプトなど)。</span><span data-lang="en">解釈行為を計算的に実行したソフトウェア (LLM・スクリプトなど)。</span></p>
+<p class="comment"><span data-lang="ja">LLM judge がリソースの現在の値について下した判定の区分。judge は問題だけを報告するため、
+outcome_no_finding は「正しいと確認した」ではなく「どの judge も問題を報告しなかった」を意味する。
+複数の項目からなるリソースでは、含まれる項目のうち最も重い区分を示す。重い順に
+major_incorrect > major_mixed > major_omission > major_uncertain > major_single > minor > no_finding。
+major_* (single を除く) は 2 つ以上の judge が重大 (major) とした場合で、その判定の種類で分ける。</span><span data-lang="en">The class of verdict that the LLM judges gave on the current value of a resource. Judges report problems only, so outcome_no_finding means "no judge reported a problem", not "confirmed correct". For a resource made of several fields, the most severe class among them. From most severe: major_incorrect > major_mixed > major_omission > major_uncertain > major_single > minor > no_finding. The major_* classes (except single) are cases where two or more judges called the field major, split by the kind of verdict.</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">上位クラス</span><span data-lang="en">Super-class</span></dt><dd><a href="#hmkia-Agent">hmkia:Agent</a>, <a href="http://www.w3.org/ns/prov#SoftwareAgent" rel="external" target="_blank">prov:SoftwareAgent</a></dd>
 </dl>
 </article>
 </details>
 <details class="section-group" id="hmkia-object-properties">
-  <summary><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Properties</span> <span class="count">(8)</span></summary>
-<article class="entity objectproperty" id="hmkia-associatedWith" style="border-left-color:#8b5cf6">
+  <summary><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Properties</span> <span class="count">(5)</span></summary>
+<article class="entity objectproperty" id="hmkia-assesses" style="border-left-color:#8b5cf6">
 <header>
   <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
-  <h4><code>hmkia:associatedWith</code></h4>
-  <p class="label"><span data-lang="ja">実施主体</span><span data-lang="en">associated with (agent)</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:associatedWith</code></p>
+  <h4><code>hmkia:assesses</code></h4>
+  <p class="label"><span data-lang="ja">評価対象</span><span data-lang="en">assesses</span></p>
+  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:assesses</code></p>
 </header>
-<p class="comment"><span data-lang="ja">この解釈行為を実施した主体 (Agent)。PROV-O の prov:wasAssociatedWith と対応する。</span><span data-lang="en">The agent (Agent) that performed this interpretation act. Corresponds to prov:wasAssociatedWith in PROV-O.</span></p>
+<p class="comment"><span data-lang="ja">この評価行為が評価したリソース。earl:subject に対応する。</span><span data-lang="en">The resource assessed by this assessment act. Corresponds to earl:subject.</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkia-Agent">hmkia:Agent</a></dd>
-  <dt><span data-lang="ja">上位プロパティ</span><span data-lang="en">Super-property</span></dt><dd><a href="http://www.w3.org/ns/prov#wasAssociatedWith" rel="external" target="_blank">prov:wasAssociatedWith</a></dd>
-</dl>
-</article>
-<article class="entity objectproperty" id="hmkia-basedOn" style="border-left-color:#8b5cf6">
-<header>
-  <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
-  <h4><code>hmkia:basedOn</code></h4>
-  <p class="label"><span data-lang="ja">依拠した資料</span><span data-lang="en">based on</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:basedOn</code></p>
-</header>
-<p class="comment"><span data-lang="ja">この解釈行為が依拠した資料 (原資料・二次研究文献・翻訳など)。HiCO の hico:isExtractedFrom と対応する。</span><span data-lang="en">The materials this interpretation act relied on (primary sources, secondary literature, translations, and so on). Corresponds to hico:isExtractedFrom in HiCO.</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
+  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkia-AssessmentAct">hmkia:AssessmentAct</a></dd>
   <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><span class='none'>—</span></dd>
-  <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://purl.org/emmedi/hico/isExtractedFrom" rel="external" target="_blank">hico:isExtractedFrom</a></dd>
+  <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://www.w3.org/ns/earl#subject" rel="external" target="_blank">http://www.w3.org/ns/earl#subject</a></dd>
 </dl>
 </article>
-<article class="entity objectproperty" id="hmkia-critiques" style="border-left-color:#8b5cf6">
+<article class="entity objectproperty" id="hmkia-assessmentStatus" style="border-left-color:#8b5cf6">
 <header>
   <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
-  <h4><code>hmkia:critiques</code></h4>
-  <p class="label"><span data-lang="ja">批判する</span><span data-lang="en">critiques</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:critiques</code></p>
+  <h4><code>hmkia:assessmentStatus</code></h4>
+  <p class="label"><span data-lang="ja">評価状態</span><span data-lang="en">assessment status</span></p>
+  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:assessmentStatus</code></p>
 </header>
-<p class="comment"><span data-lang="ja">この解釈行為が他の解釈行為を批判 (異議申し立て) することを示す。CiTO の cito:disagreesWith に対応する。</span><span data-lang="en">Indicates that this interpretation act critiques (raises objections to) another interpretation act. Corresponds to cito:disagreesWith in CiTO.</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
-  <dt><span data-lang="ja">上位プロパティ</span><span data-lang="en">Super-property</span></dt><dd><a href="http://purl.org/spar/cito/disagreesWith" rel="external" target="_blank">cito:disagreesWith</a></dd>
-</dl>
-</article>
-<article class="entity objectproperty" id="hmkia-derivedFrom" style="border-left-color:#8b5cf6">
-<header>
-  <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
-  <h4><code>hmkia:derivedFrom</code></h4>
-  <p class="label"><span data-lang="ja">派生元の解釈行為</span><span data-lang="en">derived from (interpretation)</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:derivedFrom</code></p>
-</header>
-<p class="comment"><span data-lang="ja">この解釈行為が他の解釈行為から派生していることを示す。修正・支持・批判の共通上位関係。</span><span data-lang="en">Indicates that this interpretation act is derived from another interpretation act. Common super-relation for revision, support, and critique.</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
-  <dt><span data-lang="ja">上位プロパティ</span><span data-lang="en">Super-property</span></dt><dd><a href="http://www.w3.org/ns/prov#wasDerivedFrom" rel="external" target="_blank">prov:wasDerivedFrom</a></dd>
-</dl>
-</article>
-<article class="entity objectproperty" id="hmkia-generated" style="border-left-color:#8b5cf6">
-<header>
-  <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
-  <h4><code>hmkia:generated</code></h4>
-  <p class="label"><span data-lang="ja">生成したリソース</span><span data-lang="en">generated</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:generated</code></p>
-</header>
-<p class="comment"><span data-lang="ja">この解釈行為が生成したデータリソース (Annotation, Statement, EntityReference,
-EntityInContext, Entity など)。逆方向は hmkia:generatedBy が担う。</span><span data-lang="en">The data resource that this interpretation act produced (Annotation, Statement, EntityReference, EntityInContext, Entity, and so on). The inverse is hmkia:generatedBy.</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><span class='none'>—</span></dd>
-  <dt><span data-lang="ja">上位プロパティ</span><span data-lang="en">Super-property</span></dt><dd><a href="http://www.w3.org/ns/prov#generated" rel="external" target="_blank">prov:generated</a></dd>
-</dl>
-</article>
-<article class="entity objectproperty" id="hmkia-generatedBy" style="border-left-color:#8b5cf6">
-<header>
-  <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
-  <h4><code>hmkia:generatedBy</code></h4>
-  <p class="label"><span data-lang="ja">解釈行為による生成</span><span data-lang="en">generated by (interpretation act)</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:generatedBy</code></p>
-</header>
-<p class="comment"><span data-lang="ja">データリソース (Annotation, Statement, EntityReference, EntityInContext,
-Entity, Event など) を生成した解釈行為 (hmkia:InterpretationAct)。物理・intrinsic・extrinsic の
-各層に分かれていた層別 generatedBy を、意味的に同一の関係として本プロパティに統一した。
-逆方向は hmkia:generated。domain は限定せず (逆方向と対称) 全層のデータリソースに適用できる。</span><span data-lang="en">The interpretation act (hmkia:InterpretationAct) that generated a data resource (Annotation, Statement, EntityReference, EntityInContext, Entity, Event, and so on). Unifies the per-layer generatedBy properties (previously split across the physical, intrinsic, and extrinsic layers) into a single property, since they express the same relation. The inverse is hmkia:generated; the domain is left open (symmetric with the inverse) so it applies to data resources in any layer.</span></p>
+<p class="comment"><span data-lang="ja">リソースの現在の評価状態。複数の項目からなるリソースでは、含まれる項目のうち最も低い状態を示す。
+評価行為の記録から計算され、データを再生成するたびに作り直される。</span><span data-lang="en">The current assessment status of a resource. For a resource made of several fields, the lowest status among them. Computed from the record of assessment acts and rebuilt each time the data is regenerated.</span></p>
 <dl class="meta">
   <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><span class='none'>—</span></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
-  <dt><span data-lang="ja">上位プロパティ</span><span data-lang="en">Super-property</span></dt><dd><a href="http://www.w3.org/ns/prov#wasGeneratedBy" rel="external" target="_blank">prov:wasGeneratedBy</a></dd>
+  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkia-AssessmentStatus">hmkia:AssessmentStatus</a></dd>
+</dl>
+</article>
+<article class="entity objectproperty" id="hmkia-judgeOutcome" style="border-left-color:#8b5cf6">
+<header>
+  <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
+  <h4><code>hmkia:judgeOutcome</code></h4>
+  <p class="label"><span data-lang="ja">判定結果</span><span data-lang="en">judge outcome</span></p>
+  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:judgeOutcome</code></p>
+</header>
+<p class="comment"><span data-lang="ja">リソースの現在の値に対する最新の LLM judge の判定区分。評価状態 (hmkia:assessmentStatus) とは別に持つ。
+状態は「どこまで確かめたか」、判定結果は「何と言われたか」を示す。AssessmentAct に付く場合は、その判定行為全体で最も重い区分を示す。</span><span data-lang="en">The verdict class of the latest LLM judge run on the current value of a resource, kept apart from the assessment status (hmkia:assessmentStatus): the status says how far the value has been checked, the outcome what the judges said. On an AssessmentAct, the most severe class in that act.</span></p>
+<dl class="meta">
+  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><span class='none'>—</span></dd>
+  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkia-JudgeOutcome">hmkia:JudgeOutcome</a></dd>
 </dl>
 </article>
 <article class="entity objectproperty" id="hmkia-revises" style="border-left-color:#8b5cf6">
@@ -2045,47 +1875,45 @@ InterpretationUpdateAct が InterpretationCreationAct または先行する Inte
   <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
 </dl>
 </article>
-<article class="entity objectproperty" id="hmkia-supports" style="border-left-color:#8b5cf6">
+<article class="entity objectproperty" id="hmkia-staleAssessmentStatus" style="border-left-color:#8b5cf6">
 <header>
   <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Object Property</span></span>
-  <h4><code>hmkia:supports</code></h4>
-  <p class="label"><span data-lang="ja">支持する</span><span data-lang="en">supports</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:supports</code></p>
+  <h4><code>hmkia:staleAssessmentStatus</code></h4>
+  <p class="label"><span data-lang="ja">失効した評価状態</span><span data-lang="en">stale assessment status</span></p>
+  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:staleAssessmentStatus</code></p>
 </header>
-<p class="comment"><span data-lang="ja">この解釈行為が他の解釈行為を支持することを示す。CiTO の cito:supports に対応する。</span><span data-lang="en">Indicates that this interpretation act supports another interpretation act. Corresponds to cito:supports in CiTO.</span></p>
+<p class="comment"><span data-lang="ja">評価後に値が変わったため失効した、最も高い評価状態。現在の hmkia:assessmentStatus より上の段階のみを示す。</span><span data-lang="en">The highest assessment status that lapsed because the value changed after assessment. Only levels above the current hmkia:assessmentStatus are given.</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
-  <dt><span data-lang="ja">上位プロパティ</span><span data-lang="en">Super-property</span></dt><dd><a href="http://purl.org/spar/cito/agreesWith" rel="external" target="_blank">cito:agreesWith</a></dd>
+  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><span class='none'>—</span></dd>
+  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="#hmkia-AssessmentStatus">hmkia:AssessmentStatus</a></dd>
 </dl>
 </article>
 </details>
 <details class="section-group" id="hmkia-datatype-properties">
-  <summary><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Properties</span> <span class="count">(7)</span></summary>
-<article class="entity datatypeproperty" id="hmkia-agentName" style="border-left-color:#8b5cf6">
+  <summary><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Properties</span> <span class="count">(3)</span></summary>
+<article class="entity datatypeproperty" id="hmkia-assessmentCurrent" style="border-left-color:#8b5cf6">
 <header>
   <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Property</span></span>
-  <h4><code>hmkia:agentName</code></h4>
-  <p class="label"><span data-lang="ja">主体名</span><span data-lang="en">agent name</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:agentName</code></p>
+  <h4><code>hmkia:assessmentCurrent</code></h4>
+  <p class="label"><span data-lang="ja">評価の有効性</span><span data-lang="en">assessment current</span></p>
+  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:assessmentCurrent</code></p>
 </header>
-<p class="comment"><span data-lang="ja">Agent の名前 (研究者名・チーム名・モデル名)。</span><span data-lang="en">Name of the Agent (researcher name, team name, or model name).</span></p>
+<p class="comment"><span data-lang="ja">この評価行為が対象の現在の値に対してなお有効か (評価後に値が変わっていれば false)。</span><span data-lang="en">Whether this assessment act still applies to the current value of its subject (false if the value changed after assessment).</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkia-Agent">hmkia:Agent</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><span class='none'>—</span></dd>
-  <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://xmlns.com/foaf/0.1/name" rel="external" target="_blank">foaf:name</a></dd>
+  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkia-AssessmentAct">hmkia:AssessmentAct</a></dd>
+  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="http://www.w3.org/2001/XMLSchema#boolean" rel="external" target="_blank">xsd:boolean</a></dd>
 </dl>
 </article>
-<article class="entity datatypeproperty" id="hmkia-agentType" style="border-left-color:#8b5cf6">
+<article class="entity datatypeproperty" id="hmkia-assessmentOutcome" style="border-left-color:#8b5cf6">
 <header>
   <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Property</span></span>
-  <h4><code>hmkia:agentType</code></h4>
-  <p class="label"><span data-lang="ja">主体種別</span><span data-lang="en">agent type</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:agentType</code></p>
+  <h4><code>hmkia:assessmentOutcome</code></h4>
+  <p class="label"><span data-lang="ja">評価結果</span><span data-lang="en">assessment outcome</span></p>
+  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:assessmentOutcome</code></p>
 </header>
-<p class="comment"><span data-lang="ja">Agent の種別 (person / team / software など)。</span><span data-lang="en">Type of the Agent (person / team / software, etc.).</span></p>
+<p class="comment"><span data-lang="ja">評価行為の結果の区分 (例: LLM judge の合意区分 'agree_all', 'minor_only', 'clean')。</span><span data-lang="en">The outcome class of an assessment act (e.g. the LLM-judge agreement tier 'agree_all', 'minor_only', 'clean').</span></p>
 <dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkia-Agent">hmkia:Agent</a></dd>
+  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkia-AssessmentAct">hmkia:AssessmentAct</a></dd>
   <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
@@ -2100,60 +1928,6 @@ InterpretationUpdateAct が InterpretationCreationAct または先行する Inte
 <dl class="meta">
   <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
   <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><span class='none'>—</span></dd>
-</dl>
-</article>
-<article class="entity datatypeproperty" id="hmkia-hasCriterion" style="border-left-color:#8b5cf6">
-<header>
-  <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Property</span></span>
-  <h4><code>hmkia:hasCriterion</code></h4>
-  <p class="label"><span data-lang="ja">解釈基準</span><span data-lang="en">interpretation criterion</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:hasCriterion</code></p>
-</header>
-<p class="comment"><span data-lang="ja">解釈に用いた基準・方法論の記述 (例: 'paleographic analysis', 'prosopographic comparison')。</span><span data-lang="en">Description of the criterion or methodology applied in the interpretation (e.g. 'paleographic analysis', 'prosopographic comparison').</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
-  <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://purl.org/emmedi/hico/hasInterpretationCriterion" rel="external" target="_blank">hico:hasInterpretationCriterion</a></dd>
-</dl>
-</article>
-<article class="entity datatypeproperty" id="hmkia-hasDate" style="border-left-color:#8b5cf6">
-<header>
-  <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Property</span></span>
-  <h4><code>hmkia:hasDate</code></h4>
-  <p class="label"><span data-lang="ja">解釈日時</span><span data-lang="en">date</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:hasDate</code></p>
-</header>
-<p class="comment"><span data-lang="ja">この解釈行為が実施された日時。ISO 8601 形式を推奨。</span><span data-lang="en">The date and time at which this interpretation act was carried out. ISO 8601 format is recommended.</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="http://www.w3.org/2001/XMLSchema#dateTime" rel="external" target="_blank">xsd:dateTime</a></dd>
-</dl>
-</article>
-<article class="entity datatypeproperty" id="hmkia-hasType" style="border-left-color:#8b5cf6">
-<header>
-  <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Property</span></span>
-  <h4><code>hmkia:hasType</code></h4>
-  <p class="label"><span data-lang="ja">解釈種別</span><span data-lang="en">interpretation type</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:hasType</code></p>
-</header>
-<p class="comment"><span data-lang="ja">解釈行為の種別 (例: 'transcription', 'restoration', 'identification', 'dating')。</span><span data-lang="en">Type of the interpretation act (e.g. 'transcription', 'restoration', 'identification', 'dating').</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
-  <dt><span data-lang="ja">参照</span><span data-lang="en">See also</span></dt><dd><a href="http://purl.org/emmedi/hico/hasInterpretationType" rel="external" target="_blank">hico:hasInterpretationType</a></dd>
-</dl>
-</article>
-<article class="entity datatypeproperty" id="hmkia-note" style="border-left-color:#8b5cf6">
-<header>
-  <span class="kind-badge" style="background:#8b5cf6"><span data-lang="ja">データプロパティ</span><span data-lang="en">Datatype Property</span></span>
-  <h4><code>hmkia:note</code></h4>
-  <p class="label"><span data-lang="ja">備考</span><span data-lang="en">note</span></p>
-  <p class="iri"><span data-lang="ja"><span class='k'>IRI:</span></span><span data-lang="en"><span class='k'>IRI:</span></span> <code>urn:himiko:ontology:interpretation:note</code></p>
-</header>
-<p class="comment"><span data-lang="ja">解釈行為に関する自由記述の備考。</span><span data-lang="en">Free-form remarks about the interpretation act.</span></p>
-<dl class="meta">
-  <dt><span data-lang="ja">ドメイン</span><span data-lang="en">Domain</span></dt><dd><a href="#hmkia-InterpretationAct">hmkia:InterpretationAct</a></dd>
-  <dt><span data-lang="ja">レンジ</span><span data-lang="en">Range</span></dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
 </details>

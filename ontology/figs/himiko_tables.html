@@ -133,19 +133,20 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
     <th>合計</th>
   </tr></thead>
   <tbody>
-<tr><td class="name"><code>hmkp</code> — 史料物理層</td><td>4</td><td>9</td><td>9</td><td><strong>22</strong></td></tr>
-<tr><td class="name"><code>hmktei</code> — 史料物理層 — TEI 変換プロファイル</td><td>12</td><td>0</td><td>7</td><td><strong>19</strong></td></tr>
-<tr><td class="name"><code>hmki</code> — 史料内在知識層</td><td>2</td><td>12</td><td>3</td><td><strong>17</strong></td></tr>
+<tr><td class="name"><code>hmkp</code> — 史料物理層</td><td>4</td><td>4</td><td>5</td><td><strong>13</strong></td></tr>
+<tr><td class="name"><code>hmktei</code> — 史料物理層 — TEI 変換プロファイル</td><td>13</td><td>0</td><td>7</td><td><strong>20</strong></td></tr>
+<tr><td class="name"><code>hmki</code> — 史料内在知識層</td><td>2</td><td>9</td><td>3</td><td><strong>14</strong></td></tr>
 <tr><td class="name"><code>hmke</code> — 外在知識層</td><td>6</td><td>14</td><td>14</td><td><strong>34</strong></td></tr>
-<tr><td class="name"><code>hmkia</code> — 解釈行為層</td><td>7</td><td>8</td><td>7</td><td><strong>22</strong></td></tr>
-<tr style="border-top:1.5px solid var(--fg)"><td class="name"><strong>合計</strong></td><td><strong>31</strong></td><td><strong>43</strong></td><td><strong>40</strong></td><td><strong>114</strong></td></tr>
+<tr><td class="name"><code>hmkia</code> — 解釈行為層</td><td>6</td><td>5</td><td>3</td><td><strong>14</strong></td></tr>
+<tr style="border-top:1.5px solid var(--fg)"><td class="name"><strong>合計</strong></td><td><strong>31</strong></td><td><strong>32</strong></td><td><strong>32</strong></td><td><strong>95</strong></td></tr>
   </tbody>
 </table>
 
 <p class="layer-intro">
 凡例 — <strong>QName</strong>: 修飾名 (プレフィックス:ローカル名)。
 <strong>ドメイン/レンジ</strong>: <code>(A ∪ B)</code> は <code>owl:unionOf</code> による直和。
-<strong>属性</strong>: <span class="func">Func</span> は <code>owl:FunctionalProperty</code> (関数的プロパティ) を示す。
+<strong>属性</strong>: <span class="func">Func</span> は <code>owl:FunctionalProperty</code> (関数的プロパティ)、
+<span class="func">Trans</span> は <code>owl:TransitiveProperty</code> (推移的プロパティ) を示す。
 外部語彙のプレフィックス (rdfs, owl, xsd, oa, prov, foaf, hico, cito, geo, owltime, dcterms) は
 省略形のまま表記し、詳細は本編 §名前空間を参照。
 </p>
@@ -155,71 +156,107 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 <table class="ttable">
   <thead><tr><th style="width:16%">QName</th><th style="width:14%">ラベル</th><th style="width:18%">上位クラス</th><th>定義</th></tr></thead>
   <tbody>
-<tr><td class="qname"><code>hmkp:Annotation</code></td><td>アノテーション</td><td class="dr"><span class="none">—</span></td><td class="def">文字範囲 [start, end) に対する注釈。種別ごとの下位クラス (欠損 hmktei:Gap、略号 hmktei:Abbr など) は TEI 変換プロファイル (hmktei:) 側で hmkp:Annotation のサブクラスとして定義される。欠損理由など種別固有の細目プロパティも hmktei: 側で付与される。</td></tr>
-<tr><td class="qname"><code>hmkp:Character</code></td><td>文字</td><td class="dr"><span class="none">—</span></td><td class="def">テキストを構成する 1 文字。URI は UUID ベース (urn:himiko:resource:char:&lt;uuid&gt;) で、テキスト編集に対して安定した参照を提供する。hmkp:next で次の文字へ連結する。</td></tr>
-<tr><td class="qname"><code>hmkp:Source</code></td><td>史料</td><td class="dr"><span class="none">—</span></td><td class="def">史料そのものが有する物質的実体 (碑文の石材、パピルス、写本の紙・冊子など)。
+<tr><td class="qname"><code>hmkp:Character</code></td><td>文字</td><td class="dr"><span class="none">—</span></td><td class="def">テキストの版を構成する 1 文字のうち、その文字そのものに記述が付くもの
+(字形、文字ごとの読みの確かさ、画像上の領域との対応など)。すべての文字に作るのではなく、記述があるときにだけ作る。
+URI はテキストの版と位置から決まる (&lt;テキストの版&gt;/char/&lt;位置&gt;)。dcterms:isPartOf で版を、
+hmkp:offset で位置を、hmkp:char で文字そのものを示す。
+画像上の領域との対応は、この文字と IIIF の画像の領域 (oa:FragmentSelector, xywh) を対象とする oa:Annotation (oa:motivatedBy oa:linking) で記述する。
+テキストの版が改まったときは、新しい版の対応する文字を作り、prov:wasDerivedFrom で旧版の文字を指して記述を引き継ぐ。</td></tr>
+<tr><td class="qname"><code>hmkp:Source</code></td><td>史料</td><td class="dr">http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object</td><td class="def">史料そのものが有する物質的実体 (碑文の石材、パピルス、写本の紙・冊子など)。
 テキスト情報を担う物理的な媒体を表現する。1 つの Source は hmkp:bears によって Text を担う。
-また、hmkp:mentions によって史料内在知識層の Statement (イベント言及) に直接接続される。</td></tr>
-<tr><td class="qname"><code>hmkp:Text</code></td><td>テキスト</td><td class="dr"><span class="none">—</span></td><td class="def">1 つの碑文または書簡に相当するテキスト全体。連結された文字列と、その上に載るアノテーションを束ねる。</td></tr>
+1 つの媒体が複数のテキストを担うこと (両面の碑文、刻み直し、パリンプセストなど) もある。
+史料内在知識層への接続は、媒体ではなくテキストの版が持つ (hmkp:mentions は hmkp:TextVersion から伸びる)。
+CIDOC CRM の E22 Human-Made Object の下位クラスである。E22 はあらゆる人工物を含むので、
+テキストを担う物に限るためにこのクラスを設ける。</td></tr>
+<tr><td class="qname"><code>hmkp:Text</code></td><td>テキスト</td><td class="dr">prov:Entity, http://www.cidoc-crm.org/extensions/crmtex/TX1_Written_Text</td><td class="def">担い手 (Source) の上に書かれた (刻まれた) テキストそのもの。1 つの碑文、または書簡の 1 つの証本に相当する。
+読み (版) の対象であり、読みが改まっても同じ URI を保つ。本文の読みそのもの (hmkp:textContent) は版 (hmkp:TextVersion) が持ち、
+版は hmkp:isReadingOf でこのテキストを指す。テキストが言及するイベントとエンティティ (史料内在知識層) へは、版から hmkp:mentions で結ぶ。
+CRMtex の TX1 Written Text (担い手の上の、言語の単位に体系的に対応する目に見える痕跡) の下位クラスである。
+TX1 には文字列の一部 (TX7 Written Text Segment) や個々の字形 (TX9 Glyph) も含まれるので、
+テキストの全体として読みの対象となるものに限るためにこのクラスを設ける。
+写本で伝わるテキストでは、写本ごとに別のテキストとなる。
+URI に既存のデータベースの番号 (例: EDCS の目録番号) を用いることがあるが、それは目録番号を名前に借りているだけであり、
+テキストの同一性は特定の資料の読みに依存しない。本文がどの資料の読みに基づくかは、版の来歴 (prov:wasDerivedFrom) で示す。</td></tr>
+<tr><td class="qname"><code>hmkp:TextVersion</code></td><td>テキストの版</td><td class="dr">prov:Entity, http://www.cidoc-crm.org/cidoc-crm/E90_Symbolic_Object</td><td class="def">テキストのある読みによる本文 (校訂者による省略の展開や欠損の補いを含む)。URI は本文の内容のハッシュを含む
+(&lt;テキスト&gt;/v/&lt;本文の SHA-256 の先頭 8 桁&gt;)。同じ本文からは常に同じ URI が得られる。
+本文が依拠する資料 (データベースのレコードや刊本) は prov:wasDerivedFrom で示す。
+読みの対象であるテキストには hmkp:isReadingOf で、直前の版には prov:wasRevisionOf で結ぶ。
+アノテーションの位置は常にいずれかの版の本文上の位置であり、本文が改まっても古い範囲指定の意味は変わらない。
+現在の版は、他のいかなる版からも prov:wasRevisionOf で参照されていない版である。
+CIDOC CRM の E90 Symbolic Object の下位クラスである。碑面にない字 (省略の展開や補い) を含むので、
+CRMtex の TX12 Grapheme Sequence (碑面の字の並び) ではなく、その上位の E90 に対応させる。</td></tr>
   </tbody>
 </table>
-<h3>オブジェクトプロパティ (Object Properties) — 9 件</h3>
+<h3>オブジェクトプロパティ (Object Properties) — 4 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:15%">QName</th><th style="width:12%">ラベル</th><th style="width:12%">ドメイン</th><th style="width:12%">レンジ</th><th style="width:12%">上位プロパティ</th><th style="width:5%">属性</th><th>定義</th></tr></thead>
   <tbody>
-<tr><td class="qname"><code>hmkp:bears</code></td><td>テキストを担う</td><td class="dr">hmkp:Source</td><td class="dr">hmkp:Text</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">史料 (Source) がその物質的媒体上に担うテキスト (Text)。</td></tr>
-<tr><td class="qname"><code>hmkp:endChar</code></td><td>終了文字</td><td class="dr">hmkp:Annotation</td><td class="dr">hmkp:Character</td><td class="dr">hmkp:hasRange</td><td style="text-align:center"><span class="func">Func</span></td><td class="def">アノテーション範囲の末尾 (offset = end - 1) にあたる Character。end は排他的境界のため end-1 を指す。hmkp:hasRange のサブプロパティ。</td></tr>
-<tr><td class="qname"><code>hmkp:firstChar</code></td><td>先頭文字</td><td class="dr">hmkp:Text</td><td class="dr">hmkp:Character</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">テキストの先頭にあたる Character への参照。ここから hmkp:next を辿ると全文字を走査できる。</td></tr>
-<tr><td class="qname"><code>hmkp:hasAnnotation</code></td><td>アノテーションを持つ</td><td class="dr">hmkp:Text</td><td class="dr">hmkp:Annotation</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">テキストに属するアノテーションへの参照。</td></tr>
-<tr><td class="qname"><code>hmkp:hasRange</code></td><td>Character 範囲を持つ</td><td class="dr"><span class="none">—</span></td><td class="dr">hmkp:Character</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">あるリソース (Annotation、Statement、EntityReference など) がテキスト上の
-特定の Character 範囲を参照することを示す抽象的な参照関係。
-具体的な範囲指定は subPropertyOf として定義される startChar / endChar によって表現される。</td></tr>
-<tr><td class="qname"><code>hmkp:mentions</code></td><td>言及する</td><td class="dr">hmkp:Source</td><td class="dr">hmki:Statement</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">Source がその内容として言及するイベント (Statement)。
-史料が物理的レベルで意味的内容 (史料内在知識層の Statement) に接続することを示す抽象的関係。
-Statement が実際にどの Character 範囲を指しているかは、Statement 側の hmki:mentions
-プロパティで表現される (Statement は複数の Character を指すため多重関係)。</td></tr>
-<tr><td class="qname"><code>hmkp:next</code></td><td>次の文字</td><td class="dr">hmkp:Character</td><td class="dr">hmkp:Character</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">文字の連結リストにおける次の Character。最後の文字には付与されない。</td></tr>
-<tr><td class="qname"><code>hmkp:refersToEntity</code></td><td>参照するエンティティ言及</td><td class="dr">hmkp:Annotation</td><td class="dr">hmki:EntityReference</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">アノテーションが指し示す史料内在知識層のエンティティ言及 (hmki:EntityReference)。
-テキスト範囲 (hmkp:start/end/startChar/endChar) と外部エンティティを結ぶ Annotation で使用する。
-このアノテーションを生成した解釈行為の記述は prov:wasGeneratedBy によって hmkia:InterpretationAct に接続する。</td></tr>
-<tr><td class="qname"><code>hmkp:startChar</code></td><td>開始文字</td><td class="dr">hmkp:Annotation</td><td class="dr">hmkp:Character</td><td class="dr">hmkp:hasRange</td><td style="text-align:center"><span class="func">Func</span></td><td class="def">アノテーション範囲の先頭 (offset = start) にあたる Character。hmkp:hasRange のサブプロパティ。</td></tr>
+<tr><td class="qname"><code>hmkp:bears</code></td><td>テキストを担う</td><td class="dr">hmkp:Source</td><td class="dr">hmkp:Text</td><td class="dr">http://www.cidoc-crm.org/cidoc-crm/P56_bears_feature</td><td style="text-align:center"><span class="none">—</span></td><td class="def">史料 (Source) がその物質的媒体上に担うテキスト (Text)。
+CIDOC CRM の P56 bears feature (物がその上の特徴を担う) の下位プロパティである。
+P56 は傷や彩色などあらゆる特徴に及ぶので、テキストを担う関係に限るためにこのプロパティを設ける。
+CRMtex は担い手から書く面 (TX4 Writing Field) を経てテキストに至る (TXP2 includes) が、
+書く面を区別しない場合の近道にあたる。</td></tr>
+<tr><td class="qname"><code>hmkp:hasAnnotation</code></td><td>アノテーションを持つ</td><td class="dr">hmkp:Text</td><td class="dr">oa:Annotation</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">テキストに属するアノテーション (oa:Annotation) への参照 (検索の便宜のため)。
+アノテーションの対象は oa:hasTarget で oa:SpecificResource を指し、その oa:hasSource にテキストの版を、
+oa:hasSelector に oa:TextPositionSelector (oa:start, oa:end) と oa:TextQuoteSelector (oa:exact) を置く。
+範囲が何を指すか (エンティティ言及、イベント言及など) は oa:hasBody で示す。
+用途は oa:motivatedBy で示す: 校訂・テキスト構造は oa:describing、言及への紐付けは oa:identifying。
+アノテーション・対象・指定には空白ノードではなく、アノテーションの URI から決まる URI を与える
+(&lt;annotation&gt;/target, &lt;annotation&gt;/position, &lt;annotation&gt;/quote)。
+アノテーションの範囲がどの版の上の位置かは、アノテーションの対象 (oa:hasSource) が示す。</td></tr>
+<tr><td class="qname"><code>hmkp:isReadingOf</code></td><td>読みの対象</td><td class="dr">hmkp:TextVersion</td><td class="dr">hmkp:Text</td><td class="dr">prov:wasDerivedFrom</td><td style="text-align:center"><span class="func">Func</span></td><td class="def">版 (TextVersion) が、その読みの対象であるテキスト (Text) を指す。
+版はテキストを限定したもの (prov:specializationOf) ではなく、テキストを読んだ結果であるので、
+prov:wasDerivedFrom の下位プロパティとする。
+CRMtex で、読みの行為 (TX5 Text Recognition) が書かれたテキストを用い (TXP14)、
+その結果を記号の並びとして記録する (TXP15) 経路の近道にあたる。
+2.3.0 までは prov:specializationOf で結んでいた。</td></tr>
+<tr><td class="qname"><code>hmkp:mentions</code></td><td>言及する</td><td class="dr">hmkp:TextVersion</td><td class="dr">(hmki:Statement ∪ hmki:EntityReference)</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">テキストの版 (TextVersion) がその内容として言及するイベント (Statement) またはエンティティ言及 (EntityReference)。
+史料のテキストが意味的内容 (史料内在知識層) に接続することを示す。言及するのは媒体ではなくテキストであり、
+1 つの媒体が複数のテキストを担う場合にも、どのテキストの言及かが区別される。
+何に言及しているかは本文の読みについての判断であるから、版から結ぶ。
+同じ碑文に別の資料の読み (別の版) があれば、言及はそれぞれの読みについて区別される。
+新しい版ができたとき、言及を新しい版に結び直すことは、その言及が新しい読みでも成り立つという判断である。
+テキストが現在言及するものは、現在の版 (他の版から prov:wasRevisionOf で参照されていない版) の言及として求める
+(SPARQL では ?v hmkp:isReadingOf ?text ; hmkp:mentions ?m)。
+Statement や EntityReference がテキストのどの範囲に基づくかは、その範囲を対象とし、
+Statement / EntityReference を oa:hasBody とする oa:Annotation で表現する。
+range に EntityReference を含めるのは、いかなる Statement にも参加しないエンティティ言及
+(例: 碑文中で単に名を挙げられるだけの共同体) が存在するためである。
+1.x では domain を hmkp:Source、2.0.0〜2.3.0 では hmkp:Text としていた。</td></tr>
   </tbody>
 </table>
-<h3>データプロパティ (Datatype Properties) — 9 件</h3>
+<h3>データプロパティ (Datatype Properties) — 5 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:15%">QName</th><th style="width:12%">ラベル</th><th style="width:12%">ドメイン</th><th style="width:12%">レンジ</th><th style="width:12%">上位プロパティ</th><th style="width:5%">属性</th><th>定義</th></tr></thead>
   <tbody>
-<tr><td class="qname"><code>hmkp:annotatedText</code></td><td>対象テキスト</td><td class="dr">hmkp:Annotation</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">アノテーションが対象とする範囲のテキスト内容。</td></tr>
 <tr><td class="qname"><code>hmkp:char</code></td><td>文字値</td><td class="dr">hmkp:Character</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">この Character が表す 1 文字そのもの。</td></tr>
-<tr><td class="qname"><code>hmkp:end</code></td><td>終了オフセット</td><td class="dr">hmkp:Annotation</td><td class="dr">xsd:nonNegativeInteger</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">アノテーション範囲の終了文字オフセット (排他的、Python スライス終端風)。</td></tr>
-<tr><td class="qname"><code>hmkp:offset</code></td><td>オフセット</td><td class="dr">hmkp:Character</td><td class="dr">xsd:nonNegativeInteger</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">全文テキスト中における 0 始まりの文字位置。</td></tr>
+<tr><td class="qname"><code>hmkp:offset</code></td><td>位置</td><td class="dr">hmkp:Character</td><td class="dr">xsd:nonNegativeInteger</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">この Character の、テキストの版の本文中における 0 始まりの位置 (Unicode コードポイント単位)。</td></tr>
 <tr><td class="qname"><code>hmkp:origPlace</code></td><td>出土地</td><td class="dr">(hmkp:Source ∪ hmkp:Text)</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">史料の出土地・原来地 (現代地名 / 古代地名などの複合表記も許容)。Text にも付与されうる。</td></tr>
 <tr><td class="qname"><code>hmkp:sourceId</code></td><td>史料識別子</td><td class="dr">hmkp:Text</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">史料に付与された外部識別子。特定のデータベースに依存しない汎用プロパティで、
 値には識別子を発行した体系の接頭辞を含む形式を推奨する (例: EDCS 由来なら &quot;EDCS-47400376&quot;、
 EDH 由来なら &quot;HD000001&quot;、パピルスなら Trismegistos ID など)。
 どの体系に属する史料かは値の接頭辞または上位クラス (プロジェクト側で定義する碑文・書簡等) で判別する。</td></tr>
-<tr><td class="qname"><code>hmkp:start</code></td><td>開始オフセット</td><td class="dr">hmkp:Annotation</td><td class="dr">xsd:nonNegativeInteger</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">アノテーション範囲の開始文字オフセット (含む)。</td></tr>
-<tr><td class="qname"><code>hmkp:textContent</code></td><td>全文テキスト</td><td class="dr">hmkp:Text</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">テキストの連結全文。hmkp:Character 列と同一内容を表す冗長コピー。</td></tr>
-<tr><td class="qname"><code>hmkp:uuid</code></td><td>UUID</td><td class="dr">hmkp:Character</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">Character URI の生成に用いた UUID 文字列。</td></tr>
+<tr><td class="qname"><code>hmkp:textContent</code></td><td>本文</td><td class="dr">hmkp:TextVersion</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">テキストの版の本文。アノテーションの位置 (oa:start, oa:end) と文字の位置 (hmkp:offset) は、この文字列の 0 始まりの Unicode コードポイント位置である。</td></tr>
   </tbody>
 </table>
 <h2 style="background:#60a5fa">史料物理層 — TEI 変換プロファイル  <code style="background:rgba(255,255,255,0.2); color:#fff; padding:1px 6px; border-radius:2px; font-size:11px">hmktei:</code></h2>
-<h3>クラス (Classes) — 12 件</h3>
+<h3>クラス (Classes) — 13 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:16%">QName</th><th style="width:14%">ラベル</th><th style="width:18%">上位クラス</th><th>定義</th></tr></thead>
   <tbody>
-<tr><td class="qname"><code>hmktei:Abbr</code></td><td>略号形</td><td class="dr">hmkp:Annotation</td><td class="def">実際に刻まれた略号形 (TEI &lt;abbr&gt;)。</td></tr>
-<tr><td class="qname"><code>hmktei:Choice</code></td><td>訂正</td><td class="dr">hmkp:Annotation</td><td class="def">原文の読み (sic) と編者の訂正 (corr) の対 (TEI &lt;choice&gt;)。本文には corr を採り、元の読みを hmktei:sic に記録する。</td></tr>
-<tr><td class="qname"><code>hmktei:Closer</code></td><td>結尾部</td><td class="dr">hmkp:Annotation</td><td class="def">書簡の結尾挨拶ブロック (TEI &lt;closer&gt;)。</td></tr>
-<tr><td class="qname"><code>hmktei:Del</code></td><td>削除</td><td class="dr">hmkp:Annotation</td><td class="def">古代に削除された文字 (TEI &lt;del&gt;)。</td></tr>
-<tr><td class="qname"><code>hmktei:Ex</code></td><td>補われた展開文字</td><td class="dr">hmkp:Annotation</td><td class="def">略号を展開する際に編者が補った文字 (TEI &lt;ex&gt;)。</td></tr>
-<tr><td class="qname"><code>hmktei:Expan</code></td><td>略語展開</td><td class="dr">hmkp:Annotation</td><td class="def">略号とその展開の全体 (TEI &lt;expan&gt;)。内側に略号形 (abbr) と補われた文字 (ex) を含む。</td></tr>
-<tr><td class="qname"><code>hmktei:Gap</code></td><td>欠損</td><td class="dr">hmkp:Annotation</td><td class="def">判読不能または失われた箇所 (TEI &lt;gap&gt;)。hmktei:reason / extent / quantity / unit を持ちうる。</td></tr>
-<tr><td class="qname"><code>hmktei:Line</code></td><td>行</td><td class="dr">hmkp:Annotation</td><td class="def">行の開始を示す構造マーカー (TEI &lt;lb&gt;)。テキストスパンではなく行頭位置を表し、hmktei:n に行番号を持つ。</td></tr>
-<tr><td class="qname"><code>hmktei:Opener</code></td><td>冒頭部</td><td class="dr">hmkp:Annotation</td><td class="def">書簡の冒頭挨拶ブロック (TEI &lt;opener&gt;)。</td></tr>
-<tr><td class="qname"><code>hmktei:Seg</code></td><td>セグメント</td><td class="dr">hmkp:Annotation</td><td class="def">任意の意味的・構造的テキスト区分 (TEI &lt;seg&gt;)。主に書簡で用いる。</td></tr>
-<tr><td class="qname"><code>hmktei:Supplied</code></td><td>補完</td><td class="dr">hmkp:Annotation</td><td class="def">原文で失われ編者が補った文字 (TEI &lt;supplied&gt;)。hmktei:reason に補完理由を持つ。</td></tr>
-<tr><td class="qname"><code>hmktei:Surplus</code></td><td>余剰</td><td class="dr">hmkp:Annotation</td><td class="def">刻まれているが削除すべき余分な文字 (TEI &lt;surplus&gt;)。</td></tr>
+<tr><td class="qname"><code>hmktei:Abbr</code></td><td>略号形</td><td class="dr">oa:Annotation</td><td class="def">実際に刻まれた略号形 (TEI &lt;abbr&gt;)。</td></tr>
+<tr><td class="qname"><code>hmktei:Choice</code></td><td>訂正</td><td class="dr">oa:Annotation</td><td class="def">原文の読み (sic) と編者の訂正 (corr) の対 (TEI &lt;choice&gt;)。本文には corr を採り、元の読みを hmktei:sic に記録する。</td></tr>
+<tr><td class="qname"><code>hmktei:Closer</code></td><td>結尾部</td><td class="dr">oa:Annotation</td><td class="def">書簡の結尾挨拶ブロック (TEI &lt;closer&gt;)。</td></tr>
+<tr><td class="qname"><code>hmktei:ColumnBeginning</code></td><td>欄の開始</td><td class="dr">oa:Annotation</td><td class="def">碑文の別の欄・面・部分の始まりを示す構造マーカー (TEI &lt;cb&gt;。EDCS の「//」に当たる)。テキストスパンではなく開始位置を表し、hmktei:n に番号を持つ。</td></tr>
+<tr><td class="qname"><code>hmktei:Del</code></td><td>削除</td><td class="dr">oa:Annotation</td><td class="def">古代に削除された文字 (TEI &lt;del&gt;)。</td></tr>
+<tr><td class="qname"><code>hmktei:Ex</code></td><td>補われた展開文字</td><td class="dr">oa:Annotation</td><td class="def">略号を展開する際に編者が補った文字 (TEI &lt;ex&gt;)。</td></tr>
+<tr><td class="qname"><code>hmktei:Expan</code></td><td>略語展開</td><td class="dr">oa:Annotation</td><td class="def">略号とその展開の全体 (TEI &lt;expan&gt;)。内側に略号形 (abbr) と補われた文字 (ex) を含む。</td></tr>
+<tr><td class="qname"><code>hmktei:Gap</code></td><td>欠損</td><td class="dr">oa:Annotation</td><td class="def">判読不能または失われた箇所 (TEI &lt;gap&gt;)。hmktei:reason / extent / quantity / unit を持ちうる。</td></tr>
+<tr><td class="qname"><code>hmktei:Line</code></td><td>行</td><td class="dr">oa:Annotation</td><td class="def">行の開始を示す構造マーカー (TEI &lt;lb&gt;)。テキストスパンではなく行頭位置を表し、hmktei:n に行番号を持つ。</td></tr>
+<tr><td class="qname"><code>hmktei:Opener</code></td><td>冒頭部</td><td class="dr">oa:Annotation</td><td class="def">書簡の冒頭挨拶ブロック (TEI &lt;opener&gt;)。</td></tr>
+<tr><td class="qname"><code>hmktei:Seg</code></td><td>セグメント</td><td class="dr">oa:Annotation</td><td class="def">任意の意味的・構造的テキスト区分 (TEI &lt;seg&gt;)。主に書簡で用いる。</td></tr>
+<tr><td class="qname"><code>hmktei:Supplied</code></td><td>補完</td><td class="dr">oa:Annotation</td><td class="def">原文で失われ編者が補った文字 (TEI &lt;supplied&gt;)。hmktei:reason に補完理由を持つ。</td></tr>
+<tr><td class="qname"><code>hmktei:Surplus</code></td><td>余剰</td><td class="dr">oa:Annotation</td><td class="def">刻まれているが削除すべき余分な文字 (TEI &lt;surplus&gt;)。</td></tr>
   </tbody>
 </table>
 <h3>データプロパティ (Datatype Properties) — 7 件</h3>
@@ -227,7 +264,7 @@ EDH 由来なら &quot;HD000001&quot;、パピルスなら Trismegistos ID な�
   <thead><tr><th style="width:15%">QName</th><th style="width:12%">ラベル</th><th style="width:12%">ドメイン</th><th style="width:12%">レンジ</th><th style="width:12%">上位プロパティ</th><th style="width:5%">属性</th><th>定義</th></tr></thead>
   <tbody>
 <tr><td class="qname"><code>hmktei:extent</code></td><td>範囲</td><td class="dr">hmktei:Gap</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">Gap の @extent 属性値 (例: unknown)。</td></tr>
-<tr><td class="qname"><code>hmktei:kind</code></td><td>種別 (TEI 構成要素)</td><td class="dr">hmkp:Annotation</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">[DEPRECATED — 移行期の互換用] アノテーションが由来する TEI の要素種別を
+<tr><td class="qname"><code>hmktei:kind</code></td><td>種別 (TEI 構成要素)</td><td class="dr">oa:Annotation</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">[DEPRECATED — 移行期の互換用] アノテーションが由来する TEI の要素種別を
 文字列で表す。正準の種別表現はサブクラス階層 (hmktei:Gap / Abbr / …) に移行済みであり、
 このプロパティは既存クライアント互換のため各アノテーションに併記されるが、
 全クライアントの型ベース移行完了後に廃止予定。取りうる値:
@@ -248,31 +285,29 @@ seg / opener / closer。対応する下位クラスは同名 (先頭大文字) �
 <tr><td class="qname"><code>hmki:EntityReference</code></td><td>エンティティ言及</td><td class="dr"><span class="none">—</span></td><td class="def">史料中における人物・場所・組織などへの個別の言及。
 史料横断的で普遍的な実体そのもの (hmke:Entity) ではなく、あくまでその史料における一回的な言及として記述される。
 史料上での表記や、史料内での役割 (hmki:hasRole) など、史料固有の情報を保持する。
-史料物理層の Character 範囲を hmki:hasRange によって参照することでテキスト上の位置を指定する。</td></tr>
+テキスト上の位置は、その範囲を対象とし、この EntityReference を oa:hasBody とする oa:Annotation で示す。</td></tr>
 <tr><td class="qname"><code>hmki:Statement</code></td><td>イベント言及</td><td class="dr">prov:Entity</td><td class="def">史料中で言及されるイベント (出来事・状態・関係性) の基本単位。
 論文中では MicroKnowledge とも呼ばれる。「出来事」に限定されず、エンティティに付随する
 継続的な状態・属性やエンティティ間の継続的な関係性も含む。
 Statement 同士は時系列・因果などの意味的関係性によって再帰的に接続されうる。
-史料中の Character を hmki:mentions によって直接指し、その根拠を保持する。
+テキスト上の根拠は、その範囲を対象とし、この Statement を oa:hasBody とする oa:Annotation で示す。
+複数箇所にまたがるイベント言及は、複数のアノテーション (または複数の対象を持つアノテーション) で表す。
 InterpretationUpdateAct によって更新された Statement は新しい URI を持つ別インスタンスとして生成され、
 prov:wasRevisionOf によって前バージョンの Statement を参照する。
 現在の最新版は、他のいかなる Statement からも prov:wasRevisionOf で参照されていないインスタンスである。</td></tr>
   </tbody>
 </table>
-<h3>オブジェクトプロパティ (Object Properties) — 12 件</h3>
+<h3>オブジェクトプロパティ (Object Properties) — 9 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:15%">QName</th><th style="width:12%">ラベル</th><th style="width:12%">ドメイン</th><th style="width:12%">レンジ</th><th style="width:12%">上位プロパティ</th><th style="width:5%">属性</th><th>定義</th></tr></thead>
   <tbody>
 <tr><td class="qname"><code>hmki:causedBy</code></td><td>起因する</td><td class="dr">hmki:Statement</td><td class="dr">hmki:Statement</td><td class="dr">hmki:relatedTo</td><td style="text-align:center"><span class="none">—</span></td><td class="def">この Statement が他の Statement を原因として発生したことを示す。</td></tr>
-<tr><td class="qname"><code>hmki:endChar</code></td><td>終了文字</td><td class="dr">hmki:EntityReference</td><td class="dr">hmkp:Character</td><td class="dr">hmki:hasRange</td><td style="text-align:center"><span class="func">Func</span></td><td class="def">EntityReference が指す範囲の末尾 Character。hmki:hasRange のサブプロパティ。</td></tr>
-<tr><td class="qname"><code>hmki:hasRange</code></td><td>Character 範囲を指す</td><td class="dr">hmki:EntityReference</td><td class="dr">hmkp:Character</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">EntityReference が指し示す史料上の Character 範囲。
-これによりエンティティ言及は Character レベルの根拠を持つ。
-より詳細な範囲 (先頭・末尾) はサブプロパティ hmki:startChar / hmki:endChar で表現しうる。</td></tr>
 <tr><td class="qname"><code>hmki:hasRole</code></td><td>史料内での役割</td><td class="dr">hmki:EntityReference</td><td class="dr"><span class="none">—</span></td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">史料中の当該言及が担う役割 (例: 恵与の主体、受益者、証人など)。
 FPO における fpo:hasRole と対応する。</td></tr>
-<tr><td class="qname"><code>hmki:mentions</code></td><td>言及する (Statement → Character)</td><td class="dr">hmki:Statement</td><td class="dr">hmkp:Character</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">Statement が指し示す史料上の Character (テキスト範囲)。
-Statement は複数の Character を同時に mentions することによって、
-テキスト上の複数箇所にまたがるイベント言及を表現できる。</td></tr>
+<tr><td class="qname"><code>hmki:mentionedBefore</code></td><td>先に言及される</td><td class="dr">hmki:Statement</td><td class="dr">hmki:Statement</td><td class="dr">hmki:relatedTo</td><td style="text-align:center"><span class="func">Trans</span></td><td class="def">同一テキスト内で、この Statement が他の Statement より前に言及されることを示す。
+直前に限らない。時系列上の先後 (hmki:precedes) とは独立であり、言及順が出来事の順序と一致するとは限らない。
+Statement がアノテーションによってテキストの範囲に結ばれている場合は、範囲の位置 (oa:start) から導かれる順序が優先し、
+本プロパティはテキスト上の根拠を欠く場合に言及順を直接記述するために用いる。</td></tr>
 <tr><td class="qname"><code>hmki:precedes</code></td><td>先行する</td><td class="dr">hmki:Statement</td><td class="dr">hmki:Statement</td><td class="dr">hmki:relatedTo</td><td style="text-align:center"><span class="none">—</span></td><td class="def">この Statement が時系列的に他の Statement に先立つことを示す。</td></tr>
 <tr><td class="qname"><code>hmki:references</code></td><td>参照する (エンティティ言及)</td><td class="dr">hmki:Statement</td><td class="dr">hmki:EntityReference</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">Statement を構成する EntityReference への参照。1 つの Statement は複数の EntityReference を参照しうる。</td></tr>
 <tr><td class="qname"><code>hmki:referencesEntity</code></td><td>参照する実体 (普遍)</td><td class="dr">hmki:EntityReference</td><td class="dr">hmke:Entity</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">EntityReference が指し示す、史料外部の普遍的実体 (hmke:Entity)。従来のエンティティ・リンキングに対応する。</td></tr>
@@ -280,7 +315,6 @@ Statement は複数の Character を同時に mentions することによって�
 これにより、単なる普遍的実体への対応付けではなく、時間的・社会的・地理的文脈を伴った言及として記述される。</td></tr>
 <tr><td class="qname"><code>hmki:relatedTo</code></td><td>関連する Statement</td><td class="dr">hmki:Statement</td><td class="dr">hmki:Statement</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">Statement 同士の再帰的接続。時系列関係・因果関係などのより具体的な関係を表す
 サブプロパティ (precedes, causedBy 等) を将来的に追加することができる。</td></tr>
-<tr><td class="qname"><code>hmki:startChar</code></td><td>開始文字</td><td class="dr">hmki:EntityReference</td><td class="dr">hmkp:Character</td><td class="dr">hmki:hasRange</td><td style="text-align:center"><span class="func">Func</span></td><td class="def">EntityReference が指す範囲の先頭 Character。hmki:hasRange のサブプロパティ。</td></tr>
 <tr><td class="qname"><code>hmki:statementType</code></td><td>イベント言及の種別</td><td class="dr">hmki:Statement</td><td class="dr"><span class="none">—</span></td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">Statement の種別を示す。HIMIKO は概念モデルであり、具体的な種別語彙
 (例: 恵与 Benefaction、経歴 CareerEvent、奉献 Dedication、婚姻 Marriage 等) は
 個々のプロジェクトが対象史料に応じて独自に定義することを想定する。
@@ -421,61 +455,67 @@ hmke:hasRole によって Role リソースを併せて参照する。</td></tr>
   </tbody>
 </table>
 <h2 style="background:#8b5cf6">解釈行為層  <code style="background:rgba(255,255,255,0.2); color:#fff; padding:1px 6px; border-radius:2px; font-size:11px">hmkia:</code></h2>
-<h3>クラス (Classes) — 7 件</h3>
+<h3>クラス (Classes) — 6 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:16%">QName</th><th style="width:14%">ラベル</th><th style="width:18%">上位クラス</th><th>定義</th></tr></thead>
   <tbody>
-<tr><td class="qname"><code>hmkia:Agent</code></td><td>解釈主体</td><td class="dr">prov:Agent</td><td class="def">解釈行為を実施した主体 (研究者・研究チーム・機械学習モデルなど)。</td></tr>
-<tr><td class="qname"><code>hmkia:AgentRole</code></td><td>主体役割</td><td class="dr">prov:Role</td><td class="def">解釈行為における主体の役割。prov:Role のサブクラス。</td></tr>
-<tr><td class="qname"><code>hmkia:HumanAgent</code></td><td>人間主体</td><td class="dr">hmkia:Agent, prov:Person</td><td class="def">解釈行為に関与した人間の研究者または研究チーム。学術的責任を担う主体。</td></tr>
+<tr><td class="qname"><code>hmkia:AssessmentAct</code></td><td>評価行為</td><td class="dr">hmkia:InterpretationAct</td><td class="def">既存の知識リソース (Statement, EntityReference, Inscription など) の妥当性を評価する解釈行為。
+LLM による判定 (種別 llm_judge) と人による確認 (種別 human_review) を含む。種別は hico:hasInterpretationType で記述する。
+評価対象は hmkia:assesses で参照する。評価そのものはリソースを生成も更新もしない点で
+InterpretationCreationAct / InterpretationUpdateAct と区別される。人による値の修正は
+InterpretationUpdateAct として記録し、評価行為には含めない。W3C EARL の earl:Assertion に対応する。</td></tr>
+<tr><td class="qname"><code>hmkia:AssessmentStatus</code></td><td>評価状態</td><td class="dr"><span class="none">—</span></td><td class="def">リソースの現在の値がどこまで評価されているかを示す段階。評価行為の記録から計算される派生値であり、
+値が評価後に変わると下の段階に戻る。上位から human_corrected &gt; human_reviewed &gt; llm_judged &gt; unassessed。</td></tr>
 <tr><td class="qname"><code>hmkia:InterpretationAct</code></td><td>解釈行為</td><td class="dr">hico:InterpretationAct, prov:Activity</td><td class="def">歴史研究者による解釈行為そのものを実体化したリソース。
 Annotation・Statement・EntityInContext などの知識リソースは、必ずいずれかの InterpretationAct
-から生成される。InterpretationAct 自体は生成主体 (Agent)・生成日時 (Date) を保持し、
-他の InterpretationAct と支持・批判・修正などの関係で接続されうる。HiCO における hico:InterpretationAct を継承する。
+から生成され、prov:wasGeneratedBy によってそれを参照する。HiCO における hico:InterpretationAct を継承する。
+解釈行為の記述には既存の語彙を用いる。実施主体は prov:wasAssociatedWith (主体の役割は prov:qualifiedAssociation)、
+実行の時刻は prov:startedAtTime、解釈の種別と基準は hico:hasInterpretationType / hico:hasInterpretationCriterion、
+依拠した資料は prov:used、他の解釈行為の支持・批判は cito:agreesWith / cito:disagreesWith で記述する。
+PROV の生成の一意性に従い、一つのリソース (版・値) を生成する解釈行為は一つとする。
 サブクラスとして InterpretationCreationAct (知識リソースの初回生成) と
 InterpretationUpdateAct (既存リソースの更新) を持つ。</td></tr>
 <tr><td class="qname"><code>hmkia:InterpretationCreationAct</code></td><td>解釈生成行為</td><td class="dr">hmkia:InterpretationAct</td><td class="def">知識リソース (Statement, EntityReference など) を初めて生成する解釈行為。
-生成されたリソースは hmkia:generatedBy によってこの行為を参照する。</td></tr>
+生成されたリソースは prov:wasGeneratedBy によってこの行為を参照する。</td></tr>
 <tr><td class="qname"><code>hmkia:InterpretationUpdateAct</code></td><td>解釈更新行為</td><td class="dr">hmkia:InterpretationAct</td><td class="def">既存の知識リソース (Statement など) を更新する解釈行為。
-UpdateAct が生成したリソースは新しい URI を持つ別インスタンスとして生成され、
-prov:wasRevisionOf によって前バージョンのリソースを参照する。
+更新の記録には二つの方式がある。版ごとに URI を与えるリソース (Statement など) では、
+UpdateAct が新しい URI の版を生成し (prov:wasGeneratedBy)、その版は prov:wasRevisionOf によって
+直前の版を参照する。URI を固定するリソース (EntityReference・EntityInContext など) では、
+置き換えられた値を prov:specializationOf で元のリソースに結ばれた prov:Entity として履歴に残し、
+その値を無効にした UpdateAct を prov:wasInvalidatedBy で示す。元のリソースは、
+自身を更新した UpdateAct を prov:wasInfluencedBy で参照する。
 UpdateAct 自身は hmkia:revises によって先行する InterpretationAct
 (CreationAct または UpdateAct) を参照する。</td></tr>
-<tr><td class="qname"><code>hmkia:SoftwareAgent</code></td><td>ソフトウェア主体</td><td class="dr">hmkia:Agent, prov:SoftwareAgent</td><td class="def">解釈行為を計算的に実行したソフトウェア (LLM・スクリプトなど)。</td></tr>
+<tr><td class="qname"><code>hmkia:JudgeOutcome</code></td><td>判定結果</td><td class="dr"><span class="none">—</span></td><td class="def">LLM judge がリソースの現在の値について下した判定の区分。judge は問題だけを報告するため、
+outcome_no_finding は「正しいと確認した」ではなく「どの judge も問題を報告しなかった」を意味する。
+複数の項目からなるリソースでは、含まれる項目のうち最も重い区分を示す。重い順に
+major_incorrect &gt; major_mixed &gt; major_omission &gt; major_uncertain &gt; major_single &gt; minor &gt; no_finding。
+major_* (single を除く) は 2 つ以上の judge が重大 (major) とした場合で、その判定の種類で分ける。</td></tr>
   </tbody>
 </table>
-<h3>オブジェクトプロパティ (Object Properties) — 8 件</h3>
+<h3>オブジェクトプロパティ (Object Properties) — 5 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:15%">QName</th><th style="width:12%">ラベル</th><th style="width:12%">ドメイン</th><th style="width:12%">レンジ</th><th style="width:12%">上位プロパティ</th><th style="width:5%">属性</th><th>定義</th></tr></thead>
   <tbody>
-<tr><td class="qname"><code>hmkia:associatedWith</code></td><td>実施主体</td><td class="dr">hmkia:InterpretationAct</td><td class="dr">hmkia:Agent</td><td class="dr">prov:wasAssociatedWith</td><td style="text-align:center"><span class="none">—</span></td><td class="def">この解釈行為を実施した主体 (Agent)。PROV-O の prov:wasAssociatedWith と対応する。</td></tr>
-<tr><td class="qname"><code>hmkia:basedOn</code></td><td>依拠した資料</td><td class="dr">hmkia:InterpretationAct</td><td class="dr"><span class="none">—</span></td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">この解釈行為が依拠した資料 (原資料・二次研究文献・翻訳など)。HiCO の hico:isExtractedFrom と対応する。</td></tr>
-<tr><td class="qname"><code>hmkia:critiques</code></td><td>批判する</td><td class="dr">hmkia:InterpretationAct</td><td class="dr">hmkia:InterpretationAct</td><td class="dr">cito:disagreesWith</td><td style="text-align:center"><span class="none">—</span></td><td class="def">この解釈行為が他の解釈行為を批判 (異議申し立て) することを示す。CiTO の cito:disagreesWith に対応する。</td></tr>
-<tr><td class="qname"><code>hmkia:derivedFrom</code></td><td>派生元の解釈行為</td><td class="dr">hmkia:InterpretationAct</td><td class="dr">hmkia:InterpretationAct</td><td class="dr">prov:wasDerivedFrom</td><td style="text-align:center"><span class="none">—</span></td><td class="def">この解釈行為が他の解釈行為から派生していることを示す。修正・支持・批判の共通上位関係。</td></tr>
-<tr><td class="qname"><code>hmkia:generated</code></td><td>生成したリソース</td><td class="dr">hmkia:InterpretationAct</td><td class="dr"><span class="none">—</span></td><td class="dr">prov:generated</td><td style="text-align:center"><span class="none">—</span></td><td class="def">この解釈行為が生成したデータリソース (Annotation, Statement, EntityReference,
-EntityInContext, Entity など)。逆方向は hmkia:generatedBy が担う。</td></tr>
-<tr><td class="qname"><code>hmkia:generatedBy</code></td><td>解釈行為による生成</td><td class="dr"><span class="none">—</span></td><td class="dr">hmkia:InterpretationAct</td><td class="dr">prov:wasGeneratedBy</td><td style="text-align:center"><span class="none">—</span></td><td class="def">データリソース (Annotation, Statement, EntityReference, EntityInContext,
-Entity, Event など) を生成した解釈行為 (hmkia:InterpretationAct)。物理・intrinsic・extrinsic の
-各層に分かれていた層別 generatedBy を、意味的に同一の関係として本プロパティに統一した。
-逆方向は hmkia:generated。domain は限定せず (逆方向と対称) 全層のデータリソースに適用できる。</td></tr>
+<tr><td class="qname"><code>hmkia:assesses</code></td><td>評価対象</td><td class="dr">hmkia:AssessmentAct</td><td class="dr"><span class="none">—</span></td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">この評価行為が評価したリソース。earl:subject に対応する。</td></tr>
+<tr><td class="qname"><code>hmkia:assessmentStatus</code></td><td>評価状態</td><td class="dr"><span class="none">—</span></td><td class="dr">hmkia:AssessmentStatus</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">リソースの現在の評価状態。複数の項目からなるリソースでは、含まれる項目のうち最も低い状態を示す。
+評価行為の記録から計算され、データを再生成するたびに作り直される。</td></tr>
+<tr><td class="qname"><code>hmkia:judgeOutcome</code></td><td>判定結果</td><td class="dr"><span class="none">—</span></td><td class="dr">hmkia:JudgeOutcome</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">リソースの現在の値に対する最新の LLM judge の判定区分。評価状態 (hmkia:assessmentStatus) とは別に持つ。
+状態は「どこまで確かめたか」、判定結果は「何と言われたか」を示す。AssessmentAct に付く場合は、その判定行為全体で最も重い区分を示す。</td></tr>
 <tr><td class="qname"><code>hmkia:revises</code></td><td>修正する</td><td class="dr">hmkia:InterpretationAct</td><td class="dr">hmkia:InterpretationAct</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">この解釈行為が他の解釈行為を修正 (継承しつつ変更) することを示す。
 InterpretationUpdateAct が InterpretationCreationAct または先行する InterpretationUpdateAct を
 修正する場合に使用する。生成されたリソース側では prov:wasRevisionOf によって
 前バージョンのリソースを参照する。</td></tr>
-<tr><td class="qname"><code>hmkia:supports</code></td><td>支持する</td><td class="dr">hmkia:InterpretationAct</td><td class="dr">hmkia:InterpretationAct</td><td class="dr">cito:agreesWith</td><td style="text-align:center"><span class="none">—</span></td><td class="def">この解釈行為が他の解釈行為を支持することを示す。CiTO の cito:supports に対応する。</td></tr>
+<tr><td class="qname"><code>hmkia:staleAssessmentStatus</code></td><td>失効した評価状態</td><td class="dr"><span class="none">—</span></td><td class="dr">hmkia:AssessmentStatus</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">評価後に値が変わったため失効した、最も高い評価状態。現在の hmkia:assessmentStatus より上の段階のみを示す。</td></tr>
   </tbody>
 </table>
-<h3>データプロパティ (Datatype Properties) — 7 件</h3>
+<h3>データプロパティ (Datatype Properties) — 3 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:15%">QName</th><th style="width:12%">ラベル</th><th style="width:12%">ドメイン</th><th style="width:12%">レンジ</th><th style="width:12%">上位プロパティ</th><th style="width:5%">属性</th><th>定義</th></tr></thead>
   <tbody>
-<tr><td class="qname"><code>hmkia:agentName</code></td><td>主体名</td><td class="dr">hmkia:Agent</td><td class="dr"><span class="none">—</span></td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">Agent の名前 (研究者名・チーム名・モデル名)。</td></tr>
-<tr><td class="qname"><code>hmkia:agentType</code></td><td>主体種別</td><td class="dr">hmkia:Agent</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">Agent の種別 (person / team / software など)。</td></tr>
+<tr><td class="qname"><code>hmkia:assessmentCurrent</code></td><td>評価の有効性</td><td class="dr">hmkia:AssessmentAct</td><td class="dr">xsd:boolean</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">この評価行為が対象の現在の値に対してなお有効か (評価後に値が変わっていれば false)。</td></tr>
+<tr><td class="qname"><code>hmkia:assessmentOutcome</code></td><td>評価結果</td><td class="dr">hmkia:AssessmentAct</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">評価行為の結果の区分 (例: LLM judge の合意区分 &#x27;agree_all&#x27;, &#x27;minor_only&#x27;, &#x27;clean&#x27;)。</td></tr>
 <tr><td class="qname"><code>hmkia:confidence</code></td><td>確信度</td><td class="dr">hmkia:InterpretationAct</td><td class="dr"><span class="none">—</span></td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">解釈の確信度 (0.0-1.0 の実数、または &#x27;high&#x27; / &#x27;medium&#x27; / &#x27;low&#x27; の質的値)。</td></tr>
-<tr><td class="qname"><code>hmkia:hasCriterion</code></td><td>解釈基準</td><td class="dr">hmkia:InterpretationAct</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">解釈に用いた基準・方法論の記述 (例: &#x27;paleographic analysis&#x27;, &#x27;prosopographic comparison&#x27;)。</td></tr>
-<tr><td class="qname"><code>hmkia:hasDate</code></td><td>解釈日時</td><td class="dr">hmkia:InterpretationAct</td><td class="dr">xsd:dateTime</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">この解釈行為が実施された日時。ISO 8601 形式を推奨。</td></tr>
-<tr><td class="qname"><code>hmkia:hasType</code></td><td>解釈種別</td><td class="dr">hmkia:InterpretationAct</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">解釈行為の種別 (例: &#x27;transcription&#x27;, &#x27;restoration&#x27;, &#x27;identification&#x27;, &#x27;dating&#x27;)。</td></tr>
-<tr><td class="qname"><code>hmkia:note</code></td><td>備考</td><td class="dr">hmkia:InterpretationAct</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">解釈行為に関する自由記述の備考。</td></tr>
   </tbody>
 </table>
 

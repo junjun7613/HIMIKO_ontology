@@ -13,7 +13,7 @@
 
 
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth} >{\raggedright\arraybackslash}p{0.38\linewidth} >{\raggedright\arraybackslash}p{0.30\linewidth}@{}}
-\caption{epig オントロジー のクラス（11 件）}\\
+\caption{epig オントロジー のクラス（18 件）}\\
 \toprule
 \textbf{クラス URI} & \textbf{ラベル} & \textbf{上位クラス} \\
 \midrule
@@ -28,21 +28,28 @@
 \endfoot
 \bottomrule
 \endlastfoot
+\texttt{epig:\allowbreak{}Benefaction\allowbreak{}Object\allowbreak{}Statement} & 寄進対象物言明 & \texttt{hmki:\allowbreak{}Statement} \\
 \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Statement} & 寄進言及 & \texttt{hmki:\allowbreak{}Statement} \\
 \texttt{epig:\allowbreak{}Career\allowbreak{}Statement} & 経歴言及 & \texttt{hmki:\allowbreak{}Statement} \\
 \texttt{epig:\allowbreak{}Community\allowbreak{}Reference} & 共同体言及 & \texttt{hmki:\allowbreak{}Entity\allowbreak{}Reference} \\
 \texttt{epig:\allowbreak{}Divinity\allowbreak{}Type} & 神格タイプ & --- \\
 \texttt{epig:\allowbreak{}External\allowbreak{}Database\allowbreak{}Link} & 外部DBリンク & --- \\
+\texttt{epig:\allowbreak{}Funding\allowbreak{}Type} & 財源種別 & \texttt{skos:\allowbreak{}Concept} \\
 \texttt{epig:\allowbreak{}Inscription} & 碑文 & \texttt{hmkp:\allowbreak{}Source} \\
+\texttt{epig:\allowbreak{}Object\allowbreak{}Category} & 寄進対象カテゴリ & \texttt{skos:\allowbreak{}Concept} \\
 \texttt{epig:\allowbreak{}Person\allowbreak{}Reference} & 人物言及 & \texttt{hmki:\allowbreak{}Entity\allowbreak{}Reference} \\
 \texttt{epig:\allowbreak{}Place} & 地名 & --- \\
+\texttt{epig:\allowbreak{}Position} & 官職 & \texttt{skos:\allowbreak{}Concept} \\
+\texttt{epig:\allowbreak{}Position\allowbreak{}Tier} & 官職の序列 & \texttt{skos:\allowbreak{}Concept} \\
+\texttt{epig:\allowbreak{}Position\allowbreak{}Type} & 役職種別 & \texttt{skos:\allowbreak{}Concept} \\
 \texttt{epig:\allowbreak{}Province} & 属州 & --- \\
 \texttt{epig:\allowbreak{}Relationship\allowbreak{}Statement} & 関係言及 & \texttt{hmki:\allowbreak{}Statement} \\
-\texttt{epig:\allowbreak{}Social\allowbreak{}Status} & 社会的身分 & --- \\
+\texttt{epig:\allowbreak{}Social\allowbreak{}Status} & 社会的身分 & \texttt{skos:\allowbreak{}Concept} \\
+\texttt{epig:\allowbreak{}Social\allowbreak{}Status\allowbreak{}Statement} & 身分言明 & \texttt{hmki:\allowbreak{}Statement} \\
 \end{longtable}
 
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth} >{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.20\linewidth} >{\raggedright\arraybackslash}p{0.20\linewidth}@{}}
-\caption{epig オントロジー のプロパティ（68 件）}\\
+\caption{epig オントロジー のプロパティ（87 件）}\\
 \toprule
 \textbf{プロパティ URI} & \textbf{ラベル} & \textbf{定義域} & \textbf{値域} \\
 \midrule
@@ -66,6 +73,7 @@
 \texttt{epig:\allowbreak{}birth\allowbreak{}Place} & 出生地 & \texttt{epig:\allowbreak{}Person\allowbreak{}Reference} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}birth\allowbreak{}Place\allowbreak{}Evidence} & 出生地の根拠 & \texttt{epig:\allowbreak{}Person\allowbreak{}Reference} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}birth\allowbreak{}Place\allowbreak{}Normalized} & 出生地(正規化) & \texttt{epig:\allowbreak{}Person\allowbreak{}Reference} & \texttt{xsd:\allowbreak{}string} \\
+\texttt{epig:\allowbreak{}career\allowbreak{}Mentioned\allowbreak{}Before} & 経歴中で直前に言及される {\small (上位: \texttt{hmki:\allowbreak{}mentioned\allowbreak{}Before})} & \texttt{epig:\allowbreak{}Career\allowbreak{}Statement} & \texttt{epig:\allowbreak{}Career\allowbreak{}Statement} \\
 \texttt{epig:\allowbreak{}cognomen} & コグノーメン & \texttt{epig:\allowbreak{}Person\allowbreak{}Reference} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}community\allowbreak{}Description} & 共同体の説明 & \texttt{epig:\allowbreak{}Community\allowbreak{}Reference} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}community\allowbreak{}Type} & 共同体種別 & \texttt{epig:\allowbreak{}Community\allowbreak{}Reference} & \texttt{xsd:\allowbreak{}string} \\
@@ -89,8 +97,12 @@
 \texttt{epig:\allowbreak{}external\allowbreak{}Id} & 外部ID & \texttt{epig:\allowbreak{}External\allowbreak{}Database\allowbreak{}Link} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}external\allowbreak{}Link} & 外部DBリンク & \texttt{epig:\allowbreak{}Inscription} & \texttt{epig:\allowbreak{}External\allowbreak{}Database\allowbreak{}Link} \\
 \texttt{epig:\allowbreak{}findspot} & 出土地 & \texttt{epig:\allowbreak{}Inscription} & \texttt{epig:\allowbreak{}Place} \\
+\texttt{epig:\allowbreak{}funding\allowbreak{}Evidence} & 財源根拠原文 & \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
+\texttt{epig:\allowbreak{}funding\allowbreak{}Type} & 財源種別 & \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Statement} & \texttt{epig:\allowbreak{}Funding\allowbreak{}Type} \\
 \texttt{epig:\allowbreak{}gender} & 性別 & \texttt{epig:\allowbreak{}Person\allowbreak{}Reference} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}gender\allowbreak{}Evidence} & 性別の根拠 & \texttt{epig:\allowbreak{}Person\allowbreak{}Reference} & \texttt{xsd:\allowbreak{}string} \\
+\texttt{epig:\allowbreak{}has\allowbreak{}Object\allowbreak{}Statement} & 対象物言明を持つ & \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Statement} & \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Object\allowbreak{}Statement} \\
+\texttt{epig:\allowbreak{}has\allowbreak{}Social\allowbreak{}Status\allowbreak{}Statement} & 身分言明を持つ & \texttt{epig:\allowbreak{}Person\allowbreak{}Reference} & \texttt{epig:\allowbreak{}Social\allowbreak{}Status\allowbreak{}Statement} \\
 \texttt{epig:\allowbreak{}inscription\allowbreak{}Text} & 碑文テキスト & \texttt{epig:\allowbreak{}Inscription} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}inscription\allowbreak{}Type} & 碑文種別 & \texttt{epig:\allowbreak{}Inscription} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}interpretation\allowbreak{}Notes} & 解釈注記 & \texttt{epig:\allowbreak{}Inscription} & \texttt{xsd:\allowbreak{}string} \\
@@ -100,29 +112,43 @@
 \texttt{epig:\allowbreak{}location\allowbreak{}Evidence} & 役職地の根拠 & \texttt{epig:\allowbreak{}Career\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}location\allowbreak{}Normalized} & 役職地(正規化) & \texttt{epig:\allowbreak{}Career\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}nomen} & ノーメン & \texttt{epig:\allowbreak{}Person\allowbreak{}Reference} & \texttt{xsd:\allowbreak{}string} \\
-\texttt{epig:\allowbreak{}normalized\allowbreak{}Name} & 正規化名 & (\texttt{epig:\allowbreak{}Person\allowbreak{}Reference} $\cup$ \texttt{epig:\allowbreak{}Community\allowbreak{}Reference}) & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}notes} & 注記 & --- & \texttt{xsd:\allowbreak{}string} \\
+\texttt{epig:\allowbreak{}object\allowbreak{}Category} & 寄進対象カテゴリ & (\texttt{epig:\allowbreak{}Benefaction\allowbreak{}Statement} $\cup$ \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Object\allowbreak{}Statement}) & \texttt{epig:\allowbreak{}Object\allowbreak{}Category} \\
+\texttt{epig:\allowbreak{}object\allowbreak{}Category\allowbreak{}Source} & カテゴリ判定の来歴 & (\texttt{epig:\allowbreak{}Benefaction\allowbreak{}Statement} $\cup$ \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Object\allowbreak{}Statement}) & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}object\allowbreak{}Description} & 対象物の説明 & \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
-\texttt{epig:\allowbreak{}object\allowbreak{}Text} & 対象物(原文) & \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
-\texttt{epig:\allowbreak{}object\allowbreak{}Type} & 対象物種別 & \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
+\texttt{epig:\allowbreak{}object\allowbreak{}Subtype} & 寄進対象サブタイプ & (\texttt{epig:\allowbreak{}Benefaction\allowbreak{}Statement} $\cup$ \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Object\allowbreak{}Statement}) & \texttt{epig:\allowbreak{}Object\allowbreak{}Category} \\
+\texttt{epig:\allowbreak{}object\allowbreak{}Text} & 対象物(原文) & (\texttt{epig:\allowbreak{}Benefaction\allowbreak{}Statement} $\cup$ \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Object\allowbreak{}Statement}) & \texttt{xsd:\allowbreak{}string} \\
+\texttt{epig:\allowbreak{}object\allowbreak{}Type} & 対象物種別 & (\texttt{epig:\allowbreak{}Benefaction\allowbreak{}Statement} $\cup$ \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Object\allowbreak{}Statement}) & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}order} & 順序 {\small (関数的プロパティ)} & \texttt{epig:\allowbreak{}Career\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}integer} \\
 \texttt{epig:\allowbreak{}person\allowbreak{}Name} & 人名 & \texttt{epig:\allowbreak{}Person\allowbreak{}Reference} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}pleiades\allowbreak{}Id} & Pleiades ID & \texttt{epig:\allowbreak{}Place} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}position\allowbreak{}Abstract} & 役職(抽象化) & \texttt{epig:\allowbreak{}Career\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
+\texttt{epig:\allowbreak{}position\allowbreak{}Canonical} & 官職(統制語彙) & \texttt{epig:\allowbreak{}Career\allowbreak{}Statement} & \texttt{epig:\allowbreak{}Position} \\
+\texttt{epig:\allowbreak{}position\allowbreak{}Canonical\allowbreak{}Source} & 官職判定の来歴 & \texttt{epig:\allowbreak{}Career\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}position\allowbreak{}Description} & 役職の説明 & \texttt{epig:\allowbreak{}Career\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}position\allowbreak{}Normalized} & 役職名(正規化) & \texttt{epig:\allowbreak{}Career\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}position\allowbreak{}Text} & 役職名(原文) & \texttt{epig:\allowbreak{}Career\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
-\texttt{epig:\allowbreak{}position\allowbreak{}Type} & 役職種別 & \texttt{epig:\allowbreak{}Career\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
+\texttt{epig:\allowbreak{}position\allowbreak{}Tier} & 官職の序列 & (\texttt{epig:\allowbreak{}Career\allowbreak{}Statement} $\cup$ \texttt{epig:\allowbreak{}Position}) & \texttt{epig:\allowbreak{}Position\allowbreak{}Tier} \\
+\texttt{epig:\allowbreak{}position\allowbreak{}Type} & 役職種別 & \texttt{epig:\allowbreak{}Career\allowbreak{}Statement} & \texttt{epig:\allowbreak{}Position\allowbreak{}Type} \\
 \texttt{epig:\allowbreak{}praenomen} & プラエノーメン & \texttt{epig:\allowbreak{}Person\allowbreak{}Reference} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}province} & 属州 & \texttt{epig:\allowbreak{}Inscription} & \texttt{epig:\allowbreak{}Province} \\
 \texttt{epig:\allowbreak{}publication} & 刊行情報 & \texttt{epig:\allowbreak{}Inscription} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}recipient} & 受益者言及 {\small (上位: \texttt{hmki:\allowbreak{}references})} & \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Statement} & (\texttt{epig:\allowbreak{}Person\allowbreak{}Reference} $\cup$ \texttt{epig:\allowbreak{}Community\allowbreak{}Reference}) \\
+\texttt{epig:\allowbreak{}recurrence} & 反復性 & \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}relationship\allowbreak{}Property} & 関係プロパティ & \texttt{epig:\allowbreak{}Relationship\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}relationship\allowbreak{}Type} & 関係種別 & \texttt{epig:\allowbreak{}Relationship\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}script} & スクリプト & \texttt{hmkia:\allowbreak{}Interpretation\allowbreak{}Act} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}social\allowbreak{}Status} & 社会的身分 & \texttt{epig:\allowbreak{}Person\allowbreak{}Reference} & \texttt{xsd:\allowbreak{}string} \\
+\texttt{epig:\allowbreak{}social\allowbreak{}Status\allowbreak{}Category} & 身分カテゴリ & \texttt{epig:\allowbreak{}Social\allowbreak{}Status\allowbreak{}Statement} & \texttt{epig:\allowbreak{}Social\allowbreak{}Status} \\
 \texttt{epig:\allowbreak{}social\allowbreak{}Status\allowbreak{}Evidence} & 身分の根拠 & \texttt{epig:\allowbreak{}Person\allowbreak{}Reference} & \texttt{xsd:\allowbreak{}string} \\
-\texttt{epig:\allowbreak{}source} & 関係起点言及 {\small (上位: \texttt{hmki:\allowbreak{}references})} & \texttt{epig:\allowbreak{}Relationship\allowbreak{}Statement} & \texttt{epig:\allowbreak{}Person\allowbreak{}Reference} \\
+\texttt{epig:\allowbreak{}social\allowbreak{}Status\allowbreak{}Source} & 身分判定の来歴 & \texttt{epig:\allowbreak{}Social\allowbreak{}Status\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
+\texttt{epig:\allowbreak{}social\allowbreak{}Status\allowbreak{}Subtype} & 身分サブタイプ & \texttt{epig:\allowbreak{}Social\allowbreak{}Status\allowbreak{}Statement} & \texttt{epig:\allowbreak{}Social\allowbreak{}Status} \\
+\texttt{epig:\allowbreak{}source} & 関係起点言及 {\small (上位: \texttt{hmki:\allowbreak{}references})} & \texttt{epig:\allowbreak{}Relationship\allowbreak{}Statement} & (\texttt{epig:\allowbreak{}Person\allowbreak{}Reference} $\cup$ \texttt{epig:\allowbreak{}Community\allowbreak{}Reference}) \\
+\texttt{epig:\allowbreak{}status\allowbreak{}Certainty} & 身分判定の確信度 & \texttt{epig:\allowbreak{}Social\allowbreak{}Status\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
+\texttt{epig:\allowbreak{}status\allowbreak{}Evidence} & 身分の根拠(原文) & \texttt{epig:\allowbreak{}Social\allowbreak{}Status\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
+\texttt{epig:\allowbreak{}status\allowbreak{}Rank} & 位階 & \texttt{epig:\allowbreak{}Social\allowbreak{}Status\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
+\texttt{epig:\allowbreak{}status\allowbreak{}Reasoning} & 身分判定の理由 & \texttt{epig:\allowbreak{}Social\allowbreak{}Status\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}subject} & 主体人物言及 {\small (上位: \texttt{hmki:\allowbreak{}references})} & \texttt{epig:\allowbreak{}Career\allowbreak{}Statement} & \texttt{epig:\allowbreak{}Person\allowbreak{}Reference} \\
 \texttt{epig:\allowbreak{}target} & 関係対象言及 {\small (上位: \texttt{hmki:\allowbreak{}references})} & \texttt{epig:\allowbreak{}Relationship\allowbreak{}Statement} & (\texttt{epig:\allowbreak{}Person\allowbreak{}Reference} $\cup$ \texttt{epig:\allowbreak{}Community\allowbreak{}Reference}) \\
+\texttt{epig:\allowbreak{}victory\allowbreak{}Title} & 勝利称号の対象 & \texttt{epig:\allowbreak{}Career\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
 \end{longtable}

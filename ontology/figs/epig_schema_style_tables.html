@@ -37,24 +37,31 @@ footer { margin-top:32px; color:var(--muted); font-size:10.5px; }
 <code>owl:deprecated</code> のエントリは除外している。
 </p>
 
-<p class="caption">表　epig オントロジー のクラス（11 件）</p>
+<p class="caption">表　epig オントロジー のクラス（18 件）</p>
 <table class="sform"><thead><tr>
 <th style="width:30%">クラス URI</th><th style="width:38%">ラベル</th><th>上位クラス</th>
 </tr></thead><tbody>
+<tr><td class="uri"><code>epig:BenefactionObjectStatement</code></td><td class="label">寄進対象物言明</td><td class="val"><code>hmki:Statement</code></td></tr>
 <tr><td class="uri"><code>epig:BenefactionStatement</code></td><td class="label">寄進言及</td><td class="val"><code>hmki:Statement</code></td></tr>
 <tr><td class="uri"><code>epig:CareerStatement</code></td><td class="label">経歴言及</td><td class="val"><code>hmki:Statement</code></td></tr>
 <tr><td class="uri"><code>epig:CommunityReference</code></td><td class="label">共同体言及</td><td class="val"><code>hmki:EntityReference</code></td></tr>
 <tr><td class="uri"><code>epig:DivinityType</code></td><td class="label">神格タイプ</td><td class="val"><span class="none">—</span></td></tr>
 <tr><td class="uri"><code>epig:ExternalDatabaseLink</code></td><td class="label">外部DBリンク</td><td class="val"><span class="none">—</span></td></tr>
+<tr><td class="uri"><code>epig:FundingType</code></td><td class="label">財源種別</td><td class="val"><code>skos:Concept</code></td></tr>
 <tr><td class="uri"><code>epig:Inscription</code></td><td class="label">碑文</td><td class="val"><code>hmkp:Source</code></td></tr>
+<tr><td class="uri"><code>epig:ObjectCategory</code></td><td class="label">寄進対象カテゴリ</td><td class="val"><code>skos:Concept</code></td></tr>
 <tr><td class="uri"><code>epig:PersonReference</code></td><td class="label">人物言及</td><td class="val"><code>hmki:EntityReference</code></td></tr>
 <tr><td class="uri"><code>epig:Place</code></td><td class="label">地名</td><td class="val"><span class="none">—</span></td></tr>
+<tr><td class="uri"><code>epig:Position</code></td><td class="label">官職</td><td class="val"><code>skos:Concept</code></td></tr>
+<tr><td class="uri"><code>epig:PositionTier</code></td><td class="label">官職の序列</td><td class="val"><code>skos:Concept</code></td></tr>
+<tr><td class="uri"><code>epig:PositionType</code></td><td class="label">役職種別</td><td class="val"><code>skos:Concept</code></td></tr>
 <tr><td class="uri"><code>epig:Province</code></td><td class="label">属州</td><td class="val"><span class="none">—</span></td></tr>
 <tr><td class="uri"><code>epig:RelationshipStatement</code></td><td class="label">関係言及</td><td class="val"><code>hmki:Statement</code></td></tr>
-<tr><td class="uri"><code>epig:SocialStatus</code></td><td class="label">社会的身分</td><td class="val"><span class="none">—</span></td></tr>
+<tr><td class="uri"><code>epig:SocialStatus</code></td><td class="label">社会的身分</td><td class="val"><code>skos:Concept</code></td></tr>
+<tr><td class="uri"><code>epig:SocialStatusStatement</code></td><td class="label">身分言明</td><td class="val"><code>hmki:Statement</code></td></tr>
 </tbody></table>
 
-<p class="caption">表　epig オントロジー のプロパティ（68 件）</p>
+<p class="caption">表　epig オントロジー のプロパティ（87 件）</p>
 <table class="sform"><thead><tr>
 <th style="width:22%">プロパティ URI</th><th style="width:34%">ラベル</th>
 <th style="width:22%">定義域</th><th style="width:22%">値域</th>
@@ -68,6 +75,7 @@ footer { margin-top:32px; color:var(--muted); font-size:10.5px; }
 <tr><td class="uri"><code>epig:birthPlace</code></td><td class="label">出生地</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:birthPlaceEvidence</code></td><td class="label">出生地の根拠</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:birthPlaceNormalized</code></td><td class="label">出生地(正規化)</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:careerMentionedBefore</code></td><td class="label">経歴中で直前に言及される <span class="note">(上位: <code>hmki:mentionedBefore</code>)</span></td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>epig:CareerStatement</code></td></tr>
 <tr><td class="uri"><code>epig:cognomen</code></td><td class="label">コグノーメン</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:communityDescription</code></td><td class="label">共同体の説明</td><td class="val"><code>epig:CommunityReference</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:communityType</code></td><td class="label">共同体種別</td><td class="val"><code>epig:CommunityReference</code></td><td class="val"><code>xsd:string</code></td></tr>
@@ -91,8 +99,12 @@ footer { margin-top:32px; color:var(--muted); font-size:10.5px; }
 <tr><td class="uri"><code>epig:externalId</code></td><td class="label">外部ID</td><td class="val"><code>epig:ExternalDatabaseLink</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:externalLink</code></td><td class="label">外部DBリンク</td><td class="val"><code>epig:Inscription</code></td><td class="val"><code>epig:ExternalDatabaseLink</code></td></tr>
 <tr><td class="uri"><code>epig:findspot</code></td><td class="label">出土地</td><td class="val"><code>epig:Inscription</code></td><td class="val"><code>epig:Place</code></td></tr>
+<tr><td class="uri"><code>epig:fundingEvidence</code></td><td class="label">財源根拠原文</td><td class="val"><code>epig:BenefactionStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:fundingType</code></td><td class="label">財源種別</td><td class="val"><code>epig:BenefactionStatement</code></td><td class="val"><code>epig:FundingType</code></td></tr>
 <tr><td class="uri"><code>epig:gender</code></td><td class="label">性別</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:genderEvidence</code></td><td class="label">性別の根拠</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:hasObjectStatement</code></td><td class="label">対象物言明を持つ</td><td class="val"><code>epig:BenefactionStatement</code></td><td class="val"><code>epig:BenefactionObjectStatement</code></td></tr>
+<tr><td class="uri"><code>epig:hasSocialStatusStatement</code></td><td class="label">身分言明を持つ</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>epig:SocialStatusStatement</code></td></tr>
 <tr><td class="uri"><code>epig:inscriptionText</code></td><td class="label">碑文テキスト</td><td class="val"><code>epig:Inscription</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:inscriptionType</code></td><td class="label">碑文種別</td><td class="val"><code>epig:Inscription</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:interpretationNotes</code></td><td class="label">解釈注記</td><td class="val"><code>epig:Inscription</code></td><td class="val"><code>xsd:string</code></td></tr>
@@ -102,31 +114,45 @@ footer { margin-top:32px; color:var(--muted); font-size:10.5px; }
 <tr><td class="uri"><code>epig:locationEvidence</code></td><td class="label">役職地の根拠</td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:locationNormalized</code></td><td class="label">役職地(正規化)</td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:nomen</code></td><td class="label">ノーメン</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>epig:normalizedName</code></td><td class="label">正規化名</td><td class="val">(<code>epig:PersonReference</code> ∪ <code>epig:CommunityReference</code>)</td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:notes</code></td><td class="label">注記</td><td class="val"><span class="none">—</span></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:objectCategory</code></td><td class="label">寄進対象カテゴリ</td><td class="val">(<code>epig:BenefactionStatement</code> ∪ <code>epig:BenefactionObjectStatement</code>)</td><td class="val"><code>epig:ObjectCategory</code></td></tr>
+<tr><td class="uri"><code>epig:objectCategorySource</code></td><td class="label">カテゴリ判定の来歴</td><td class="val">(<code>epig:BenefactionStatement</code> ∪ <code>epig:BenefactionObjectStatement</code>)</td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:objectDescription</code></td><td class="label">対象物の説明</td><td class="val"><code>epig:BenefactionStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>epig:objectText</code></td><td class="label">対象物(原文)</td><td class="val"><code>epig:BenefactionStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>epig:objectType</code></td><td class="label">対象物種別</td><td class="val"><code>epig:BenefactionStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:objectSubtype</code></td><td class="label">寄進対象サブタイプ</td><td class="val">(<code>epig:BenefactionStatement</code> ∪ <code>epig:BenefactionObjectStatement</code>)</td><td class="val"><code>epig:ObjectCategory</code></td></tr>
+<tr><td class="uri"><code>epig:objectText</code></td><td class="label">対象物(原文)</td><td class="val">(<code>epig:BenefactionStatement</code> ∪ <code>epig:BenefactionObjectStatement</code>)</td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:objectType</code></td><td class="label">対象物種別</td><td class="val">(<code>epig:BenefactionStatement</code> ∪ <code>epig:BenefactionObjectStatement</code>)</td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:order</code></td><td class="label">順序 <span class="note">(関数的プロパティ)</span></td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>xsd:integer</code></td></tr>
 <tr><td class="uri"><code>epig:personName</code></td><td class="label">人名</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:pleiadesId</code></td><td class="label">Pleiades ID</td><td class="val"><code>epig:Place</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:positionAbstract</code></td><td class="label">役職(抽象化)</td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:positionCanonical</code></td><td class="label">官職(統制語彙)</td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>epig:Position</code></td></tr>
+<tr><td class="uri"><code>epig:positionCanonicalSource</code></td><td class="label">官職判定の来歴</td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:positionDescription</code></td><td class="label">役職の説明</td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:positionNormalized</code></td><td class="label">役職名(正規化)</td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:positionText</code></td><td class="label">役職名(原文)</td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>epig:positionType</code></td><td class="label">役職種別</td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:positionTier</code></td><td class="label">官職の序列</td><td class="val">(<code>epig:CareerStatement</code> ∪ <code>epig:Position</code>)</td><td class="val"><code>epig:PositionTier</code></td></tr>
+<tr><td class="uri"><code>epig:positionType</code></td><td class="label">役職種別</td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>epig:PositionType</code></td></tr>
 <tr><td class="uri"><code>epig:praenomen</code></td><td class="label">プラエノーメン</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:province</code></td><td class="label">属州</td><td class="val"><code>epig:Inscription</code></td><td class="val"><code>epig:Province</code></td></tr>
 <tr><td class="uri"><code>epig:publication</code></td><td class="label">刊行情報</td><td class="val"><code>epig:Inscription</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:recipient</code></td><td class="label">受益者言及 <span class="note">(上位: <code>hmki:references</code>)</span></td><td class="val"><code>epig:BenefactionStatement</code></td><td class="val">(<code>epig:PersonReference</code> ∪ <code>epig:CommunityReference</code>)</td></tr>
+<tr><td class="uri"><code>epig:recurrence</code></td><td class="label">反復性</td><td class="val"><code>epig:BenefactionStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:relationshipProperty</code></td><td class="label">関係プロパティ</td><td class="val"><code>epig:RelationshipStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:relationshipType</code></td><td class="label">関係種別</td><td class="val"><code>epig:RelationshipStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:script</code></td><td class="label">スクリプト</td><td class="val"><code>hmkia:InterpretationAct</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:socialStatus</code></td><td class="label">社会的身分</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:socialStatusCategory</code></td><td class="label">身分カテゴリ</td><td class="val"><code>epig:SocialStatusStatement</code></td><td class="val"><code>epig:SocialStatus</code></td></tr>
 <tr><td class="uri"><code>epig:socialStatusEvidence</code></td><td class="label">身分の根拠</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>epig:source</code></td><td class="label">関係起点言及 <span class="note">(上位: <code>hmki:references</code>)</span></td><td class="val"><code>epig:RelationshipStatement</code></td><td class="val"><code>epig:PersonReference</code></td></tr>
+<tr><td class="uri"><code>epig:socialStatusSource</code></td><td class="label">身分判定の来歴</td><td class="val"><code>epig:SocialStatusStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:socialStatusSubtype</code></td><td class="label">身分サブタイプ</td><td class="val"><code>epig:SocialStatusStatement</code></td><td class="val"><code>epig:SocialStatus</code></td></tr>
+<tr><td class="uri"><code>epig:source</code></td><td class="label">関係起点言及 <span class="note">(上位: <code>hmki:references</code>)</span></td><td class="val"><code>epig:RelationshipStatement</code></td><td class="val">(<code>epig:PersonReference</code> ∪ <code>epig:CommunityReference</code>)</td></tr>
+<tr><td class="uri"><code>epig:statusCertainty</code></td><td class="label">身分判定の確信度</td><td class="val"><code>epig:SocialStatusStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:statusEvidence</code></td><td class="label">身分の根拠(原文)</td><td class="val"><code>epig:SocialStatusStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:statusRank</code></td><td class="label">位階</td><td class="val"><code>epig:SocialStatusStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:statusReasoning</code></td><td class="label">身分判定の理由</td><td class="val"><code>epig:SocialStatusStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:subject</code></td><td class="label">主体人物言及 <span class="note">(上位: <code>hmki:references</code>)</span></td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>epig:PersonReference</code></td></tr>
 <tr><td class="uri"><code>epig:target</code></td><td class="label">関係対象言及 <span class="note">(上位: <code>hmki:references</code>)</span></td><td class="val"><code>epig:RelationshipStatement</code></td><td class="val">(<code>epig:PersonReference</code> ∪ <code>epig:CommunityReference</code>)</td></tr>
+<tr><td class="uri"><code>epig:victoryTitle</code></td><td class="label">勝利称号の対象</td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
 </tbody></table>
 
 <footer>自動生成元: <code>ontology/epig_ontology.ttl</code> ·
