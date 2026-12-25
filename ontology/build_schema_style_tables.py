@@ -37,7 +37,7 @@ LAYERS = [
         "prefix": "hmkp",
         "uri": "urn:himiko:ontology:physical:",
         "file": "himiko_physical.ttl",
-        "title_ja": "史料物理層",
+        "title_ja": "史料テキスト層",
         "color": "#3b82f6",
     },
     {

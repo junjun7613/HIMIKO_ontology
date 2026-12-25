@@ -32,14 +32,14 @@ LAYERS = [
         "prefix": "hmkp",
         "uri": "urn:himiko:ontology:physical:",
         "file": "himiko_physical.ttl",
-        "title_ja": "史料物理層",
+        "title_ja": "史料テキスト層",
         "color": "#3b82f6",
     },
     {
         "prefix": "hmktei",
         "uri": "urn:himiko:ontology:physical:tei:",
         "file": "himiko_physical_tei.ttl",
-        "title_ja": "史料物理層 — TEI 変換プロファイル",
+        "title_ja": "史料テキスト層 — TEI 変換プロファイル",
         "color": "#60a5fa",
     },
     {

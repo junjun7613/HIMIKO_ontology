@@ -29,8 +29,8 @@ LAYERS = [
         "prefix": "hmkp",
         "uri": "urn:himiko:ontology:physical:",
         "file": "himiko_physical.ttl",
-        "title_ja": "史料物理層",
-        "title_en": "Physical Layer",
+        "title_ja": "史料テキスト層",
+        "title_en": "Textual Layer",
         "color": "#3b82f6",
         "intro_ja": (
             "史料そのものの物質的・文字情報的特徴を記述する層。"
@@ -50,15 +50,15 @@ LAYERS = [
         "prefix": "hmktei",
         "uri": "urn:himiko:ontology:physical:tei:",
         "file": "himiko_physical_tei.ttl",
-        "title_ja": "史料物理層 — TEI 変換プロファイル",
-        "title_en": "Physical Layer — TEI Conversion Profile",
+        "title_ja": "史料テキスト層 — TEI 変換プロファイル",
+        "title_en": "Textual Layer — TEI Conversion Profile",
         "color": "#60a5fa",
         "intro_ja": (
             "TEI/EDCS の要素・属性に由来する、アノテーションの種別クラスと細目プロパティを定義するプロファイル。"
             "アノテーション種別は oa:Annotation のサブクラス (欠損 hmktei:Gap、略号 hmktei:Abbr など) として"
             "表現し、欠損理由 (reason)・単位 (unit) などの細目プロパティは対応する種別クラスを domain とする。"
             "これらは特定の入力フォーマット (TEI Guidelines) の語彙に対応するものであり、史料種別に依存しない"
-            "抽象的枠組みである物理層コアからは意図的に分離してある。各クラス・プロパティは対応する TEI の"
+            "抽象的枠組みであるテキスト層コアからは意図的に分離してある。各クラス・プロパティは対応する TEI の"
             "要素・属性を rdfs:seeAlso で示す。互換用の文字列プロパティ hmktei:kind は移行期のため残置 (deprecated)。"
         ),
         "intro_en": (
@@ -66,7 +66,7 @@ LAYERS = [
             "and attributes. Annotation kinds are modelled as subclasses of oa:Annotation (e.g. hmktei:Gap for "
             "lacunae, hmktei:Abbr for abbreviations), and detail properties such as gap reason and unit are scoped "
             "to the corresponding kind class via rdfs:domain. These correspond to the vocabulary of a specific input "
-            "format (TEI Guidelines) and are deliberately separated from the physical-layer core, a "
+            "format (TEI Guidelines) and are deliberately separated from the textual-layer core, a "
             "source-type-independent abstract framework. Each class or property points to the corresponding TEI "
             "element or attribute via rdfs:seeAlso. The legacy string property hmktei:kind is retained during the "
             "migration period (deprecated)."
@@ -801,11 +801,11 @@ def build_html(g: Graph) -> str:
           <dt>{bi("オントロジーIRI", "Ontology IRI")}</dt><dd><code>urn:himiko:ontology</code></dd>
           <dt>{bi("バージョン", "Version")}</dt><dd>0.2 (2026-07-12)</dd>
           <dt>{bi("作成者", "Creator")}</dt><dd>HIMIKO project</dd>
-          <dt>{bi("レイヤ", "Layers")}</dt><dd>hmkp (Physical) · hmki (Intrinsic) · hmke (Extrinsic) · hmkia (Interpretation)</dd>
+          <dt>{bi("レイヤ", "Layers")}</dt><dd>hmkp (Textual) · hmki (Intrinsic) · hmke (Extrinsic) · hmkia (Interpretation)</dd>
         </dl>
       </div>
-      <p data-lang="ja">HIMIKO は、歴史史料に関わる知識を「史料物理層」「史料内在知識層」「外在知識層」の三層に分け、それらを横断する「解釈行為 Interpretation Act」を独立リソースとして位置付けることで、史料の物理的・文字的特徴からその意味内容、外部典拠、そして知識生成に関わる解釈行為までを一貫した知識グラフとして表現する概念モデルである。本ページは、HIMIKO を実装する 4 層のオントロジー (hmkp, hmki, hmke, hmkia) の全クラス・プロパティを Turtle 定義から自動生成した参照ドキュメントである。</p>
-      <p data-lang="en">HIMIKO is a conceptual model that partitions knowledge about historical sources into three layers—Physical, Intrinsic-Knowledge, and Extrinsic-Knowledge—and treats the researcher's Interpretation Act as an independent resource that cuts across all of them. In doing so it represents the physical and textual features of a source, its semantic content, its external references, and the interpretation acts involved in producing that knowledge as a single coherent knowledge graph. This page is a reference document auto-generated from the Turtle definitions of the four ontologies (hmkp, hmki, hmke, hmkia) that implement HIMIKO.</p>
+      <p data-lang="ja">HIMIKO は、歴史史料に関わる知識を「史料テキスト層」「史料内在知識層」「外在知識層」の三層に分け、それらを横断する「解釈行為 Interpretation Act」を独立リソースとして位置付けることで、史料の物理的・文字的特徴からその意味内容、外部典拠、そして知識生成に関わる解釈行為までを一貫した知識グラフとして表現する概念モデルである。本ページは、HIMIKO を実装する 4 層のオントロジー (hmkp, hmki, hmke, hmkia) の全クラス・プロパティを Turtle 定義から自動生成した参照ドキュメントである。</p>
+      <p data-lang="en">HIMIKO is a conceptual model that partitions knowledge about historical sources into three layers—Textual, Intrinsic-Knowledge, and Extrinsic-Knowledge—and treats the researcher's Interpretation Act as an independent resource that cuts across all of them. In doing so it represents the physical and textual features of a source, its semantic content, its external references, and the interpretation acts involved in producing that knowledge as a single coherent knowledge graph. This page is a reference document auto-generated from the Turtle definitions of the four ontologies (hmkp, hmki, hmke, hmkia) that implement HIMIKO.</p>
     </section>
 
     <section id="namespaces">

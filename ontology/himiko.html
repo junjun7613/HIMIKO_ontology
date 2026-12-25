@@ -180,7 +180,7 @@ html[lang="en"] img[data-lang="ja"] { display: none; }
   <li><a href="#vowl"><span data-lang="ja">インタラクティブ可視化 (WebVOWL)</span><span data-lang="en">Interactive Ontology (WebVOWL)</span></a></li>
   <li><a href="#summary"><span data-lang="ja">要約</span><span data-lang="en">Summary</span></a></li>
 </ul>
-<h2 style="color:#3b82f6">hmkp: <span data-lang="ja">史料物理層</span><span data-lang="en">Physical Layer</span></h2>
+<h2 style="color:#3b82f6">hmkp: <span data-lang="ja">史料テキスト層</span><span data-lang="en">Textual Layer</span></h2>
 <ul>
   <li><a href="#hmkp-classes"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></a>
     <ul>
@@ -205,7 +205,7 @@ html[lang="en"] img[data-lang="ja"] { display: none; }
       <li class="sub"><a href="#hmkp-textContent"><code>hmkp:textContent</code></a></li>
     </ul></li>
 </ul>
-<h2 style="color:#60a5fa">hmktei: <span data-lang="ja">史料物理層 — TEI 変換プロファイル</span><span data-lang="en">Physical Layer — TEI Conversion Profile</span></h2>
+<h2 style="color:#60a5fa">hmktei: <span data-lang="ja">史料テキスト層 — TEI 変換プロファイル</span><span data-lang="en">Textual Layer — TEI Conversion Profile</span></h2>
 <ul>
   <li><a href="#hmktei-classes"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></a>
     <ul>
@@ -350,11 +350,11 @@ html[lang="en"] img[data-lang="ja"] { display: none; }
           <dt><span data-lang="ja">オントロジーIRI</span><span data-lang="en">Ontology IRI</span></dt><dd><code>urn:himiko:ontology</code></dd>
           <dt><span data-lang="ja">バージョン</span><span data-lang="en">Version</span></dt><dd>0.2 (2026-07-12)</dd>
           <dt><span data-lang="ja">作成者</span><span data-lang="en">Creator</span></dt><dd>HIMIKO project</dd>
-          <dt><span data-lang="ja">レイヤ</span><span data-lang="en">Layers</span></dt><dd>hmkp (Physical) · hmki (Intrinsic) · hmke (Extrinsic) · hmkia (Interpretation)</dd>
+          <dt><span data-lang="ja">レイヤ</span><span data-lang="en">Layers</span></dt><dd>hmkp (Textual) · hmki (Intrinsic) · hmke (Extrinsic) · hmkia (Interpretation)</dd>
         </dl>
       </div>
-      <p data-lang="ja">HIMIKO は、歴史史料に関わる知識を「史料物理層」「史料内在知識層」「外在知識層」の三層に分け、それらを横断する「解釈行為 Interpretation Act」を独立リソースとして位置付けることで、史料の物理的・文字的特徴からその意味内容、外部典拠、そして知識生成に関わる解釈行為までを一貫した知識グラフとして表現する概念モデルである。本ページは、HIMIKO を実装する 4 層のオントロジー (hmkp, hmki, hmke, hmkia) の全クラス・プロパティを Turtle 定義から自動生成した参照ドキュメントである。</p>
-      <p data-lang="en">HIMIKO is a conceptual model that partitions knowledge about historical sources into three layers—Physical, Intrinsic-Knowledge, and Extrinsic-Knowledge—and treats the researcher's Interpretation Act as an independent resource that cuts across all of them. In doing so it represents the physical and textual features of a source, its semantic content, its external references, and the interpretation acts involved in producing that knowledge as a single coherent knowledge graph. This page is a reference document auto-generated from the Turtle definitions of the four ontologies (hmkp, hmki, hmke, hmkia) that implement HIMIKO.</p>
+      <p data-lang="ja">HIMIKO は、歴史史料に関わる知識を「史料テキスト層」「史料内在知識層」「外在知識層」の三層に分け、それらを横断する「解釈行為 Interpretation Act」を独立リソースとして位置付けることで、史料の物理的・文字的特徴からその意味内容、外部典拠、そして知識生成に関わる解釈行為までを一貫した知識グラフとして表現する概念モデルである。本ページは、HIMIKO を実装する 4 層のオントロジー (hmkp, hmki, hmke, hmkia) の全クラス・プロパティを Turtle 定義から自動生成した参照ドキュメントである。</p>
+      <p data-lang="en">HIMIKO is a conceptual model that partitions knowledge about historical sources into three layers—Textual, Intrinsic-Knowledge, and Extrinsic-Knowledge—and treats the researcher's Interpretation Act as an independent resource that cuts across all of them. In doing so it represents the physical and textual features of a source, its semantic content, its external references, and the interpretation acts involved in producing that knowledge as a single coherent knowledge graph. This page is a reference document auto-generated from the Turtle definitions of the four ontologies (hmkp, hmki, hmke, hmkia) that implement HIMIKO.</p>
     </section>
 
     <section id="namespaces">
@@ -366,8 +366,8 @@ html[lang="en"] img[data-lang="ja"] { display: none; }
           <td><strong><span data-lang="ja">説明</span><span data-lang="en">Description</span></strong></td>
         </tr></thead>
         <tbody>
-<tr><td><code>hmkp</code></td><td><code>urn:himiko:ontology:physical:</code></td><td><span data-lang="ja">史料物理層</span><span data-lang="en">Physical Layer</span></td></tr>
-<tr><td><code>hmktei</code></td><td><code>urn:himiko:ontology:physical:tei:</code></td><td><span data-lang="ja">史料物理層 — TEI 変換プロファイル</span><span data-lang="en">Physical Layer — TEI Conversion Profile</span></td></tr>
+<tr><td><code>hmkp</code></td><td><code>urn:himiko:ontology:physical:</code></td><td><span data-lang="ja">史料テキスト層</span><span data-lang="en">Textual Layer</span></td></tr>
+<tr><td><code>hmktei</code></td><td><code>urn:himiko:ontology:physical:tei:</code></td><td><span data-lang="ja">史料テキスト層 — TEI 変換プロファイル</span><span data-lang="en">Textual Layer — TEI Conversion Profile</span></td></tr>
 <tr><td><code>hmki</code></td><td><code>urn:himiko:ontology:intrinsic:</code></td><td><span data-lang="ja">史料内在知識層</span><span data-lang="en">Intrinsic Knowledge Layer</span></td></tr>
 <tr><td><code>hmke</code></td><td><code>urn:himiko:ontology:extrinsic:</code></td><td><span data-lang="ja">外在知識層</span><span data-lang="en">Extrinsic Knowledge Layer</span></td></tr>
 <tr><td><code>hmkia</code></td><td><code>urn:himiko:ontology:interpretation:</code></td><td><span data-lang="ja">解釈行為層</span><span data-lang="en">Interpretation Act Layer</span></td></tr>
@@ -423,8 +423,8 @@ html[lang="en"] img[data-lang="ja"] { display: none; }
     <section id="summary">
       <h2><span data-lang="ja">要約</span><span data-lang="en">Summary</span></h2>
       <div class="summary-row">
-        <div class="summary-card" style="background:#3b82f6"><h3><span data-lang="ja">史料物理層</span><span data-lang="en">Physical Layer</span> <code style="background:rgba(255,255,255,0.2); color:#fff">hmkp:</code></h3><div><span class="n">4</span> <span class="k"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></span> · <span class="n">4</span> <span class="k"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Obj Prop</span></span> · <span class="n">5</span> <span class="k"><span data-lang="ja">データプロパティ</span><span data-lang="en">Data Prop</span></span></div></div>
-<div class="summary-card" style="background:#60a5fa"><h3><span data-lang="ja">史料物理層 — TEI 変換プロファイル</span><span data-lang="en">Physical Layer — TEI Conversion Profile</span> <code style="background:rgba(255,255,255,0.2); color:#fff">hmktei:</code></h3><div><span class="n">13</span> <span class="k"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></span> · <span class="n">0</span> <span class="k"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Obj Prop</span></span> · <span class="n">7</span> <span class="k"><span data-lang="ja">データプロパティ</span><span data-lang="en">Data Prop</span></span></div></div>
+        <div class="summary-card" style="background:#3b82f6"><h3><span data-lang="ja">史料テキスト層</span><span data-lang="en">Textual Layer</span> <code style="background:rgba(255,255,255,0.2); color:#fff">hmkp:</code></h3><div><span class="n">4</span> <span class="k"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></span> · <span class="n">4</span> <span class="k"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Obj Prop</span></span> · <span class="n">5</span> <span class="k"><span data-lang="ja">データプロパティ</span><span data-lang="en">Data Prop</span></span></div></div>
+<div class="summary-card" style="background:#60a5fa"><h3><span data-lang="ja">史料テキスト層 — TEI 変換プロファイル</span><span data-lang="en">Textual Layer — TEI Conversion Profile</span> <code style="background:rgba(255,255,255,0.2); color:#fff">hmktei:</code></h3><div><span class="n">13</span> <span class="k"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></span> · <span class="n">0</span> <span class="k"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Obj Prop</span></span> · <span class="n">7</span> <span class="k"><span data-lang="ja">データプロパティ</span><span data-lang="en">Data Prop</span></span></div></div>
 <div class="summary-card" style="background:#f59e0b"><h3><span data-lang="ja">史料内在知識層</span><span data-lang="en">Intrinsic Knowledge Layer</span> <code style="background:rgba(255,255,255,0.2); color:#fff">hmki:</code></h3><div><span class="n">2</span> <span class="k"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></span> · <span class="n">9</span> <span class="k"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Obj Prop</span></span> · <span class="n">3</span> <span class="k"><span data-lang="ja">データプロパティ</span><span data-lang="en">Data Prop</span></span></div></div>
 <div class="summary-card" style="background:#10b981"><h3><span data-lang="ja">外在知識層</span><span data-lang="en">Extrinsic Knowledge Layer</span> <code style="background:rgba(255,255,255,0.2); color:#fff">hmke:</code></h3><div><span class="n">6</span> <span class="k"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></span> · <span class="n">14</span> <span class="k"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Obj Prop</span></span> · <span class="n">14</span> <span class="k"><span data-lang="ja">データプロパティ</span><span data-lang="en">Data Prop</span></span></div></div>
 <div class="summary-card" style="background:#8b5cf6"><h3><span data-lang="ja">解釈行為層</span><span data-lang="en">Interpretation Act Layer</span> <code style="background:rgba(255,255,255,0.2); color:#fff">hmkia:</code></h3><div><span class="n">6</span> <span class="k"><span data-lang="ja">クラス</span><span data-lang="en">Classes</span></span> · <span class="n">5</span> <span class="k"><span data-lang="ja">オブジェクトプロパティ</span><span data-lang="en">Obj Prop</span></span> · <span class="n">3</span> <span class="k"><span data-lang="ja">データプロパティ</span><span data-lang="en">Data Prop</span></span></div></div>
@@ -436,7 +436,7 @@ html[lang="en"] img[data-lang="ja"] { display: none; }
     </section>
 
 <section id="layer-hmkp">
-<h2 id="hmkp" style="border-bottom-color:#3b82f6"><span data-lang="ja">史料物理層</span><span data-lang="en">Physical Layer</span> — <code>hmkp:</code></h2>
+<h2 id="hmkp" style="border-bottom-color:#3b82f6"><span data-lang="ja">史料テキスト層</span><span data-lang="en">Textual Layer</span> — <code>hmkp:</code></h2>
 <div class="layer-intro" style="border-left-color:#3b82f6"><span data-lang="ja">史料そのものの物質的・文字情報的特徴を記述する層。Source (物理的媒体) が bears によって Text (テキスト) を担い、Text は Character の連結リストとして展開される。Annotation は Character 範囲を hasRange (startChar / endChar) で指定する。現行の ATAG 実装で最も稠密に構築されているのがこの層である。</span><span data-lang="en">Layer for describing the material and textual characteristics of the source itself. A Source (physical medium) bears a Text via bears, and Text is expanded as a linked list of Characters. Annotation specifies a Character range via hasRange (startChar / endChar). This layer is the most densely modelled in the current ATAG implementation.</span></div>
 <details class="section-group" id="hmkp-classes">
   <summary><span data-lang="ja">クラス</span><span data-lang="en">Classes</span> <span class="count">(4)</span></summary>
@@ -676,8 +676,8 @@ EDH 由来なら "HD000001"、パピルスなら Trismegistos ID など)。
 </details>
 </section>
 <section id="layer-hmktei">
-<h2 id="hmktei" style="border-bottom-color:#60a5fa"><span data-lang="ja">史料物理層 — TEI 変換プロファイル</span><span data-lang="en">Physical Layer — TEI Conversion Profile</span> — <code>hmktei:</code></h2>
-<div class="layer-intro" style="border-left-color:#60a5fa"><span data-lang="ja">TEI/EDCS の要素・属性に由来する、アノテーションの種別クラスと細目プロパティを定義するプロファイル。アノテーション種別は oa:Annotation のサブクラス (欠損 hmktei:Gap、略号 hmktei:Abbr など) として表現し、欠損理由 (reason)・単位 (unit) などの細目プロパティは対応する種別クラスを domain とする。これらは特定の入力フォーマット (TEI Guidelines) の語彙に対応するものであり、史料種別に依存しない抽象的枠組みである物理層コアからは意図的に分離してある。各クラス・プロパティは対応する TEI の要素・属性を rdfs:seeAlso で示す。互換用の文字列プロパティ hmktei:kind は移行期のため残置 (deprecated)。</span><span data-lang="en">A profile defining annotation kind classes and fine-grained properties derived from TEI/EDCS elements and attributes. Annotation kinds are modelled as subclasses of oa:Annotation (e.g. hmktei:Gap for lacunae, hmktei:Abbr for abbreviations), and detail properties such as gap reason and unit are scoped to the corresponding kind class via rdfs:domain. These correspond to the vocabulary of a specific input format (TEI Guidelines) and are deliberately separated from the physical-layer core, a source-type-independent abstract framework. Each class or property points to the corresponding TEI element or attribute via rdfs:seeAlso. The legacy string property hmktei:kind is retained during the migration period (deprecated).</span></div>
+<h2 id="hmktei" style="border-bottom-color:#60a5fa"><span data-lang="ja">史料テキスト層 — TEI 変換プロファイル</span><span data-lang="en">Textual Layer — TEI Conversion Profile</span> — <code>hmktei:</code></h2>
+<div class="layer-intro" style="border-left-color:#60a5fa"><span data-lang="ja">TEI/EDCS の要素・属性に由来する、アノテーションの種別クラスと細目プロパティを定義するプロファイル。アノテーション種別は oa:Annotation のサブクラス (欠損 hmktei:Gap、略号 hmktei:Abbr など) として表現し、欠損理由 (reason)・単位 (unit) などの細目プロパティは対応する種別クラスを domain とする。これらは特定の入力フォーマット (TEI Guidelines) の語彙に対応するものであり、史料種別に依存しない抽象的枠組みであるテキスト層コアからは意図的に分離してある。各クラス・プロパティは対応する TEI の要素・属性を rdfs:seeAlso で示す。互換用の文字列プロパティ hmktei:kind は移行期のため残置 (deprecated)。</span><span data-lang="en">A profile defining annotation kind classes and fine-grained properties derived from TEI/EDCS elements and attributes. Annotation kinds are modelled as subclasses of oa:Annotation (e.g. hmktei:Gap for lacunae, hmktei:Abbr for abbreviations), and detail properties such as gap reason and unit are scoped to the corresponding kind class via rdfs:domain. These correspond to the vocabulary of a specific input format (TEI Guidelines) and are deliberately separated from the textual-layer core, a source-type-independent abstract framework. Each class or property points to the corresponding TEI element or attribute via rdfs:seeAlso. The legacy string property hmktei:kind is retained during the migration period (deprecated).</span></div>
 <details class="section-group" id="hmktei-classes">
   <summary><span data-lang="ja">クラス</span><span data-lang="en">Classes</span> <span class="count">(13)</span></summary>
 <article class="entity class" id="hmktei-Abbr" style="border-left-color:#60a5fa">
