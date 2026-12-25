@@ -8,6 +8,8 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oa:   <http://www.w3.org/ns/oa#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix crm:  <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmtex: <http://www.cidoc-crm.org/extensions/crmtex/> .
 
 #################################################################
 #    Ontology metadata
@@ -48,9 +50,21 @@ oa:Annotation をそのまま用いることにした。hmkp:Annotation は oa:A
 2.2.0 では、アノテーションの用途を Web Annotation の oa:motivatedBy で書き分けることにした。
 校訂やテキスト構造 (行・省略の展開・欠損・補いなど) のアノテーションは oa:describing、
 範囲をイベント言及・エンティティ言及 (oa:hasBody) に結ぶアノテーションは oa:identifying、
-文字と画像の領域の対応は oa:linking とする。"""@ja ;
+文字と画像の領域の対応は oa:linking とする。
+
+2.3.0 では、版の本文が依拠する資料 (データベースのレコードや刊本) を、版から prov:wasDerivedFrom で示すことにした。
+テキストの URI に既存のデータベースの番号を用いても、それは目録番号を名前に借りているだけであり、
+テキストの同一性は特定の資料の読みに依存しない。
+
+2.4.0 では、hmkp:mentions の domain を hmkp:Text から hmkp:TextVersion に改めた。
+何に言及しているかは本文の読みについての判断であり、読みが改まれば言及も変わりうるためである。
+これにより Text は、担い手の上に書かれた (刻まれた) テキストそのものという物理的な側に位置づけられる。
+そこで CIDOC CRM と CRMtex 2.0 に対応づけた: hmkp:Source ⊑ crm:E22_Human-Made_Object、
+hmkp:Text ⊑ crmtex:TX1_Written_Text、hmkp:bears ⊑ crm:P56_bears_feature、hmkp:TextVersion ⊑ crm:E90_Symbolic_Object。
+版とテキストの関係は、prov:specializationOf (一般的なものを限定したもの) から、
+読みとその対象の関係である hmkp:isReadingOf (prov:wasDerivedFrom の下位) に改めた。"""@ja ;
     dcterms:creator "HIMIKO project" ;
-    owl:versionInfo "2.2.0" .
+    owl:versionInfo "2.4.0" .
 
 #################################################################
 #    Classes
@@ -61,23 +75,35 @@ hmkp:Source a owl:Class ;
     rdfs:comment """史料そのものが有する物質的実体 (碑文の石材、パピルス、写本の紙・冊子など)。
 テキスト情報を担う物理的な媒体を表現する。1 つの Source は hmkp:bears によって Text を担う。
 1 つの媒体が複数のテキストを担うこと (両面の碑文、刻み直し、パリンプセストなど) もある。
-史料内在知識層への接続は、媒体ではなくテキストが持つ (hmkp:mentions は hmkp:Text から伸びる)。"""@ja .
+史料内在知識層への接続は、媒体ではなくテキストの版が持つ (hmkp:mentions は hmkp:TextVersion から伸びる)。
+CIDOC CRM の E22 Human-Made Object の下位クラスである。E22 はあらゆる人工物を含むので、
+テキストを担う物に限るためにこのクラスを設ける。"""@ja ;
+    rdfs:subClassOf crm:E22_Human-Made_Object .
 
 hmkp:Text a owl:Class ;
     rdfs:label "Text"@en , "テキスト"@ja ;
-    rdfs:comment """1 つの碑文または書簡に相当するテキスト。本文の読みが改まっても同じ URI を保つ。
-本文そのもの (hmkp:textContent) は、その時々の版 (hmkp:TextVersion) が持つ。
-テキストが言及するイベントとエンティティ (史料内在知識層) へは hmkp:mentions で結ぶ。"""@ja ;
-    rdfs:subClassOf prov:Entity .
+    rdfs:comment """担い手 (Source) の上に書かれた (刻まれた) テキストそのもの。1 つの碑文、または書簡の 1 つの証本に相当する。
+読み (版) の対象であり、読みが改まっても同じ URI を保つ。本文の読みそのもの (hmkp:textContent) は版 (hmkp:TextVersion) が持ち、
+版は hmkp:isReadingOf でこのテキストを指す。テキストが言及するイベントとエンティティ (史料内在知識層) へは、版から hmkp:mentions で結ぶ。
+CRMtex の TX1 Written Text (担い手の上の、言語の単位に体系的に対応する目に見える痕跡) の下位クラスである。
+TX1 には文字列の一部 (TX7 Written Text Segment) や個々の字形 (TX9 Glyph) も含まれるので、
+テキストの全体として読みの対象となるものに限るためにこのクラスを設ける。
+写本で伝わるテキストでは、写本ごとに別のテキストとなる。
+URI に既存のデータベースの番号 (例: EDCS の目録番号) を用いることがあるが、それは目録番号を名前に借りているだけであり、
+テキストの同一性は特定の資料の読みに依存しない。本文がどの資料の読みに基づくかは、版の来歴 (prov:wasDerivedFrom) で示す。"""@ja ;
+    rdfs:subClassOf prov:Entity , crmtex:TX1_Written_Text .
 
 hmkp:TextVersion a owl:Class ;
     rdfs:label "Text Version"@en , "テキストの版"@ja ;
-    rdfs:comment """ある時点のテキストの本文。URI は本文の内容のハッシュを含む
-(例: urn:himiko:resource:text:EDCS-00000007/v/3fa9c2e1)。同じ本文からは常に同じ URI が得られる。
-元のテキストには prov:specializationOf で、直前の版には prov:wasRevisionOf で結ぶ。
+    rdfs:comment """テキストのある読みによる本文 (校訂者による省略の展開や欠損の補いを含む)。URI は本文の内容のハッシュを含む
+(<テキスト>/v/<本文の SHA-256 の先頭 8 桁>)。同じ本文からは常に同じ URI が得られる。
+本文が依拠する資料 (データベースのレコードや刊本) は prov:wasDerivedFrom で示す。
+読みの対象であるテキストには hmkp:isReadingOf で、直前の版には prov:wasRevisionOf で結ぶ。
 アノテーションの位置は常にいずれかの版の本文上の位置であり、本文が改まっても古い範囲指定の意味は変わらない。
-現在の版は、他のいかなる版からも prov:wasRevisionOf で参照されていない版である。"""@ja ;
-    rdfs:subClassOf prov:Entity .
+現在の版は、他のいかなる版からも prov:wasRevisionOf で参照されていない版である。
+CIDOC CRM の E90 Symbolic Object の下位クラスである。碑面にない字 (省略の展開や補い) を含むので、
+CRMtex の TX12 Grapheme Sequence (碑面の字の並び) ではなく、その上位の E90 に対応させる。"""@ja ;
+    rdfs:subClassOf prov:Entity , crm:E90_Symbolic_Object .
 
 hmkp:Character a owl:Class ;
     rdfs:label "Character"@en , "文字"@ja ;
@@ -107,22 +133,43 @@ oa:hasSelector に oa:TextPositionSelector (oa:start, oa:end) と oa:TextQuoteSe
 
 hmkp:bears a owl:ObjectProperty ;
     rdfs:label "bears (source → text)"@en , "テキストを担う"@ja ;
-    rdfs:comment "史料 (Source) がその物質的媒体上に担うテキスト (Text)。"@ja ;
+    rdfs:comment """史料 (Source) がその物質的媒体上に担うテキスト (Text)。
+CIDOC CRM の P56 bears feature (物がその上の特徴を担う) の下位プロパティである。
+P56 は傷や彩色などあらゆる特徴に及ぶので、テキストを担う関係に限るためにこのプロパティを設ける。
+CRMtex は担い手から書く面 (TX4 Writing Field) を経てテキストに至る (TXP2 includes) が、
+書く面を区別しない場合の近道にあたる。"""@ja ;
+    rdfs:subPropertyOf crm:P56_bears_feature ;
     rdfs:domain hmkp:Source ;
     rdfs:range hmkp:Text .
 
+hmkp:isReadingOf a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "is reading of (text version → text)"@en , "読みの対象"@ja ;
+    rdfs:comment """版 (TextVersion) が、その読みの対象であるテキスト (Text) を指す。
+版はテキストを限定したもの (prov:specializationOf) ではなく、テキストを読んだ結果であるので、
+prov:wasDerivedFrom の下位プロパティとする。
+CRMtex で、読みの行為 (TX5 Text Recognition) が書かれたテキストを用い (TXP14)、
+その結果を記号の並びとして記録する (TXP15) 経路の近道にあたる。
+2.3.0 までは prov:specializationOf で結んでいた。"""@ja ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:domain hmkp:TextVersion ;
+    rdfs:range hmkp:Text .
+
 hmkp:mentions a owl:ObjectProperty ;
-    rdfs:label "mentions (text → statement / entity reference)"@en , "言及する"@ja ;
-    rdfs:comment """テキスト (Text) がその内容として言及するイベント (Statement) またはエンティティ言及 (EntityReference)。
+    rdfs:label "mentions (text version → statement / entity reference)"@en , "言及する"@ja ;
+    rdfs:comment """テキストの版 (TextVersion) がその内容として言及するイベント (Statement) またはエンティティ言及 (EntityReference)。
 史料のテキストが意味的内容 (史料内在知識層) に接続することを示す。言及するのは媒体ではなくテキストであり、
 1 つの媒体が複数のテキストを担う場合にも、どのテキストの言及かが区別される。
-版 (TextVersion) ではなく URI の変わらない Text から結ぶので、本文の読みが改まってもこの接続は保たれる。
+何に言及しているかは本文の読みについての判断であるから、版から結ぶ。
+同じ碑文に別の資料の読み (別の版) があれば、言及はそれぞれの読みについて区別される。
+新しい版ができたとき、言及を新しい版に結び直すことは、その言及が新しい読みでも成り立つという判断である。
+テキストが現在言及するものは、現在の版 (他の版から prov:wasRevisionOf で参照されていない版) の言及として求める
+(SPARQL では ?v hmkp:isReadingOf ?text ; hmkp:mentions ?m)。
 Statement や EntityReference がテキストのどの範囲に基づくかは、その範囲を対象とし、
 Statement / EntityReference を oa:hasBody とする oa:Annotation で表現する。
 range に EntityReference を含めるのは、いかなる Statement にも参加しないエンティティ言及
 (例: 碑文中で単に名を挙げられるだけの共同体) が存在するためである。
-1.x では domain を hmkp:Source としていた。"""@ja ;
-    rdfs:domain hmkp:Text ;
+1.x では domain を hmkp:Source、2.0.0〜2.3.0 では hmkp:Text としていた。"""@ja ;
+    rdfs:domain hmkp:TextVersion ;
     rdfs:range [ a owl:Class ; owl:unionOf ( hmki:Statement hmki:EntityReference ) ] .
 
 #################################################################

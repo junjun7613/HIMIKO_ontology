@@ -1,4 +1,4 @@
-"""HIMIKO: テキスト層から解釈層までのつながりのモデル概念図 (テキスト層 2.2.0 / 内在知識層 0.5.0)。
+"""HIMIKO: テキスト層から解釈層までのつながりのモデル概念図 (テキスト層 2.4.0 / 内在知識層 0.5.0)。
 
 出力: himiko_layer_chain.png (同じフォルダ)
 """
@@ -64,7 +64,7 @@ def B(b):  return (b["x"], b["y"] - b["h"] / 2)
 
 ax.text(0.1, 10.6, "HIMIKO：史料のテキストから解釈行為までのつながり", fontsize=15, weight="bold",
         color=INK, va="center")
-ax.text(0.1, 10.22, "史料テキスト層 2.2.0（旧称：史料物理層。接頭辞 hmkp: は不変）／ 内在知識層 0.5.0 ／ 解釈層 0.4.0。太字の黒矢印は HIMIKO の語彙、灰色の矢印は既存の語彙"
+ax.text(0.1, 10.22, "史料テキスト層 2.4.0（旧称：史料物理層。接頭辞 hmkp: は不変）／ 内在知識層 0.5.0 ／ 解釈層 0.4.0。太字の黒矢印は HIMIKO の語彙、灰色の矢印は既存の語彙"
         "（W3C Web Annotation の oa:、PROV-O の prov:、HiCO の hico:）。\n破線の箱は記述があるときだけ作るリソース。",
         fontsize=8.8, color=GREY, va="center")
 
@@ -75,9 +75,9 @@ band(11.6, 16.05, 2.95, 9.95, "extr", "史料外在知識層 hmke:", "史料を�
 band(0.05, 16.05, -0.2, 2.75, "intp", "解釈層 hmkia:", "誰が・いつ・何に基づいて作ったか")
 
 # ---- 物理層 ----
-src = box(1.15, 8.2, 1.95, 0.75, "hmkp:Source", "phys", "石材・パピルスなど")
-txt = box(4.05, 8.2, 2.3, 0.75, "hmkp:Text", "phys", "碑文 1 件（URI は不変）")
-ver = box(4.05, 6.5, 2.3, 1.05, "hmkp:TextVersion", "phys", ".../text:EDCS-…/v/<hash>", ["hmkp:textContent"])
+src = box(1.15, 8.2, 1.95, 0.75, "hmkp:Source", "phys", "石材など（E22 の下位）")
+txt = box(4.05, 8.2, 2.3, 0.75, "hmkp:Text", "phys", "刻まれたテキスト（TX1 の下位）")
+ver = box(4.05, 6.5, 2.3, 1.05, "hmkp:TextVersion", "phys", "読みによる本文（E90 の下位）", ["hmkp:textContent", "prov:wasDerivedFrom（依拠した資料）"])
 chr_ = box(1.15, 6.5, 1.95, 1.05, "hmkp:Character", "phys", "<版>/char/<位置>", ["hmkp:offset, hmkp:char"],
            dashed=True)
 img = box(1.15, 4.75, 1.95, 0.8, "oa:Annotation", "phys", "文字と画像の対応", ["motivatedBy oa:linking"], dashed=True)
@@ -90,7 +90,7 @@ ann = box(6.75, 4.75, 1.8, 1.0, "oa:Annotation", "phys", "版の本文の範囲�
           ["motivatedBy", "describing / identifying"], tsize=9.6)
 
 edge(R(src), L(txt), "hmkp:bears", INK, ly=8.37)
-edge(T(ver), B(txt), "prov:specializationOf", EXT, lx=4.05, ly=7.4)
+edge(T(ver), B(txt), "hmkp:isReadingOf", INK, lx=4.05, ly=7.4)
 ax.add_patch(FancyArrowPatch((5.2, 6.73), (5.2, 6.27), arrowstyle="-|>", mutation_scale=12, lw=1.2, color=EXT,
                              connectionstyle="arc3,rad=-1.6", zorder=2))
 ax.text(5.78, 6.5, "prov:wasRevisionOf\n（前の版）", fontsize=7.8, color=EXT, ha="left", va="center",
@@ -120,11 +120,10 @@ ref = box(9.68, 4.75, 3.05, 1.05, "hmki:EntityReference", "intr", "人物・場�
 edge(B(stm), T(ref), "hmki:references", INK, lx=9.68, ly=5.62)
 edge(R(ann), L(ref), "oa:hasBody", EXT, ly=4.9, size=7.8)
 edge((7.0, 5.15), L(stm), "oa:hasBody", EXT, lx=7.95, ly=6.05, size=7.8)
-# Text → Statement / EntityReference
-ax.plot([4.05, 4.05, 9.68], [8.58, 9.02, 9.02], color=INK, lw=1.3, zorder=2)
-edge((9.68, 9.02), T(stm), "", INK)
-ax.text(6.85, 9.02, "hmkp:mentions（→ Statement / EntityReference）", fontsize=8.4, color=INK, ha="center",
-        va="center", family=["Menlo", "Hiragino Sans"], bbox=dict(fc=LAYER["phys"][0], ec="none", pad=0.6))
+# TextVersion → Statement / EntityReference（言及は読み＝版についての判断）
+edge((5.2, 6.9), (8.155, 6.9), "", INK)
+ax.text(6.68, 7.12, "hmkp:mentions（→ Statement / EntityReference）", fontsize=7.8, color=INK, ha="center",
+        va="center", family=["Menlo", "Hiragino Sans"], bbox=dict(fc=LAYER["phys"][0], ec="none", pad=0.4))
 
 # ---- 外在知識層 ----
 ent = box(14.0, 6.5, 3.0, 0.95, "hmke:Entity", "extr", "史料を越えた実体（人物・都市など）")

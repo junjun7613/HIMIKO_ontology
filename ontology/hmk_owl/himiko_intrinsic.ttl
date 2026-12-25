@@ -26,7 +26,7 @@ Statement / EntityReference を oa:hasBody とするアノテーションであ�
 EntityReference は史料横断的な普遍的実体ではなく、あくまでその史料における一回的な言及である。
 0.5.0 で、文字ごとのノード (hmkp:Character) を直接指していた語 (Statement からの hmki:mentions、
 EntityReference からの hmki:hasRange / hmki:startChar / hmki:endChar。いずれも 0.4.0 で非推奨) を削除した。
-テキスト単位の「このテキストがこの言及を含む」は hmkp:mentions (Text → Statement / EntityReference) で表す。"""@ja ;
+テキスト単位の「このテキストがこの言及を含む」は hmkp:mentions (TextVersion → Statement / EntityReference) で表す。"""@ja ;
     dcterms:creator "HIMIKO project" ;
     owl:versionInfo "0.5.0" ;
     owl:imports <urn:himiko:ontology:physical> .
