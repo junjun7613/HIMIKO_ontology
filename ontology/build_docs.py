@@ -33,17 +33,20 @@ LAYERS = [
         "title_en": "Textual Layer",
         "color": "#3b82f6",
         "intro_ja": (
-            "史料そのものの物質的・文字情報的特徴を記述する層。"
-            "Source (物理的媒体) が bears によって Text (テキスト) を担い、"
-            "Text は Character の連結リストとして展開される。"
-            "Annotation は Character 範囲を hasRange (startChar / endChar) で指定する。"
-            "現行の ATAG 実装で最も稠密に構築されているのがこの層である。"
+            "史料が担うテキストと、その本文の上の位置を記述する層。"
+            "Source（物理的媒体）が bears によって Text（書かれたテキストそのもの）を担い、その読みによる本文は TextVersion（版）が保持する。"
+            "版は isReadingOf によって読みの対象である Text を指し、mentions によって史料内在知識層の言及に結ばれる。"
+            "本文の範囲は、文字ごとのノードではなく、版の上の位置を対象とする Web Annotation（oa:Annotation）で指定する。"
+            "Character は、字形や画像上の領域など、その文字自体に記述が付く場合にだけ作る。"
+            "旧称は「史料物理層」で、接頭辞 hmkp は互換のため変えていない。"
         ),
         "intro_en": (
-            "Layer for describing the material and textual characteristics of the source itself. "
-            "A Source (physical medium) bears a Text via bears, and Text is expanded as a linked list of Characters. "
-            "Annotation specifies a Character range via hasRange (startChar / endChar). "
-            "This layer is the most densely modelled in the current ATAG implementation."
+            "Layer for describing the texts that a source bears and positions within them. "
+            "A Source (physical medium) bears a Text (the text as written), and each reading of it is held by a TextVersion. "
+            "A version points to the Text it reads via isReadingOf, and is linked via mentions to the mentions in the Intrinsic Knowledge Layer. "
+            "Ranges of text are specified not by per-character nodes but by Web Annotations (oa:Annotation) that target positions in a version. "
+            "A Character is created only when the character itself carries a description, such as its letter form or its region in an image. "
+            "This layer was formerly called the Physical Layer; the prefix hmkp is unchanged for compatibility."
         ),
     },
     {
@@ -82,14 +85,14 @@ LAYERS = [
         "intro_ja": (
             "史料に記述された意味内容を構造化する層。Statement (イベント言及) を意味内容記述の"
             "基本単位とし、その構成要素として EntityReference を用いる。"
-            "Statement は Character を直接 mentions することで史料上の根拠を保持し、"
-            "EntityReference は hasRange によって指し示すテキスト範囲を明示する。"
+            "Statement と EntityReference がテキストのどの範囲に基づくかは、その範囲を対象とし、これらを oa:hasBody とする"
+            "史料テキスト層のアノテーション（oa:Annotation）で示す。"
         ),
         "intro_en": (
             "Layer for structuring the semantic content described in a source. "
             "Statement (event mention) is the basic unit of semantic description, with EntityReference as its constituent. "
-            "A Statement directly mentions Characters to preserve textual evidence, and EntityReference makes its "
-            "referenced text range explicit through hasRange."
+            "The text range on which a Statement or EntityReference is based is indicated by an annotation (oa:Annotation) "
+            "in the Textual Layer that targets the range and has the Statement or EntityReference as its oa:hasBody."
         ),
     },
     {
@@ -122,15 +125,17 @@ LAYERS = [
         "color": "#8b5cf6",
         "intro_ja": (
             "三層すべてのデータ生成に介在する研究者の「解釈」を独立したリソースとして実体化する層。"
-            "Annotation・Statement・EntityInContext などは generatedBy によって必ず"
-            " InterpretationAct を参照する。InterpretationAct 同士は supports / critiques / revises "
-            "などで再帰的に接続される。基本モデルは HiCO を踏襲する。"
+            "Annotation・Statement・EntityInContext などは、prov:wasGeneratedBy によって、それを生成した InterpretationAct を参照する。"
+            "InterpretationAct 同士は、支持（cito:agreesWith）・批判（cito:disagreesWith）・修正（revises）の関係で結ばれる。"
+            "抽出結果の妥当性の評価は AssessmentAct として記録する。"
+            "基本モデルは HiCO を踏襲し、主体・時刻・依拠資料などは PROV-O などの既存の語彙で記述する。"
         ),
         "intro_en": (
             "Layer that materialises the researcher's interpretation—present in the data generation of all three layers—"
-            "as an independent resource. Annotation, Statement, EntityInContext, and others always reference an "
-            "InterpretationAct via generatedBy. Interpretation Acts are recursively linked to each other with "
-            "supports / critiques / revises. The base model follows HiCO."
+            "as an independent resource. Annotation, Statement, EntityInContext, and others refer to the InterpretationAct that generated them via prov:wasGeneratedBy. "
+            "Interpretation Acts are linked to each other by agreement (cito:agreesWith), disagreement (cito:disagreesWith), and revision (revises). "
+            "Assessments of the validity of extracted results are recorded as AssessmentActs. "
+            "The base model follows HiCO, while agents, times, and the sources relied upon are described with existing vocabularies such as PROV-O."
         ),
     },
 ]
