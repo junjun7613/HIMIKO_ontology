@@ -1212,10 +1212,10 @@ epig:recipient a owl:ObjectProperty ;
 
 epig:source a owl:ObjectProperty ;
     rdfs:label "source"@en , "関係起点言及"@ja ;
-    rdfs:comment "RelationshipStatement の起点となる言及。hmki:references のサブプロパティ。"@ja ;
+    rdfs:comment "RelationshipStatement の起点となる言及。共同体が奉献者である場合は共同体言及。hmki:references のサブプロパティ。"@ja ;
     rdfs:subPropertyOf hmki:references ;
     rdfs:domain epig:RelationshipStatement ;
-    rdfs:range epig:PersonReference .
+    rdfs:range [ a owl:Class ; owl:unionOf ( epig:PersonReference epig:CommunityReference ) ] .
 
 epig:target a owl:ObjectProperty ;
     rdfs:label "target"@en , "関係対象言及"@ja ;
@@ -1554,11 +1554,11 @@ epig:benefactionText a owl:DatatypeProperty ;
 
 epig:objectText a owl:DatatypeProperty ;
     rdfs:label "object text"@en , "対象物(原文)"@ja ;
-    rdfs:domain epig:BenefactionStatement ; rdfs:range xsd:string .
+    rdfs:domain [ a owl:Class ; owl:unionOf ( epig:BenefactionStatement epig:BenefactionObjectStatement ) ] ; rdfs:range xsd:string .
 
 epig:objectType a owl:DatatypeProperty ;
     rdfs:label "object type"@en , "対象物種別"@ja ;
-    rdfs:domain epig:BenefactionStatement ; rdfs:range xsd:string .
+    rdfs:domain [ a owl:Class ; owl:unionOf ( epig:BenefactionStatement epig:BenefactionObjectStatement ) ] ; rdfs:range xsd:string .
 
 epig:objectDescription a owl:DatatypeProperty ;
     rdfs:label "object description"@en , "対象物の説明"@ja ;
