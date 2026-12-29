@@ -117,7 +117,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 <tr><td class="uri"><code>hmkp:mentions</code></td><td class="label">言及する</td><td class="val"><code>hmkp:TextVersion</code></td><td class="val"><code>(hmki:Statement ∪ hmki:EntityReference)</code></td></tr>
 <tr><td class="uri"><code>hmkp:offset</code></td><td class="label">位置 <span class="note">(関数的プロパティ)</span></td><td class="val"><code>hmkp:Character</code></td><td class="val"><code>xsd:nonNegativeInteger</code></td></tr>
 <tr><td class="uri"><code>hmkp:origPlace</code></td><td class="label">出土地</td><td class="val"><code>(hmkp:Source ∪ hmkp:Text)</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>hmkp:sourceId</code></td><td class="label">史料識別子 <span class="note">(関数的プロパティ)</span></td><td class="val"><code>hmkp:Text</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>hmkp:sourceId</code></td><td class="label">史料識別子 <span class="note">(関数的プロパティ)</span></td><td class="val"><code>(hmkp:Source ∪ hmkp:Text)</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>hmkp:textContent</code></td><td class="label">本文 <span class="note">(関数的プロパティ)</span></td><td class="val"><code>hmkp:TextVersion</code></td><td class="val"><code>xsd:string</code></td></tr>
   </tbody>
 </table>
@@ -161,7 +161,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 <tr><td class="uri"><code>hmke:TimeSpan</code></td><td class="label">時間幅</td><td class="val"><span class="none">—</span></td></tr>
   </tbody>
 </table>
-<p class="caption">表 6　外在知識層 のプロパティ（28 件）</p>
+<p class="caption">表 6　外在知識層 のプロパティ（23 件）</p>
 <table class="sform">
   <thead><tr><th style="width:22%">プロパティ URI</th><th style="width:34%">ラベル</th><th style="width:22%">定義域</th><th style="width:22%">値域</th></tr></thead>
   <tbody>
@@ -172,16 +172,11 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 <tr><td class="uri"><code>hmke:endsAtEvent</code></td><td class="label">出来事の終了をもって終わる <span class="note">(上位: <code>hmke:eventUntil</code>, <code>owltime:intervalFinishes</code>)</span></td><td class="val"><code>hmke:EntityInContext</code></td><td class="val"><code>hmke:Event</code></td></tr>
 <tr><td class="uri"><code>hmke:endsWithEvent</code></td><td class="label">出来事の開始と同時に終わる <span class="note">(上位: <code>hmke:eventUntil</code>, <code>owltime:intervalMeets</code>)</span></td><td class="val"><code>hmke:EntityInContext</code></td><td class="val"><code>hmke:Event</code></td></tr>
 <tr><td class="uri"><code>hmke:entityType</code></td><td class="label">実体種別</td><td class="val"><code>hmke:Entity</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>hmke:eventLabel</code></td><td class="label">出来事の記述</td><td class="val"><code>hmke:Event</code></td><td class="val"><span class="none">—</span></td></tr>
 <tr><td class="uri"><code>hmke:eventSince</code></td><td class="label">開始基準となる出来事</td><td class="val"><code>hmke:EntityInContext</code></td><td class="val"><code>hmke:Event</code></td></tr>
 <tr><td class="uri"><code>hmke:eventUntil</code></td><td class="label">終了基準となる出来事</td><td class="val"><code>hmke:EntityInContext</code></td><td class="val"><code>hmke:Event</code></td></tr>
 <tr><td class="uri"><code>hmke:hasLocation</code></td><td class="label">所在地</td><td class="val"><code>hmke:EntityInContext</code></td><td class="val"><code>hmke:Location</code></td></tr>
 <tr><td class="uri"><code>hmke:hasRole</code></td><td class="label">社会的地位・官職</td><td class="val"><code>hmke:EntityInContext</code></td><td class="val"><code>hmke:Role</code></td></tr>
 <tr><td class="uri"><code>hmke:hasTimeSpan</code></td><td class="label">時間幅</td><td class="val"><code>(hmke:EntityInContext ∪ hmke:Event)</code></td><td class="val"><code>hmke:TimeSpan</code></td></tr>
-<tr><td class="uri"><code>hmke:label</code></td><td class="label">正準名</td><td class="val"><code>hmke:Entity</code></td><td class="val"><span class="none">—</span></td></tr>
-<tr><td class="uri"><code>hmke:lat</code></td><td class="label">緯度</td><td class="val"><code>hmke:Location</code></td><td class="val"><code>xsd:decimal</code></td></tr>
-<tr><td class="uri"><code>hmke:locationLabel</code></td><td class="label">場所の名称</td><td class="val"><code>hmke:Location</code></td><td class="val"><span class="none">—</span></td></tr>
-<tr><td class="uri"><code>hmke:long</code></td><td class="label">経度</td><td class="val"><code>hmke:Location</code></td><td class="val"><code>xsd:decimal</code></td></tr>
 <tr><td class="uri"><code>hmke:memberOf</code></td><td class="label">所属集団</td><td class="val"><code>hmke:EntityInContext</code></td><td class="val"><code>hmke:Entity</code></td></tr>
 <tr><td class="uri"><code>hmke:mentionedAsPrecedent</code></td><td class="label">先行する出来事として言及</td><td class="val"><code>hmke:Event</code></td><td class="val"><code>hmke:Event</code></td></tr>
 <tr><td class="uri"><code>hmke:possibleSince</code></td><td class="label">可能な始期の下限</td><td class="val"><code>hmke:TimeSpan</code></td><td class="val"><code>(xsd:gYear ∪ xsd:gYearMonth ∪ xsd:date)</code></td></tr>

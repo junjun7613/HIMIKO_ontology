@@ -187,8 +187,10 @@ hmkp:sourceId a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:comment """史料に付与された外部識別子。特定のデータベースに依存しない汎用プロパティで、
 値には識別子を発行した体系の接頭辞を含む形式を推奨する (例: EDCS 由来なら "EDCS-47400376"、
 EDH 由来なら "HD000001"、パピルスなら Trismegistos ID など)。
-どの体系に属する史料かは値の接頭辞または上位クラス (プロジェクト側で定義する碑文・書簡等) で判別する。"""@ja ;
-    rdfs:domain hmkp:Text ;
+どの体系に属する史料かは値の接頭辞または上位クラス (プロジェクト側で定義する碑文・書簡等) で判別する。
+特定の体系の識別子は、本プロパティの下位プロパティとしてプロジェクト側で定義してよい (例: epig:edcsId)。
+Source (媒体) にも Text にも付与されうる。"""@ja ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( hmkp:Source hmkp:Text ) ] ;
     rdfs:range xsd:string .
 
 hmkp:origPlace a owl:DatatypeProperty ;

@@ -174,6 +174,7 @@ footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border
   <li class="sub"><a href="#epig-deathPlaceNormalized"><code>epig:deathPlaceNormalized</code></a></li>
   <li class="sub"><a href="#epig-deathPlaceSource"><code>epig:deathPlaceSource</code></a></li>
   <li class="sub"><a href="#epig-divinityClassificationReasoning"><code>epig:divinityClassificationReasoning</code></a></li>
+  <li class="sub"><a href="#epig-edcsId"><code>epig:edcsId</code></a></li>
   <li class="sub"><a href="#epig-ethnicity"><code>epig:ethnicity</code></a></li>
   <li class="sub"><a href="#epig-ethnicityEvidence"><code>epig:ethnicityEvidence</code></a></li>
   <li class="sub"><a href="#epig-evidence"><code>epig:evidence</code></a></li>
@@ -275,7 +276,7 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、資料テ�
     <section id="summary">
       <h2>Summary</h2>
       <div class="summary-row">
-        <div class="summary-card" style="background:var(--accent)"><h3>Classes</h3><div><span class="n">18</span> <span class="k">owl:Class</span></div></div><div class="summary-card" style="background:#6366f1"><h3>Object Properties</h3><div><span class="n">21</span> <span class="k">owl:ObjectProperty</span></div></div><div class="summary-card" style="background:#10b981"><h3>Datatype Properties</h3><div><span class="n">63</span> <span class="k">owl:DatatypeProperty</span></div></div><div class="summary-card" style="background:var(--hmki-color)"><h3>Related hmki</h3><div><span class="n">5</span> <span class="k">imported entities</span></div></div>
+        <div class="summary-card" style="background:var(--accent)"><h3>Classes</h3><div><span class="n">18</span> <span class="k">owl:Class</span></div></div><div class="summary-card" style="background:#6366f1"><h3>Object Properties</h3><div><span class="n">21</span> <span class="k">owl:ObjectProperty</span></div></div><div class="summary-card" style="background:#10b981"><h3>Datatype Properties</h3><div><span class="n">64</span> <span class="k">owl:DatatypeProperty</span></div></div><div class="summary-card" style="background:var(--hmki-color)"><h3>Related hmki</h3><div><span class="n">5</span> <span class="k">imported entities</span></div></div>
       </div>
     </section>
 
@@ -1081,6 +1082,23 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
 <dl class="meta">
   <dt>Domain</dt><dd><a href="#epig-PersonReference">epig:PersonReference</a></dd>
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
+</dl>
+</article>
+<article class="entity datatypeproperty" id="epig-edcsId" style="border-left-color:#10b981">
+<header>
+  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
+  <span class="kind-badge functional">functional</span>
+  <h4><code>epig:edcsId</code></h4>
+  <p class="label">EDCS ID</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#edcsId</code></p>
+</header>
+<p class="comment">碑文の EDCS 目録番号 (例: "EDCS-04001256")。HIMIKO の資料識別子
+hmkp:sourceId の下位プロパティ。EDCS の番号は碑文データの基本的な参照の拠点となるため、
+識別子の体系を明示する専用のプロパティとして残す。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-Inscription">epig:Inscription</a></dd>
+  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
+  <dt>Super-property</dt><dd><a href="urn:himiko:ontology:physical:sourceId" rel="external" target="_blank">hmkp:sourceId</a></dd>
 </dl>
 </article>
 <article class="entity datatypeproperty" id="epig-ethnicity" style="border-left-color:#10b981">

@@ -127,7 +127,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
     <th>合計</th>
   </tr></thead>
   <tbody>
-<tr><td class="name"><code>epig</code> — 碑文経歴オントロジー</td><td>18</td><td>21</td><td>63</td><td><strong>102</strong></td></tr>
+<tr><td class="name"><code>epig</code> — 碑文経歴オントロジー</td><td>18</td><td>21</td><td>64</td><td><strong>103</strong></td></tr>
   </tbody>
 </table>
 
@@ -196,7 +196,7 @@ SPARQL のプロパティパス (epig:careerMentionedBefore+) で、テキスト
 <tr><td class="qname"><code>epig:target</code></td><td>関係対象言及</td><td class="dr">epig:RelationshipStatement</td><td class="dr">(epig:PersonReference ∪ epig:CommunityReference)</td><td class="dr">hmki:references</td><td style="text-align:center"><span class="none">—</span></td><td class="def">RelationshipStatement の対象となる言及。hmki:references のサブプロパティ。</td></tr>
   </tbody>
 </table>
-<h3>データプロパティ (Datatype Properties) — 63 件</h3>
+<h3>データプロパティ (Datatype Properties) — 64 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:18%">QName</th><th style="width:12%">ラベル</th><th style="width:12%">ドメイン</th><th style="width:12%">レンジ</th><th style="width:12%">上位プロパティ</th><th style="width:5%">属性</th><th>定義</th></tr></thead>
   <tbody>
@@ -226,6 +226,9 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
 <tr><td class="qname"><code>epig:deathPlaceNormalized</code></td><td>没地(正規化)</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:deathPlaceSource</code></td><td>没地の出典</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:divinityClassificationReasoning</code></td><td>神格分類の根拠</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
+<tr><td class="qname"><code>epig:edcsId</code></td><td>EDCS ID</td><td class="dr">epig:Inscription</td><td class="dr">xsd:string</td><td class="dr">hmkp:sourceId</td><td style="text-align:center"><span class="func">Func</span></td><td class="def">碑文の EDCS 目録番号 (例: &quot;EDCS-04001256&quot;)。HIMIKO の資料識別子
+hmkp:sourceId の下位プロパティ。EDCS の番号は碑文データの基本的な参照の拠点となるため、
+識別子の体系を明示する専用のプロパティとして残す。</td></tr>
 <tr><td class="qname"><code>epig:ethnicity</code></td><td>民族</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:ethnicityEvidence</code></td><td>民族の根拠</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:evidence</code></td><td>根拠テキスト</td><td class="dr">(epig:CommunityReference ∪ epig:RelationshipStatement ∪ epig:PersonReference)</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">碑文中の根拠となるテキスト。</td></tr>

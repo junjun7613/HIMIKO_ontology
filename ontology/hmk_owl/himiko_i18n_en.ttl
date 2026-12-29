@@ -47,7 +47,7 @@ hmkp:offset rdfs:comment """Zero-based position of this Character in the text of
 
 hmkp:textContent rdfs:comment """The text of a text version. Annotation positions (oa:start, oa:end) and character positions (hmkp:offset) are zero-based Unicode code-point positions in this string."""@en .
 
-hmkp:sourceId rdfs:comment "An external identifier assigned to the source. A generic, database-independent property; the value should carry the prefix of the issuing scheme (e.g. \"EDCS-47400376\" for EDCS, \"HD000001\" for EDH, a Trismegistos ID for papyri). The scheme is inferred from the value prefix or from the project-defined subclass (inscription, letter, etc.)."@en .
+hmkp:sourceId rdfs:comment "An external identifier assigned to the source. A generic, database-independent property; the value should carry the prefix of the issuing scheme (e.g. \"EDCS-47400376\" for EDCS, \"HD000001\" for EDH, a Trismegistos ID for papyri). The scheme is inferred from the value prefix or from the project-defined subclass (inscription, letter, etc.). Identifiers of a particular scheme may be defined by projects as sub-properties of this property (e.g. epig:edcsId). May be attached to either a Source (carrier) or a Text."@en .
 
 hmkp:origPlace rdfs:comment "The find-spot or place of origin of the source. Composite modern/ancient place names are allowed. May also be attached to Text."@en .
 
@@ -93,7 +93,7 @@ hmke:EntityInContext rdfs:comment """An entity placed within a specific historic
 
 hmke:Event rdfs:comment """A historical event used to delimit the temporal span of an EntityInContext. Serves as a relative chronological anchor point—e.g. \"the moment X assumed the consulship\", \"the moment a city became a provincial capital\". Even when the absolute date is uncertain, the relative ordering between Events can still be recorded."""@en .
 
-hmke:TimeSpan rdfs:comment """A range of absolute dates. Attached via hmke:hasTimeSpan to either an EntityInContext or an Event. Start and end may each be given as xsd:gYear, xsd:gYearMonth, or xsd:date, and the two ends may differ in precision. When a date is only established as a range (e.g. \"spring 194\"), give that range as dateSince / dateUntil; a single point in time is expressed by giving dateSince and dateUntil the same value. When only one bound is known (e.g. \"before 28 August 195\"), the other may be omitted. dateUntil is inclusive. Where the date itself is uncertain — for instance where a reference work reports competing datings — the four-point model (possibleSince / reliableSince / reliableUntil / possibleUntil) is used alongside it. Note that the extent of dateSince / dateUntil expresses coarse granularity or the duration of a state, and is distinct from uncertainty."""@en .
+hmke:TimeSpan rdfs:comment """A range of absolute dates. Attached via hmke:hasTimeSpan to either an EntityInContext or an Event. Start and end may each be given as xsd:gYear, xsd:gYearMonth, or xsd:date, and the two ends may differ in precision. When a date is only established as a range (e.g. \"spring 194\"), give that range as dateSince / dateUntil; a single point in time is expressed by giving dateSince and dateUntil the same value. When only one bound is known (e.g. \"before 28 August 195\"), the other may be omitted. dateUntil is inclusive. Where the date itself is uncertain — for instance where a reference work reports competing datings — the four-point model (possibleSince / reliableSince / reliableUntil / possibleUntil) is used alongside it. Note that the extent of dateSince / dateUntil expresses coarse granularity or the duration of a state, and is distinct from uncertainty. The four-point model corresponds to the uncertain time interval of the HuTime Ontology (hutime:UncertainTimeInterval)."""@en .
 
 hmke:Location rdfs:comment "A geographical place attached as an attribute of an EntityInContext. Carries geographic coordinates or a place name."@en .
 
@@ -127,13 +127,11 @@ hmke:hasTimeSpan rdfs:comment """A temporal range given in absolute dates. May b
 
 hmke:precedes rdfs:comment "Indicates that this EntityInContext chronologically precedes another EntityInContext."@en .
 
-hmke:label rdfs:comment "The canonical name of the Entity (the standard spelling used in modern scholarship). Language-tagged strings recommended."@en .
 
 hmke:authorityURI rdfs:comment """URI of the external authority record to which the Entity is linked (Wikidata Q number, VIAF ID, GeoNames ID, Pleiades ID, etc.). Multiple values are permitted when the entity is linked to several authorities."""@en .
 
 hmke:entityType rdfs:comment "The type of the Entity (person / place / organization / object, etc.)."@en .
 
-hmke:eventLabel rdfs:comment "Natural-language label describing the content of the Event (e.g. 'Consulship of X in 121 CE')."@en .
 
 hmke:dateSince rdfs:comment "Start of the TimeSpan. Written as xsd:gYear (year), xsd:gYearMonth (year and month), or xsd:date (full date), whichever matches the available precision."@en .
 
@@ -147,7 +145,6 @@ hmke:reliableUntil rdfs:comment """The point up to which the state certainly sti
 
 hmke:possibleUntil rdfs:comment """The latest point at which the end could possibly fall; it cannot have continued beyond this. The upper bound of the union of all candidate intervals. Granularity follows hmke:dateUntil."""@en .
 
-hmke:locationLabel rdfs:comment "Place name of the Location (modern and/or ancient name)."@en .
 
 hmke:roleLabel rdfs:comment """Name of a magistracy or social status. May be attached to either a Role or an EntityInContext. On a Role it is the canonical name of the office (e.g. 'consul', 'aedilis', 'flamen', 'patronus'). On an EntityInContext it is the designation as recorded for that particular context (e.g. 'cos. I suff.', 'imp. IV', 'trib. pot. XIX'): iteration counts and qualifiers such as suffectus or designatus are lost when normalising to a canonical name, so they are retained on the EntityInContext. Where normalisation to a controlled vocabulary or a link to an external authority is required, reference a Role resource via hmke:hasRole in addition."""@en .
 

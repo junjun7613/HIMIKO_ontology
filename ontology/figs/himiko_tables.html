@@ -136,9 +136,9 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 <tr><td class="name"><code>hmkp</code> — 資料テキスト層</td><td>4</td><td>4</td><td>5</td><td><strong>13</strong></td></tr>
 <tr><td class="name"><code>hmktei</code> — 資料テキスト層 — TEI 変換プロファイル</td><td>13</td><td>0</td><td>7</td><td><strong>20</strong></td></tr>
 <tr><td class="name"><code>hmki</code> — 資料内在知識層</td><td>2</td><td>9</td><td>3</td><td><strong>14</strong></td></tr>
-<tr><td class="name"><code>hmke</code> — 外在知識層</td><td>6</td><td>14</td><td>14</td><td><strong>34</strong></td></tr>
+<tr><td class="name"><code>hmke</code> — 外在知識層</td><td>6</td><td>14</td><td>9</td><td><strong>29</strong></td></tr>
 <tr><td class="name"><code>hmkia</code> — 解釈行為層</td><td>6</td><td>5</td><td>3</td><td><strong>14</strong></td></tr>
-<tr style="border-top:1.5px solid var(--fg)"><td class="name"><strong>合計</strong></td><td><strong>31</strong></td><td><strong>32</strong></td><td><strong>32</strong></td><td><strong>95</strong></td></tr>
+<tr style="border-top:1.5px solid var(--fg)"><td class="name"><strong>合計</strong></td><td><strong>31</strong></td><td><strong>32</strong></td><td><strong>27</strong></td><td><strong>90</strong></td></tr>
   </tbody>
 </table>
 
@@ -232,10 +232,12 @@ range に EntityReference を含めるのは、いかなる Statement にも参�
 <tr><td class="qname"><code>hmkp:char</code></td><td>文字値</td><td class="dr">hmkp:Character</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">この Character が表す 1 文字そのもの。</td></tr>
 <tr><td class="qname"><code>hmkp:offset</code></td><td>位置</td><td class="dr">hmkp:Character</td><td class="dr">xsd:nonNegativeInteger</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">この Character の、テキストの版の本文中における 0 始まりの位置 (Unicode コードポイント単位)。</td></tr>
 <tr><td class="qname"><code>hmkp:origPlace</code></td><td>出土地</td><td class="dr">(hmkp:Source ∪ hmkp:Text)</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">史料の出土地・原来地 (現代地名 / 古代地名などの複合表記も許容)。Text にも付与されうる。</td></tr>
-<tr><td class="qname"><code>hmkp:sourceId</code></td><td>史料識別子</td><td class="dr">hmkp:Text</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">史料に付与された外部識別子。特定のデータベースに依存しない汎用プロパティで、
+<tr><td class="qname"><code>hmkp:sourceId</code></td><td>史料識別子</td><td class="dr">(hmkp:Source ∪ hmkp:Text)</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">史料に付与された外部識別子。特定のデータベースに依存しない汎用プロパティで、
 値には識別子を発行した体系の接頭辞を含む形式を推奨する (例: EDCS 由来なら &quot;EDCS-47400376&quot;、
 EDH 由来なら &quot;HD000001&quot;、パピルスなら Trismegistos ID など)。
-どの体系に属する史料かは値の接頭辞または上位クラス (プロジェクト側で定義する碑文・書簡等) で判別する。</td></tr>
+どの体系に属する史料かは値の接頭辞または上位クラス (プロジェクト側で定義する碑文・書簡等) で判別する。
+特定の体系の識別子は、本プロパティの下位プロパティとしてプロジェクト側で定義してよい (例: epig:edcsId)。
+Source (媒体) にも Text にも付与されうる。</td></tr>
 <tr><td class="qname"><code>hmkp:textContent</code></td><td>本文</td><td class="dr">hmkp:TextVersion</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="func">Func</span></td><td class="def">テキストの版の本文。アノテーションの位置 (oa:start, oa:end) と文字の位置 (hmkp:offset) は、この文字列の 0 始まりの Unicode コードポイント位置である。</td></tr>
   </tbody>
 </table>
@@ -367,7 +369,8 @@ dateUntil は包含的（当該時点を含む）である。
 4点モデル (possibleSince / reliableSince / reliableUntil / possibleUntil) を併用する。
 なお dateSince / dateUntil の幅は粒度の粗さや状態の継続を表すものであり、
 不確実性とは区別される。
-出来事基準の時間表現 (hmke:eventSince / hmke:eventUntil) と併用可能。</td></tr>
+出来事基準の時間表現 (hmke:eventSince / hmke:eventUntil) と併用可能。
+4点モデルは HuTime Ontology の不確実時間区間 (hutime:UncertainTimeInterval) に対応する。</td></tr>
   </tbody>
 </table>
 <h3>オブジェクトプロパティ (Object Properties) — 14 件</h3>
@@ -419,7 +422,7 @@ OWL-Time の time:intervalAfter に対応する。</td></tr>
 OWL-Time の time:intervalStarts に対応する。</td></tr>
   </tbody>
 </table>
-<h3>データプロパティ (Datatype Properties) — 14 件</h3>
+<h3>データプロパティ (Datatype Properties) — 9 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:15%">QName</th><th style="width:12%">ラベル</th><th style="width:12%">ドメイン</th><th style="width:12%">レンジ</th><th style="width:12%">上位プロパティ</th><th style="width:5%">属性</th><th>定義</th></tr></thead>
   <tbody>
@@ -429,11 +432,6 @@ OWL-Time の time:intervalStarts に対応する。</td></tr>
 <tr><td class="qname"><code>hmke:dateUntil</code></td><td>終了年代</td><td class="dr">hmke:TimeSpan</td><td class="dr">(xsd:gYear ∪ xsd:gYearMonth ∪ xsd:date)</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">TimeSpan の終了年代。xsd:gYear（年のみ）・xsd:gYearMonth（年月）・xsd:date（年月日）のいずれかで記述する。
 この値は包含的（inclusive）である。すなわち当該時点自体が範囲に含まれる。</td></tr>
 <tr><td class="qname"><code>hmke:entityType</code></td><td>実体種別</td><td class="dr">hmke:Entity</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">Entity の種別 (person / place / organization / object など)。</td></tr>
-<tr><td class="qname"><code>hmke:eventLabel</code></td><td>出来事の記述</td><td class="dr">hmke:Event</td><td class="dr"><span class="none">—</span></td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">Event の内容を表す自然言語のラベル (例: &#x27;Consulship of X in 121 CE&#x27;)。</td></tr>
-<tr><td class="qname"><code>hmke:label</code></td><td>正準名</td><td class="dr">hmke:Entity</td><td class="dr"><span class="none">—</span></td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">Entity の正準的な名称 (現代の研究文献での標準綴り)。言語タグ付き文字列を推奨。</td></tr>
-<tr><td class="qname"><code>hmke:lat</code></td><td>緯度</td><td class="dr">hmke:Location</td><td class="dr">xsd:decimal</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
-<tr><td class="qname"><code>hmke:locationLabel</code></td><td>場所の名称</td><td class="dr">hmke:Location</td><td class="dr"><span class="none">—</span></td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">場所の地名 (現代地名 / 古代地名)。</td></tr>
-<tr><td class="qname"><code>hmke:long</code></td><td>経度</td><td class="dr">hmke:Location</td><td class="dr">xsd:decimal</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>hmke:possibleSince</code></td><td>可能な始期の下限</td><td class="dr">hmke:TimeSpan</td><td class="dr">(xsd:gYear ∪ xsd:gYearMonth ∪ xsd:date)</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">始期としてあり得る最も早い時点。これより前に始まった可能性はない。
 全候補の和集合の下限。粒度の記述は hmke:dateSince に準じる。</td></tr>
 <tr><td class="qname"><code>hmke:possibleUntil</code></td><td>可能な終期の上限</td><td class="dr">hmke:TimeSpan</td><td class="dr">(xsd:gYear ∪ xsd:gYearMonth ∪ xsd:date)</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">終期としてあり得る最も遅い時点。これより後まで継続した可能性はない。

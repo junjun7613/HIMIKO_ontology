@@ -9,6 +9,7 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix hmkp:    <urn:himiko:ontology:physical:> .
 @prefix schema:  <https://schema.org/> .
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix foaf:    <http://xmlns.com/foaf/0.1/> .
@@ -1360,11 +1361,11 @@ epig:mentionsRelationship a owl:ObjectProperty ;
 
 epig:edcsId a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "EDCS ID"@en , "EDCS ID"@ja ;
-    rdfs:comment """碑文の EDCS 目録番号 (旧スタイル RDF)。hmkp:sourceId を使用すること。
-資料識別子は HIMIKO の資料テキスト層で hmkp:sourceId (hmkp:Text) として定義されており、
-重複するため統合した。碑文からは hmkp:bears で担うテキストを辿って取得する。"""@ja ;
-    rdfs:domain epig:Inscription ; rdfs:range xsd:string ;
-    owl:deprecated true .
+    rdfs:comment """碑文の EDCS 目録番号 (例: "EDCS-04001256")。HIMIKO の資料識別子
+hmkp:sourceId の下位プロパティ。EDCS の番号は碑文データの基本的な参照の拠点となるため、
+識別子の体系を明示する専用のプロパティとして残す。"""@ja ;
+    rdfs:subPropertyOf hmkp:sourceId ;
+    rdfs:domain epig:Inscription ; rdfs:range xsd:string .
 
 epig:inscriptionText a owl:DatatypeProperty ;
     rdfs:label "inscription text"@en , "碑文テキスト"@ja ;

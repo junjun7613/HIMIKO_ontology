@@ -7,6 +7,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owltime: <http://www.w3.org/2006/time#> .
 @prefix geo:   <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix hutime: <http://resource.hutime.org/ontology/> .
 
 #################################################################
 #    Ontology metadata
@@ -57,7 +58,9 @@ dateUntil は包含的（当該時点を含む）である。
 4点モデル (possibleSince / reliableSince / reliableUntil / possibleUntil) を併用する。
 なお dateSince / dateUntil の幅は粒度の粗さや状態の継続を表すものであり、
 不確実性とは区別される。
-出来事基準の時間表現 (hmke:eventSince / hmke:eventUntil) と併用可能。"""@ja .
+出来事基準の時間表現 (hmke:eventSince / hmke:eventUntil) と併用可能。
+4点モデルは HuTime Ontology の不確実時間区間 (hutime:UncertainTimeInterval) に対応する。"""@ja ;
+    rdfs:seeAlso hutime:UncertainTimeInterval .
 
 hmke:Event a owl:Class ;
     rdfs:label "Event (chronological anchor)"@en , "歴史的出来事 (時間基準点)"@ja ;
@@ -256,19 +259,15 @@ hmke:entityType a owl:DatatypeProperty ;
     rdfs:domain hmke:Entity ;
     rdfs:range xsd:string .
 
-hmke:label a owl:DatatypeProperty ;
-    rdfs:label "canonical label"@en , "正準名"@ja ;
-    rdfs:comment "Entity の正準的な名称 (現代の研究文献での標準綴り)。言語タグ付き文字列を推奨。"@ja ;
-    rdfs:domain hmke:Entity .
+#  注: hmke:label (正準名) は削除した。Entity の正準的な名称 (現代の研究文献での標準綴り) は
+#  skos:prefLabel で記述する。言語タグ付き文字列を推奨。既存語彙で表せるため独自に定義しない。
 
 #################################################################
 #    Datatype Properties  —  Event
 #################################################################
 
-hmke:eventLabel a owl:DatatypeProperty ;
-    rdfs:label "event label"@en , "出来事の記述"@ja ;
-    rdfs:comment "Event の内容を表す自然言語のラベル (例: 'Consulship of X in 121 CE')。"@ja ;
-    rdfs:domain hmke:Event .
+#  注: hmke:eventLabel (出来事の記述) は削除した。Event の内容を表す自然言語のラベル
+#  (例: 'Consulship of X in 121 CE') は rdfs:label で記述する。
 
 #  注: hmke:absoluteDate (v0.1.1) は hmke:hasTimeSpan / hmke:TimeSpan に統合し削除した。
 #  単一値では「194年春」のような範囲としてしか確定しない年代を表現できず、
@@ -321,8 +320,12 @@ hmke:dateUntil a owl:DatatypeProperty ;
 #  「190年、189年の可能性あり」は possible が 189-190、reliable の
 #  核が存在しない。両者が一致するか否かが確実性の有無を判定する。
 #
-#  設計は HuTime Ontology (関野樹) の不確実時間区間モデルに倣う。
-#  ただし当該語彙を直接参照はせず、本オントロジー側に定義する。
+#  設計は HuTime Ontology (関野樹) の不確実時間区間モデル
+#  (hutime:UncertainTimeInterval) に倣い、対応する語彙を rdfs:seeAlso で示す。
+#  HuTime の 4 点は時点のリソース (time:TemporalEntity) またはユリウス日の数値を
+#  値にとるのに対し、本オントロジーは xsd:gYear 等の文字列を値にとり、その粒度
+#  （年・月・日の幅）にも意味を持たせる。値の形が異なるため、下位プロパティ・
+#  同値とはせず、対応の宣言にとどめる。
 #  W3C Time Ontology は不確実性を扱わない（仕様 Appendix E が
 #  「Temporal vagueness: not addressed explicitly」と明記する）ため、
 #  OWL-Time との整合では補えない部分である。
@@ -336,7 +339,8 @@ hmke:possibleSince a owl:DatatypeProperty ;
     rdfs:range [
         a rdfs:Datatype ;
         owl:unionOf ( xsd:gYear xsd:gYearMonth xsd:date )
-    ] .
+    ] ;
+    rdfs:seeAlso hutime:hasPossibleBeginning .
 
 hmke:reliableSince a owl:DatatypeProperty ;
     rdfs:label "reliable since"@en , "確実な始期の上限"@ja ;
@@ -346,7 +350,8 @@ hmke:possibleSince と一致する場合、始期に不確実性がないこと�
     rdfs:range [
         a rdfs:Datatype ;
         owl:unionOf ( xsd:gYear xsd:gYearMonth xsd:date )
-    ] .
+    ] ;
+    rdfs:seeAlso hutime:hasReliableBeginning .
 
 hmke:reliableUntil a owl:DatatypeProperty ;
     rdfs:label "reliable until"@en , "確実な終期の下限"@ja ;
@@ -358,7 +363,8 @@ hmke:reliableSince より小さい場合、確実に含まれる核が存在し�
     rdfs:range [
         a rdfs:Datatype ;
         owl:unionOf ( xsd:gYear xsd:gYearMonth xsd:date )
-    ] .
+    ] ;
+    rdfs:seeAlso hutime:hasReliableEnd .
 
 hmke:possibleUntil a owl:DatatypeProperty ;
     rdfs:label "possible until"@en , "可能な終期の上限"@ja ;
@@ -368,28 +374,16 @@ hmke:possibleUntil a owl:DatatypeProperty ;
     rdfs:range [
         a rdfs:Datatype ;
         owl:unionOf ( xsd:gYear xsd:gYearMonth xsd:date )
-    ] .
+    ] ;
+    rdfs:seeAlso hutime:hasPossibleEnd .
 
 #################################################################
 #    Datatype Properties  —  Location
 #################################################################
 
-hmke:locationLabel a owl:DatatypeProperty ;
-    rdfs:label "location label"@en , "場所の名称"@ja ;
-    rdfs:comment "場所の地名 (現代地名 / 古代地名)。"@ja ;
-    rdfs:domain hmke:Location .
-
-hmke:lat a owl:DatatypeProperty ;
-    rdfs:label "latitude"@en , "緯度"@ja ;
-    rdfs:domain hmke:Location ;
-    rdfs:range xsd:decimal ;
-    rdfs:seeAlso geo:lat .
-
-hmke:long a owl:DatatypeProperty ;
-    rdfs:label "longitude"@en , "経度"@ja ;
-    rdfs:domain hmke:Location ;
-    rdfs:range xsd:decimal ;
-    rdfs:seeAlso geo:long .
+#  注: hmke:locationLabel (場所の名称)・hmke:lat (緯度)・hmke:long (経度) は削除した。
+#  場所の地名 (現代地名 / 古代地名) は rdfs:label で、緯度・経度は W3C Basic Geo の
+#  geo:lat / geo:long (WGS84、十進度) で記述する。既存語彙で表せるため独自に定義しない。
 
 #################################################################
 #    Datatype Properties  —  Role
