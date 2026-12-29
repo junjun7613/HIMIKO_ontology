@@ -174,7 +174,6 @@ footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border
   <li class="sub"><a href="#epig-deathPlaceNormalized"><code>epig:deathPlaceNormalized</code></a></li>
   <li class="sub"><a href="#epig-deathPlaceSource"><code>epig:deathPlaceSource</code></a></li>
   <li class="sub"><a href="#epig-divinityClassificationReasoning"><code>epig:divinityClassificationReasoning</code></a></li>
-  <li class="sub"><a href="#epig-edcsId"><code>epig:edcsId</code></a></li>
   <li class="sub"><a href="#epig-ethnicity"><code>epig:ethnicity</code></a></li>
   <li class="sub"><a href="#epig-ethnicityEvidence"><code>epig:ethnicityEvidence</code></a></li>
   <li class="sub"><a href="#epig-evidence"><code>epig:evidence</code></a></li>
@@ -182,7 +181,6 @@ footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border
   <li class="sub"><a href="#epig-fundingEvidence"><code>epig:fundingEvidence</code></a></li>
   <li class="sub"><a href="#epig-gender"><code>epig:gender</code></a></li>
   <li class="sub"><a href="#epig-genderEvidence"><code>epig:genderEvidence</code></a></li>
-  <li class="sub"><a href="#epig-inscriptionText"><code>epig:inscriptionText</code></a></li>
   <li class="sub"><a href="#epig-inscriptionType"><code>epig:inscriptionType</code></a></li>
   <li class="sub"><a href="#epig-interpretationNotes"><code>epig:interpretationNotes</code></a></li>
   <li class="sub"><a href="#epig-isDivinity"><code>epig:isDivinity</code></a></li>
@@ -196,7 +194,6 @@ footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border
   <li class="sub"><a href="#epig-objectText"><code>epig:objectText</code></a></li>
   <li class="sub"><a href="#epig-objectType"><code>epig:objectType</code></a></li>
   <li class="sub"><a href="#epig-order"><code>epig:order</code></a></li>
-  <li class="sub"><a href="#epig-personName"><code>epig:personName</code></a></li>
   <li class="sub"><a href="#epig-pleiadesId"><code>epig:pleiadesId</code></a></li>
   <li class="sub"><a href="#epig-positionAbstract"><code>epig:positionAbstract</code></a></li>
   <li class="sub"><a href="#epig-positionCanonicalSource"><code>epig:positionCanonicalSource</code></a></li>
@@ -278,7 +275,7 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、資料テ�
     <section id="summary">
       <h2>Summary</h2>
       <div class="summary-row">
-        <div class="summary-card" style="background:var(--accent)"><h3>Classes</h3><div><span class="n">18</span> <span class="k">owl:Class</span></div></div><div class="summary-card" style="background:#6366f1"><h3>Object Properties</h3><div><span class="n">21</span> <span class="k">owl:ObjectProperty</span></div></div><div class="summary-card" style="background:#10b981"><h3>Datatype Properties</h3><div><span class="n">66</span> <span class="k">owl:DatatypeProperty</span></div></div><div class="summary-card" style="background:var(--hmki-color)"><h3>Related hmki</h3><div><span class="n">5</span> <span class="k">imported entities</span></div></div>
+        <div class="summary-card" style="background:var(--accent)"><h3>Classes</h3><div><span class="n">18</span> <span class="k">owl:Class</span></div></div><div class="summary-card" style="background:#6366f1"><h3>Object Properties</h3><div><span class="n">21</span> <span class="k">owl:ObjectProperty</span></div></div><div class="summary-card" style="background:#10b981"><h3>Datatype Properties</h3><div><span class="n">63</span> <span class="k">owl:DatatypeProperty</span></div></div><div class="summary-card" style="background:var(--hmki-color)"><h3>Related hmki</h3><div><span class="n">5</span> <span class="k">imported entities</span></div></div>
       </div>
     </section>
 
@@ -1086,19 +1083,6 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
-<article class="entity datatypeproperty" id="epig-edcsId" style="border-left-color:#10b981">
-<header>
-  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
-  <span class="kind-badge functional">functional</span>
-  <h4><code>epig:edcsId</code></h4>
-  <p class="label">EDCS ID</p>
-  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#edcsId</code></p>
-</header>
-<dl class="meta">
-  <dt>Domain</dt><dd><a href="#epig-Inscription">epig:Inscription</a></dd>
-  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
-</dl>
-</article>
 <article class="entity datatypeproperty" id="epig-ethnicity" style="border-left-color:#10b981">
 <header>
   <span class="kind-badge" style="background:#10b981">Datatype Property</span>
@@ -1182,18 +1166,6 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
 </header>
 <dl class="meta">
   <dt>Domain</dt><dd><a href="#epig-PersonReference">epig:PersonReference</a></dd>
-  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
-</dl>
-</article>
-<article class="entity datatypeproperty" id="epig-inscriptionText" style="border-left-color:#10b981">
-<header>
-  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
-  <h4><code>epig:inscriptionText</code></h4>
-  <p class="label">inscription text</p>
-  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#inscriptionText</code></p>
-</header>
-<dl class="meta">
-  <dt>Domain</dt><dd><a href="#epig-Inscription">epig:Inscription</a></dd>
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
@@ -1357,18 +1329,6 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
 <dl class="meta">
   <dt>Domain</dt><dd><a href="#epig-CareerStatement">epig:CareerStatement</a></dd>
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#integer" rel="external" target="_blank">xsd:integer</a></dd>
-</dl>
-</article>
-<article class="entity datatypeproperty" id="epig-personName" style="border-left-color:#10b981">
-<header>
-  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
-  <h4><code>epig:personName</code></h4>
-  <p class="label">person name</p>
-  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#personName</code></p>
-</header>
-<dl class="meta">
-  <dt>Domain</dt><dd><a href="#epig-PersonReference">epig:PersonReference</a></dd>
-  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
 <article class="entity datatypeproperty" id="epig-pleiadesId" style="border-left-color:#10b981">

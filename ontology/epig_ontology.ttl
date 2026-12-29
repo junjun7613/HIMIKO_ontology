@@ -1360,11 +1360,20 @@ epig:mentionsRelationship a owl:ObjectProperty ;
 
 epig:edcsId a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "EDCS ID"@en , "EDCS ID"@ja ;
-    rdfs:domain epig:Inscription ; rdfs:range xsd:string .
+    rdfs:comment """碑文の EDCS 目録番号 (旧スタイル RDF)。hmkp:sourceId を使用すること。
+資料識別子は HIMIKO の資料テキスト層で hmkp:sourceId (hmkp:Text) として定義されており、
+重複するため統合した。碑文からは hmkp:bears で担うテキストを辿って取得する。"""@ja ;
+    rdfs:domain epig:Inscription ; rdfs:range xsd:string ;
+    owl:deprecated true .
 
 epig:inscriptionText a owl:DatatypeProperty ;
     rdfs:label "inscription text"@en , "碑文テキスト"@ja ;
-    rdfs:domain epig:Inscription ; rdfs:range xsd:string .
+    rdfs:comment """碑文の本文 (旧スタイル RDF)。hmkp:textContent を使用すること。
+HIMIKO では読みによる本文はテキストの版 (hmkp:TextVersion) が hmkp:textContent として持ち、
+媒体としての碑文に本文を持たせる設計と食い違うため統合した。
+EDCS の原文の文字列は、版の prov:wasDerivedFrom が指す EDCS の記録から得る。"""@ja ;
+    rdfs:domain epig:Inscription ; rdfs:range xsd:string ;
+    owl:deprecated true .
 
 epig:datingFrom a owl:DatatypeProperty ;
     rdfs:label "dating from"@en , "年代下限"@ja ;
@@ -1395,7 +1404,12 @@ epig:interpretationNotes a owl:DatatypeProperty ;
 
 epig:personName a owl:DatatypeProperty ;
     rdfs:label "person name"@en , "人名"@ja ;
-    rdfs:domain epig:PersonReference ; rdfs:range xsd:string .
+    rdfs:comment """人物言及の碑文上の表記 (旧スタイル RDF)。hmki:surfaceForm を使用すること。
+碑文上の表記が epig:personName に、読みやすい形が hmki:surfaceForm に入っており、
+hmki:surfaceForm の定義 (史料上の表記) と食い違っていたため統合した。
+読みやすい形は rdfs:label で表す。"""@ja ;
+    rdfs:domain epig:PersonReference ; rdfs:range xsd:string ;
+    owl:deprecated true .
 
 epig:praenomen a owl:DatatypeProperty ;
     rdfs:label "praenomen"@en , "プラエノーメン"@ja ;
