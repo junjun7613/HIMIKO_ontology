@@ -3,6 +3,7 @@
 @prefix epigo:   <https://epigratlas.com/ontology/object/> .
 @prefix epigs:   <https://epigratlas.com/ontology/status/> .
 @prefix epigp:   <https://epigratlas.com/ontology/position/> .
+@prefix epigr:   <https://epigratlas.com/ontology/role/> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
@@ -61,6 +62,33 @@ epig:CommunityReference a owl:Class ;
     rdfs:label "Community Reference"@en , "共同体言及"@ja ;
     rdfs:comment "碑文中における共同体への一回的な言及。hmki:EntityReference のサブクラス。"@ja ;
     rdfs:subClassOf hmki:EntityReference .
+
+epig:DeityReference a owl:Class ;
+    rdfs:label "Deity Reference"@en , "神格言及"@ja ;
+    rdfs:comment """碑文中における神格への一回的な言及。hmki:EntityReference のサブクラス。
+神々のほか、神として扱われる抽象概念、Genius、Numen、神なる皇帝家 (Domus divina) を含む。
+どの神かは hmki:referencesEntity で、言及の役割は hmki:hasRole (値は epig:ReferenceRole) で示す。
+神格化された皇帝・皇后 (divus / diva) は epig:PersonReference とし、epig:isDivinity で示す。
+キリスト教の神・聖人、呪文・呪詛板の名、風の名、Di Manes は対象としない。
+これは記述の対象範囲であり、それらが神格でないと主張するものではない。"""@ja ;
+    rdfs:subClassOf hmki:EntityReference .
+
+#    ReferenceRole — コントロールドボキャブラリ
+
+epig:ReferenceRole a owl:Class ;
+    rdfs:label "Reference Role"@en , "言及の役割"@ja ;
+    rdfs:comment "言及が碑文の中で担う役割を表すコントロールドボキャブラリ。hmki:hasRole の値とする。epigr: 名前空間（https://epigratlas.com/ontology/role/）下のURIとして定義。"@ja ;
+    rdfs:subClassOf skos:Concept .
+
+epigr:dedicatee a epig:ReferenceRole ;
+    rdfs:label "dedicatee"@en , "奉献の対象"@ja ;
+    skos:notation "dedicatee" ;
+    skos:definition "碑文、または碑文が記す物の奉献を受ける。"@ja .
+
+epigr:mentioned a epig:ReferenceRole ;
+    rdfs:label "mentioned"@en , "言及"@ja ;
+    skos:notation "mentioned" ;
+    skos:definition "奉献を受けず、神官職・神殿の名や詩文などの中で名が挙がる。"@ja .
 
 #################################################################
 #    Classes  —  資料内在知識層: Statement
@@ -1159,7 +1187,8 @@ epigs:unknown.unspecified a epig:SocialStatus ;
 
 epig:DivinityType a owl:Class ;
     rdfs:label "Divinity Type"@en , "神格タイプ"@ja ;
-    rdfs:comment "神格化された人物の分類 (enrich divinity が生成)。"@ja .
+    rdfs:comment "神格化された人物の分類 (enrich divinity が生成)。どの神かは epig:DeityReference の hmki:referencesEntity で示す。"@ja ;
+    owl:deprecated true .
 
 epig:ExternalDatabaseLink a owl:Class ;
     rdfs:label "External Database Link"@en , "外部DBリンク"@ja ;
@@ -1220,10 +1249,10 @@ epig:source a owl:ObjectProperty ;
 
 epig:target a owl:ObjectProperty ;
     rdfs:label "target"@en , "関係対象言及"@ja ;
-    rdfs:comment "RelationshipStatement の対象となる言及。hmki:references のサブプロパティ。"@ja ;
+    rdfs:comment "RelationshipStatement の対象となる言及。奉献では、奉献を受ける人物または神格の言及。hmki:references のサブプロパティ。"@ja ;
     rdfs:subPropertyOf hmki:references ;
     rdfs:domain epig:RelationshipStatement ;
-    rdfs:range [ a owl:Class ; owl:unionOf ( epig:PersonReference epig:CommunityReference ) ] .
+    rdfs:range [ a owl:Class ; owl:unionOf ( epig:PersonReference epig:CommunityReference epig:DeityReference ) ] .
 
 #################################################################
 #    Object Properties  —  Statement → Statement
@@ -1300,7 +1329,9 @@ epig:socialStatusSource a owl:DatatypeProperty ;
 
 epig:divinityType a owl:ObjectProperty ;
     rdfs:label "divinity type"@en , "神格タイプ"@ja ;
-    rdfs:domain epig:PersonReference ; rdfs:range epig:DivinityType .
+    rdfs:comment "人物言及として抽出した神格の名。どの神かは epig:DeityReference の hmki:referencesEntity で示す。"@ja ;
+    rdfs:domain epig:PersonReference ; rdfs:range epig:DivinityType ;
+    owl:deprecated true .
 
 #################################################################
 #    Object Properties  —  旧スタイル用 (deprecated)
@@ -1437,12 +1468,17 @@ epig:ageAtDeath a owl:DatatypeProperty ;
     rdfs:domain epig:PersonReference ; rdfs:range xsd:integer .
 
 epig:isDivinity a owl:DatatypeProperty ;
-    rdfs:label "is divinity"@en , "神格化されているか"@ja ;
+    rdfs:label "is deified"@en , "神格化された人物か"@ja ;
+    rdfs:comment """言及された人物が、碑文中で神格化された者 (divus / diva) として示されるか。
+神々への言及には epig:DeityReference を用いる。epig:DeityReference の導入前のデータでは、
+人物言及として抽出した神々にも true が付いている。"""@ja ;
     rdfs:domain epig:PersonReference ; rdfs:range xsd:boolean .
 
 epig:divinityClassificationReasoning a owl:DatatypeProperty ;
     rdfs:label "divinity classification reasoning"@en , "神格分類の根拠"@ja ;
-    rdfs:domain epig:PersonReference ; rdfs:range xsd:string .
+    rdfs:comment "人物言及が神格かを LLM が判定した根拠。epig:DeityReference では用いない。"@ja ;
+    rdfs:domain epig:PersonReference ; rdfs:range xsd:string ;
+    owl:deprecated true .
 
 epig:birthPlace a owl:DatatypeProperty ;
     rdfs:label "birth place"@en , "出生地"@ja ;
@@ -1711,6 +1747,16 @@ epig:communityType a owl:DatatypeProperty ;
 epig:communityDescription a owl:DatatypeProperty ;
     rdfs:label "community description"@en , "共同体の説明"@ja ;
     rdfs:domain epig:CommunityReference ; rdfs:range xsd:string .
+
+#################################################################
+#    Datatype Properties  —  DeityReference
+#################################################################
+
+epig:epithet a owl:DatatypeProperty ;
+    rdfs:label "epithet"@en , "形容辞"@ja ;
+    rdfs:comment """当該の言及で神格名に付された形容辞 (主格に戻した形)。例: Augustus, Optimus。複数あれば繰り返す。
+Genius や Numen の持ち主 (Genius coloniae の coloniae など) は形容辞に含めない。"""@ja ;
+    rdfs:domain epig:DeityReference ; rdfs:range xsd:string .
 
 #################################################################
 #    Datatype Properties  —  cross-cutting

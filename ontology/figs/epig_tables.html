@@ -127,7 +127,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
     <th>合計</th>
   </tr></thead>
   <tbody>
-<tr><td class="name"><code>epig</code> — 碑文経歴オントロジー</td><td>18</td><td>21</td><td>64</td><td><strong>103</strong></td></tr>
+<tr><td class="name"><code>epig</code> — 碑文経歴オントロジー</td><td>19</td><td>20</td><td>64</td><td><strong>103</strong></td></tr>
   </tbody>
 </table>
 
@@ -141,7 +141,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 </p>
 
 <h2>epig: 碑文経歴オントロジー <code style="background:rgba(255,255,255,0.2); color:#fff; padding:1px 6px; border-radius:2px; font-size:11px">epig:</code></h2>
-<h3>クラス (Classes) — 18 件</h3>
+<h3>クラス (Classes) — 19 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:20%">QName</th><th style="width:14%">ラベル</th><th style="width:20%">上位クラス</th><th>定義</th></tr></thead>
   <tbody>
@@ -149,7 +149,12 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 <tr><td class="qname"><code>epig:BenefactionStatement</code></td><td>寄進言及</td><td class="dr">hmki:Statement</td><td class="def">碑文中で言及される寄進・恩恵行為。hmki:Statement のサブクラス。</td></tr>
 <tr><td class="qname"><code>epig:CareerStatement</code></td><td>経歴言及</td><td class="dr">hmki:Statement</td><td class="def">碑文中で言及される経歴・役職保持の出来事。hmki:Statement のサブクラス。</td></tr>
 <tr><td class="qname"><code>epig:CommunityReference</code></td><td>共同体言及</td><td class="dr">hmki:EntityReference</td><td class="def">碑文中における共同体への一回的な言及。hmki:EntityReference のサブクラス。</td></tr>
-<tr><td class="qname"><code>epig:DivinityType</code></td><td>神格タイプ</td><td class="dr"><span class="none">—</span></td><td class="def">神格化された人物の分類 (enrich divinity が生成)。</td></tr>
+<tr><td class="qname"><code>epig:DeityReference</code></td><td>神格言及</td><td class="dr">hmki:EntityReference</td><td class="def">碑文中における神格への一回的な言及。hmki:EntityReference のサブクラス。
+神々のほか、神として扱われる抽象概念、Genius、Numen、神なる皇帝家 (Domus divina) を含む。
+どの神かは hmki:referencesEntity で、言及の役割は hmki:hasRole (値は epig:ReferenceRole) で示す。
+神格化された皇帝・皇后 (divus / diva) は epig:PersonReference とし、epig:isDivinity で示す。
+キリスト教の神・聖人、呪文・呪詛板の名、風の名、Di Manes は対象としない。
+これは記述の対象範囲であり、それらが神格でないと主張するものではない。</td></tr>
 <tr><td class="qname"><code>epig:ExternalDatabaseLink</code></td><td>外部DBリンク</td><td class="dr"><span class="none">—</span></td><td class="def">EDCS や SIRAR など外部データベースへの参照リソース。</td></tr>
 <tr><td class="qname"><code>epig:FundingType</code></td><td>財源種別</td><td class="dr">skos:Concept</td><td class="def">財源の抽象カテゴリを表すコントロールドボキャブラリ。epigf: 名前空間（https://epigratlas.com/ontology/funding/）下のURIとして定義。</td></tr>
 <tr><td class="qname"><code>epig:Inscription</code></td><td>碑文</td><td class="dr">hmkp:Source</td><td class="def">EDCS 由来の 1 碑文。hmkp:Source のサブクラスとして資料テキスト層に位置付けられる。</td></tr>
@@ -160,12 +165,13 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 <tr><td class="qname"><code>epig:PositionTier</code></td><td>官職の序列</td><td class="dr">skos:Concept</td><td class="def">官職の序列軸（7種）。epig:positionType（行政単位）とは直交する。同じ consul でも属州総督として記録されれば positionType は provincial-administration になるが、tier は常に senatorial である。</td></tr>
 <tr><td class="qname"><code>epig:PositionType</code></td><td>役職種別</td><td class="dr">skos:Concept</td><td class="def">官職を行政単位で区分するコントロールドボキャブラリ（11種・固定）。抽出時点から10種が使われており、2026-10-17 に title を追加した。称号（imperator, pater patriae 等）が役職に混在していた 5,693 件を分離するため。</td></tr>
 <tr><td class="qname"><code>epig:Province</code></td><td>属州</td><td class="dr"><span class="none">—</span></td><td class="def">ローマ属州。</td></tr>
+<tr><td class="qname"><code>epig:ReferenceRole</code></td><td>言及の役割</td><td class="dr">skos:Concept</td><td class="def">言及が碑文の中で担う役割を表すコントロールドボキャブラリ。hmki:hasRole の値とする。epigr: 名前空間（https://epigratlas.com/ontology/role/）下のURIとして定義。</td></tr>
 <tr><td class="qname"><code>epig:RelationshipStatement</code></td><td>関係言及</td><td class="dr">hmki:Statement</td><td class="def">碑文中で言及される人物間・人物-共同体間の関係。hmki:Statement のサブクラス。</td></tr>
 <tr><td class="qname"><code>epig:SocialStatus</code></td><td>社会的身分</td><td class="dr">skos:Concept</td><td class="def">人物の社会的身分を表すコントロールドボキャブラリ。epigs: 名前空間（https://epigratlas.com/ontology/status/）下のURIとして定義。第1階層（6種・固定）と第2階層（拡張可能）の2階層からなり、階層関係は skos:broader で表す。epig:ObjectCategory と異なり、1人物が複数の身分を同時に持ちうるため、epig:SocialStatusStatement を介して多値で記述する。役職（aedilis, flamen 等）は本語彙では扱わず epig:CareerStatement / epig:CareerPosition に委ねる。宗教については『役職』を career_path に、『立場』（martyr, monk 等）を本語彙の epigs:religious に振り分ける。</td></tr>
 <tr><td class="qname"><code>epig:SocialStatusStatement</code></td><td>身分言明</td><td class="dr">hmki:Statement</td><td class="def">碑文中で言及される人物の社会的身分の言明。hmki:Statement のサブクラス。1人物が法的身分・身分階層・職業等の複数の軸に同時に属しうるため、人物ごとに複数の言明を持つ。各言明は根拠となる原文（epig:statusEvidence）と、それが明示か推論かの区別（epig:statusCertainty）を伴う。</td></tr>
   </tbody>
 </table>
-<h3>オブジェクトプロパティ (Object Properties) — 21 件</h3>
+<h3>オブジェクトプロパティ (Object Properties) — 20 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:18%">QName</th><th style="width:12%">ラベル</th><th style="width:12%">ドメイン</th><th style="width:12%">レンジ</th><th style="width:12%">上位プロパティ</th><th style="width:5%">属性</th><th>定義</th></tr></thead>
   <tbody>
@@ -175,7 +181,6 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 epig:order で隣り合う CareerStatement 間にのみ付与し、推移的ではない。経歴中の任意の前後関係は
 SPARQL のプロパティパス (epig:careerMentionedBefore+) で、テキスト全体での言及順は hmki:mentionedBefore の推移性で導く。
 経歴の間に他の言及が挟まりうるため、テキスト全体で直前に言及されることは含意しない。</td></tr>
-<tr><td class="qname"><code>epig:divinityType</code></td><td>神格タイプ</td><td class="dr">epig:PersonReference</td><td class="dr">epig:DivinityType</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:externalLink</code></td><td>外部DBリンク</td><td class="dr">epig:Inscription</td><td class="dr">epig:ExternalDatabaseLink</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:findspot</code></td><td>出土地</td><td class="dr">epig:Inscription</td><td class="dr">epig:Place</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:fundingType</code></td><td>財源種別</td><td class="dr">epig:BenefactionStatement</td><td class="dr">epig:FundingType</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">財源の抽象カテゴリ。複数値可（例：private かつ bequest）。値は epig:FundingType のコントロールドボキャブラリ（epigf:private 等）を使用。碑文に財源が明示されない場合は本プロパティを付与しない。</td></tr>
@@ -193,7 +198,7 @@ SPARQL のプロパティパス (epig:careerMentionedBefore+) で、テキスト
 <tr><td class="qname"><code>epig:socialStatusSubtype</code></td><td>身分サブタイプ</td><td class="dr">epig:SocialStatusStatement</td><td class="dr">epig:SocialStatus</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">身分の第2階層カテゴリ。値は skos:broader で第1階層に接続する個体（epigs:legal.freedman 等）を使用する。原文から細分が確定できない場合は無理に付与せず省略し、第1階層のみで記述する。</td></tr>
 <tr><td class="qname"><code>epig:source</code></td><td>関係起点言及</td><td class="dr">epig:RelationshipStatement</td><td class="dr">(epig:PersonReference ∪ epig:CommunityReference)</td><td class="dr">hmki:references</td><td style="text-align:center"><span class="none">—</span></td><td class="def">RelationshipStatement の起点となる言及。共同体が奉献者である場合は共同体言及。hmki:references のサブプロパティ。</td></tr>
 <tr><td class="qname"><code>epig:subject</code></td><td>主体人物言及</td><td class="dr">epig:CareerStatement</td><td class="dr">epig:PersonReference</td><td class="dr">hmki:references</td><td style="text-align:center"><span class="none">—</span></td><td class="def">CareerStatement の主体となる人物言及。hmki:references のサブプロパティ。</td></tr>
-<tr><td class="qname"><code>epig:target</code></td><td>関係対象言及</td><td class="dr">epig:RelationshipStatement</td><td class="dr">(epig:PersonReference ∪ epig:CommunityReference)</td><td class="dr">hmki:references</td><td style="text-align:center"><span class="none">—</span></td><td class="def">RelationshipStatement の対象となる言及。hmki:references のサブプロパティ。</td></tr>
+<tr><td class="qname"><code>epig:target</code></td><td>関係対象言及</td><td class="dr">epig:RelationshipStatement</td><td class="dr">(epig:PersonReference ∪ epig:CommunityReference ∪ epig:DeityReference)</td><td class="dr">hmki:references</td><td style="text-align:center"><span class="none">—</span></td><td class="def">RelationshipStatement の対象となる言及。奉献では、奉献を受ける人物または神格の言及。hmki:references のサブプロパティ。</td></tr>
   </tbody>
 </table>
 <h3>データプロパティ (Datatype Properties) — 64 件</h3>
@@ -225,10 +230,11 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
 <tr><td class="qname"><code>epig:deathPlaceEvidence</code></td><td>没地の根拠</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:deathPlaceNormalized</code></td><td>没地(正規化)</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:deathPlaceSource</code></td><td>没地の出典</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
-<tr><td class="qname"><code>epig:divinityClassificationReasoning</code></td><td>神格分類の根拠</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:edcsId</code></td><td>EDCS ID</td><td class="dr">epig:Inscription</td><td class="dr">xsd:string</td><td class="dr">hmkp:sourceId</td><td style="text-align:center"><span class="func">Func</span></td><td class="def">碑文の EDCS 目録番号 (例: &quot;EDCS-04001256&quot;)。HIMIKO の資料識別子
 hmkp:sourceId の下位プロパティ。EDCS の番号は碑文データの基本的な参照の拠点となるため、
 識別子の体系を明示する専用のプロパティとして残す。</td></tr>
+<tr><td class="qname"><code>epig:epithet</code></td><td>形容辞</td><td class="dr">epig:DeityReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">当該の言及で神格名に付された形容辞 (主格に戻した形)。例: Augustus, Optimus。複数あれば繰り返す。
+Genius や Numen の持ち主 (Genius coloniae の coloniae など) は形容辞に含めない。</td></tr>
 <tr><td class="qname"><code>epig:ethnicity</code></td><td>民族</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:ethnicityEvidence</code></td><td>民族の根拠</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:evidence</code></td><td>根拠テキスト</td><td class="dr">(epig:CommunityReference ∪ epig:RelationshipStatement ∪ epig:PersonReference)</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">碑文中の根拠となるテキスト。</td></tr>
@@ -238,7 +244,9 @@ hmkp:sourceId の下位プロパティ。EDCS の番号は碑文データの基�
 <tr><td class="qname"><code>epig:genderEvidence</code></td><td>性別の根拠</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:inscriptionType</code></td><td>碑文種別</td><td class="dr">epig:Inscription</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">EDCS の status 値 (墓碑・奉献等)。複数値をとりうる。</td></tr>
 <tr><td class="qname"><code>epig:interpretationNotes</code></td><td>解釈注記</td><td class="dr">epig:Inscription</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
-<tr><td class="qname"><code>epig:isDivinity</code></td><td>神格化されているか</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:boolean</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
+<tr><td class="qname"><code>epig:isDivinity</code></td><td>神格化された人物か</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:boolean</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">言及された人物が、碑文中で神格化された者 (divus / diva) として示されるか。
+神々への言及には epig:DeityReference を用いる。epig:DeityReference の導入前のデータでは、
+人物言及として抽出した神々にも true が付いている。</td></tr>
 <tr><td class="qname"><code>epig:location</code></td><td>役職地</td><td class="dr">epig:CareerStatement</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">enrich (career_location) が付与。役職を務めた場所。</td></tr>
 <tr><td class="qname"><code>epig:locationEvidence</code></td><td>役職地の根拠</td><td class="dr">epig:CareerStatement</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:locationNormalized</code></td><td>役職地(正規化)</td><td class="dr">epig:CareerStatement</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>

@@ -110,7 +110,7 @@ footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border
   <li class="sub"><a href="#epig-BenefactionStatement"><code>epig:BenefactionStatement</code></a></li>
   <li class="sub"><a href="#epig-CareerStatement"><code>epig:CareerStatement</code></a></li>
   <li class="sub"><a href="#epig-CommunityReference"><code>epig:CommunityReference</code></a></li>
-  <li class="sub"><a href="#epig-DivinityType"><code>epig:DivinityType</code></a></li>
+  <li class="sub"><a href="#epig-DeityReference"><code>epig:DeityReference</code></a></li>
   <li class="sub"><a href="#epig-ExternalDatabaseLink"><code>epig:ExternalDatabaseLink</code></a></li>
   <li class="sub"><a href="#epig-FundingType"><code>epig:FundingType</code></a></li>
   <li class="sub"><a href="#epig-Inscription"><code>epig:Inscription</code></a></li>
@@ -121,6 +121,7 @@ footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border
   <li class="sub"><a href="#epig-PositionTier"><code>epig:PositionTier</code></a></li>
   <li class="sub"><a href="#epig-PositionType"><code>epig:PositionType</code></a></li>
   <li class="sub"><a href="#epig-Province"><code>epig:Province</code></a></li>
+  <li class="sub"><a href="#epig-ReferenceRole"><code>epig:ReferenceRole</code></a></li>
   <li class="sub"><a href="#epig-RelationshipStatement"><code>epig:RelationshipStatement</code></a></li>
   <li class="sub"><a href="#epig-SocialStatus"><code>epig:SocialStatus</code></a></li>
   <li class="sub"><a href="#epig-SocialStatusStatement"><code>epig:SocialStatusStatement</code></a></li>
@@ -129,7 +130,6 @@ footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border
 <ul>
   <li class="sub"><a href="#epig-agent"><code>epig:agent</code></a></li>
   <li class="sub"><a href="#epig-careerMentionedBefore"><code>epig:careerMentionedBefore</code></a></li>
-  <li class="sub"><a href="#epig-divinityType"><code>epig:divinityType</code></a></li>
   <li class="sub"><a href="#epig-externalLink"><code>epig:externalLink</code></a></li>
   <li class="sub"><a href="#epig-findspot"><code>epig:findspot</code></a></li>
   <li class="sub"><a href="#epig-fundingType"><code>epig:fundingType</code></a></li>
@@ -173,8 +173,8 @@ footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border
   <li class="sub"><a href="#epig-deathPlaceEvidence"><code>epig:deathPlaceEvidence</code></a></li>
   <li class="sub"><a href="#epig-deathPlaceNormalized"><code>epig:deathPlaceNormalized</code></a></li>
   <li class="sub"><a href="#epig-deathPlaceSource"><code>epig:deathPlaceSource</code></a></li>
-  <li class="sub"><a href="#epig-divinityClassificationReasoning"><code>epig:divinityClassificationReasoning</code></a></li>
   <li class="sub"><a href="#epig-edcsId"><code>epig:edcsId</code></a></li>
+  <li class="sub"><a href="#epig-epithet"><code>epig:epithet</code></a></li>
   <li class="sub"><a href="#epig-ethnicity"><code>epig:ethnicity</code></a></li>
   <li class="sub"><a href="#epig-ethnicityEvidence"><code>epig:ethnicityEvidence</code></a></li>
   <li class="sub"><a href="#epig-evidence"><code>epig:evidence</code></a></li>
@@ -276,7 +276,7 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、資料テ�
     <section id="summary">
       <h2>Summary</h2>
       <div class="summary-row">
-        <div class="summary-card" style="background:var(--accent)"><h3>Classes</h3><div><span class="n">18</span> <span class="k">owl:Class</span></div></div><div class="summary-card" style="background:#6366f1"><h3>Object Properties</h3><div><span class="n">21</span> <span class="k">owl:ObjectProperty</span></div></div><div class="summary-card" style="background:#10b981"><h3>Datatype Properties</h3><div><span class="n">64</span> <span class="k">owl:DatatypeProperty</span></div></div><div class="summary-card" style="background:var(--hmki-color)"><h3>Related hmki</h3><div><span class="n">5</span> <span class="k">imported entities</span></div></div>
+        <div class="summary-card" style="background:var(--accent)"><h3>Classes</h3><div><span class="n">19</span> <span class="k">owl:Class</span></div></div><div class="summary-card" style="background:#6366f1"><h3>Object Properties</h3><div><span class="n">20</span> <span class="k">owl:ObjectProperty</span></div></div><div class="summary-card" style="background:#10b981"><h3>Datatype Properties</h3><div><span class="n">64</span> <span class="k">owl:DatatypeProperty</span></div></div><div class="summary-card" style="background:var(--hmki-color)"><h3>Related hmki</h3><div><span class="n">5</span> <span class="k">imported entities</span></div></div>
       </div>
     </section>
 
@@ -347,15 +347,21 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、資料テ�
   <dt>Super-class</dt><dd><a href="#hmki-EntityReference">hmki:EntityReference</a></dd>
 </dl>
 </article>
-<article class="entity class" id="epig-DivinityType" style="border-left-color:var(--accent)">
+<article class="entity class" id="epig-DeityReference" style="border-left-color:var(--accent)">
 <header>
   <span class="kind-badge" style="background:var(--accent)">Class</span>
-  <h4><code>epig:DivinityType</code></h4>
-  <p class="label">Divinity Type</p>
-  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#DivinityType</code></p>
+  <h4><code>epig:DeityReference</code></h4>
+  <p class="label">Deity Reference</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#DeityReference</code></p>
 </header>
-<p class="comment">神格化された人物の分類 (enrich divinity が生成)。</p>
+<p class="comment">碑文中における神格への一回的な言及。hmki:EntityReference のサブクラス。
+神々のほか、神として扱われる抽象概念、Genius、Numen、神なる皇帝家 (Domus divina) を含む。
+どの神かは hmki:referencesEntity で、言及の役割は hmki:hasRole (値は epig:ReferenceRole) で示す。
+神格化された皇帝・皇后 (divus / diva) は epig:PersonReference とし、epig:isDivinity で示す。
+キリスト教の神・聖人、呪文・呪詛板の名、風の名、Di Manes は対象としない。
+これは記述の対象範囲であり、それらが神格でないと主張するものではない。</p>
 <dl class="meta">
+  <dt>Super-class</dt><dd><a href="#hmki-EntityReference">hmki:EntityReference</a></dd>
 </dl>
 </article>
 <article class="entity class" id="epig-ExternalDatabaseLink" style="border-left-color:var(--accent)">
@@ -477,6 +483,18 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、資料テ�
   <dt>See also</dt><dd><a href="https://schema.org/Place" rel="external" target="_blank">schema:Place</a></dd>
 </dl>
 </article>
+<article class="entity class" id="epig-ReferenceRole" style="border-left-color:var(--accent)">
+<header>
+  <span class="kind-badge" style="background:var(--accent)">Class</span>
+  <h4><code>epig:ReferenceRole</code></h4>
+  <p class="label">Reference Role</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#ReferenceRole</code></p>
+</header>
+<p class="comment">言及が碑文の中で担う役割を表すコントロールドボキャブラリ。hmki:hasRole の値とする。epigr: 名前空間（https://epigratlas.com/ontology/role/）下のURIとして定義。</p>
+<dl class="meta">
+  <dt>Super-class</dt><dd><a href="http://www.w3.org/2004/02/skos/core#Concept" rel="external" target="_blank">skos:Concept</a></dd>
+</dl>
+</article>
 <article class="entity class" id="epig-RelationshipStatement" style="border-left-color:var(--accent)">
 <header>
   <span class="kind-badge" style="background:var(--accent)">Class</span>
@@ -548,18 +566,6 @@ SPARQL のプロパティパス (epig:careerMentionedBefore+) で、テキスト
   <dt>Domain</dt><dd><a href="#epig-CareerStatement">epig:CareerStatement</a></dd>
   <dt>Range</dt><dd><a href="#epig-CareerStatement">epig:CareerStatement</a></dd>
   <dt>Super-property</dt><dd><a href="#hmki-mentionedBefore">hmki:mentionedBefore</a></dd>
-</dl>
-</article>
-<article class="entity objectproperty" id="epig-divinityType" style="border-left-color:#6366f1">
-<header>
-  <span class="kind-badge" style="background:#6366f1">Object Property</span>
-  <h4><code>epig:divinityType</code></h4>
-  <p class="label">divinity type</p>
-  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#divinityType</code></p>
-</header>
-<dl class="meta">
-  <dt>Domain</dt><dd><a href="#epig-PersonReference">epig:PersonReference</a></dd>
-  <dt>Range</dt><dd><a href="#epig-DivinityType">epig:DivinityType</a></dd>
 </dl>
 </article>
 <article class="entity objectproperty" id="epig-externalLink" style="border-left-color:#6366f1">
@@ -790,10 +796,10 @@ SPARQL のプロパティパス (epig:careerMentionedBefore+) で、テキスト
   <p class="label">target</p>
   <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#target</code></p>
 </header>
-<p class="comment">RelationshipStatement の対象となる言及。hmki:references のサブプロパティ。</p>
+<p class="comment">RelationshipStatement の対象となる言及。奉献では、奉献を受ける人物または神格の言及。hmki:references のサブプロパティ。</p>
 <dl class="meta">
   <dt>Domain</dt><dd><a href="#epig-RelationshipStatement">epig:RelationshipStatement</a></dd>
-  <dt>Range</dt><dd>(<a href="#epig-PersonReference">epig:PersonReference</a> ∪ <a href="#epig-CommunityReference">epig:CommunityReference</a>)</dd>
+  <dt>Range</dt><dd>(<a href="#epig-PersonReference">epig:PersonReference</a> ∪ <a href="#epig-CommunityReference">epig:CommunityReference</a> ∪ <a href="#epig-DeityReference">epig:DeityReference</a>)</dd>
   <dt>Super-property</dt><dd><a href="#hmki-references">hmki:references</a></dd>
 </dl>
 </article>
@@ -1072,18 +1078,6 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
-<article class="entity datatypeproperty" id="epig-divinityClassificationReasoning" style="border-left-color:#10b981">
-<header>
-  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
-  <h4><code>epig:divinityClassificationReasoning</code></h4>
-  <p class="label">divinity classification reasoning</p>
-  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#divinityClassificationReasoning</code></p>
-</header>
-<dl class="meta">
-  <dt>Domain</dt><dd><a href="#epig-PersonReference">epig:PersonReference</a></dd>
-  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
-</dl>
-</article>
 <article class="entity datatypeproperty" id="epig-edcsId" style="border-left-color:#10b981">
 <header>
   <span class="kind-badge" style="background:#10b981">Datatype Property</span>
@@ -1099,6 +1093,20 @@ hmkp:sourceId の下位プロパティ。EDCS の番号は碑文データの基�
   <dt>Domain</dt><dd><a href="#epig-Inscription">epig:Inscription</a></dd>
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
   <dt>Super-property</dt><dd><a href="urn:himiko:ontology:physical:sourceId" rel="external" target="_blank">hmkp:sourceId</a></dd>
+</dl>
+</article>
+<article class="entity datatypeproperty" id="epig-epithet" style="border-left-color:#10b981">
+<header>
+  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
+  <h4><code>epig:epithet</code></h4>
+  <p class="label">epithet</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#epithet</code></p>
+</header>
+<p class="comment">当該の言及で神格名に付された形容辞 (主格に戻した形)。例: Augustus, Optimus。複数あれば繰り返す。
+Genius や Numen の持ち主 (Genius coloniae の coloniae など) は形容辞に含めない。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-DeityReference">epig:DeityReference</a></dd>
+  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
 <article class="entity datatypeproperty" id="epig-ethnicity" style="border-left-color:#10b981">
@@ -1216,9 +1224,12 @@ hmkp:sourceId の下位プロパティ。EDCS の番号は碑文データの基�
 <header>
   <span class="kind-badge" style="background:#10b981">Datatype Property</span>
   <h4><code>epig:isDivinity</code></h4>
-  <p class="label">is divinity</p>
+  <p class="label">is deified</p>
   <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#isDivinity</code></p>
 </header>
+<p class="comment">言及された人物が、碑文中で神格化された者 (divus / diva) として示されるか。
+神々への言及には epig:DeityReference を用いる。epig:DeityReference の導入前のデータでは、
+人物言及として抽出した神々にも true が付いている。</p>
 <dl class="meta">
   <dt>Domain</dt><dd><a href="#epig-PersonReference">epig:PersonReference</a></dd>
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#boolean" rel="external" target="_blank">xsd:boolean</a></dd>

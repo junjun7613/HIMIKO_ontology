@@ -37,7 +37,7 @@ footer { margin-top:32px; color:var(--muted); font-size:10.5px; }
 <code>owl:deprecated</code> のエントリは除外している。
 </p>
 
-<p class="caption">表　epig オントロジー のクラス（18 件）</p>
+<p class="caption">表　epig オントロジー のクラス（19 件）</p>
 <table class="sform"><thead><tr>
 <th style="width:30%">クラス URI</th><th style="width:38%">ラベル</th><th>上位クラス</th>
 </tr></thead><tbody>
@@ -45,7 +45,7 @@ footer { margin-top:32px; color:var(--muted); font-size:10.5px; }
 <tr><td class="uri"><code>epig:BenefactionStatement</code></td><td class="label">寄進言及</td><td class="val"><code>hmki:Statement</code></td></tr>
 <tr><td class="uri"><code>epig:CareerStatement</code></td><td class="label">経歴言及</td><td class="val"><code>hmki:Statement</code></td></tr>
 <tr><td class="uri"><code>epig:CommunityReference</code></td><td class="label">共同体言及</td><td class="val"><code>hmki:EntityReference</code></td></tr>
-<tr><td class="uri"><code>epig:DivinityType</code></td><td class="label">神格タイプ</td><td class="val"><span class="none">—</span></td></tr>
+<tr><td class="uri"><code>epig:DeityReference</code></td><td class="label">神格言及</td><td class="val"><code>hmki:EntityReference</code></td></tr>
 <tr><td class="uri"><code>epig:ExternalDatabaseLink</code></td><td class="label">外部DBリンク</td><td class="val"><span class="none">—</span></td></tr>
 <tr><td class="uri"><code>epig:FundingType</code></td><td class="label">財源種別</td><td class="val"><code>skos:Concept</code></td></tr>
 <tr><td class="uri"><code>epig:Inscription</code></td><td class="label">碑文</td><td class="val"><code>hmkp:Source</code></td></tr>
@@ -56,12 +56,13 @@ footer { margin-top:32px; color:var(--muted); font-size:10.5px; }
 <tr><td class="uri"><code>epig:PositionTier</code></td><td class="label">官職の序列</td><td class="val"><code>skos:Concept</code></td></tr>
 <tr><td class="uri"><code>epig:PositionType</code></td><td class="label">役職種別</td><td class="val"><code>skos:Concept</code></td></tr>
 <tr><td class="uri"><code>epig:Province</code></td><td class="label">属州</td><td class="val"><span class="none">—</span></td></tr>
+<tr><td class="uri"><code>epig:ReferenceRole</code></td><td class="label">言及の役割</td><td class="val"><code>skos:Concept</code></td></tr>
 <tr><td class="uri"><code>epig:RelationshipStatement</code></td><td class="label">関係言及</td><td class="val"><code>hmki:Statement</code></td></tr>
 <tr><td class="uri"><code>epig:SocialStatus</code></td><td class="label">社会的身分</td><td class="val"><code>skos:Concept</code></td></tr>
 <tr><td class="uri"><code>epig:SocialStatusStatement</code></td><td class="label">身分言明</td><td class="val"><code>hmki:Statement</code></td></tr>
 </tbody></table>
 
-<p class="caption">表　epig オントロジー のプロパティ（85 件）</p>
+<p class="caption">表　epig オントロジー のプロパティ（84 件）</p>
 <table class="sform"><thead><tr>
 <th style="width:22%">プロパティ URI</th><th style="width:34%">ラベル</th>
 <th style="width:22%">定義域</th><th style="width:22%">値域</th>
@@ -90,9 +91,8 @@ footer { margin-top:32px; color:var(--muted); font-size:10.5px; }
 <tr><td class="uri"><code>epig:deathPlaceEvidence</code></td><td class="label">没地の根拠</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:deathPlaceNormalized</code></td><td class="label">没地(正規化)</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:deathPlaceSource</code></td><td class="label">没地の出典</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>epig:divinityClassificationReasoning</code></td><td class="label">神格分類の根拠</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
-<tr><td class="uri"><code>epig:divinityType</code></td><td class="label">神格タイプ</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>epig:DivinityType</code></td></tr>
 <tr><td class="uri"><code>epig:edcsId</code></td><td class="label">EDCS ID <span class="note">(上位: <code>hmkp:sourceId</code> / 関数的プロパティ)</span></td><td class="val"><code>epig:Inscription</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:epithet</code></td><td class="label">形容辞</td><td class="val"><code>epig:DeityReference</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:ethnicity</code></td><td class="label">民族</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:ethnicityEvidence</code></td><td class="label">民族の根拠</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:evidence</code></td><td class="label">根拠テキスト</td><td class="val">(<code>epig:CommunityReference</code> ∪ <code>epig:RelationshipStatement</code> ∪ <code>epig:PersonReference</code>)</td><td class="val"><code>xsd:string</code></td></tr>
@@ -108,7 +108,7 @@ footer { margin-top:32px; color:var(--muted); font-size:10.5px; }
 <tr><td class="uri"><code>epig:inscriptionType</code></td><td class="label">碑文種別</td><td class="val"><code>epig:Inscription</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:interpretationNotes</code></td><td class="label">解釈注記</td><td class="val"><code>epig:Inscription</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:interpretsInscription</code></td><td class="label">碑文を解釈する</td><td class="val"><code>prov:Entity</code></td><td class="val"><code>epig:Inscription</code></td></tr>
-<tr><td class="uri"><code>epig:isDivinity</code></td><td class="label">神格化されているか</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:boolean</code></td></tr>
+<tr><td class="uri"><code>epig:isDivinity</code></td><td class="label">神格化された人物か</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:boolean</code></td></tr>
 <tr><td class="uri"><code>epig:location</code></td><td class="label">役職地</td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:locationEvidence</code></td><td class="label">役職地の根拠</td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:locationNormalized</code></td><td class="label">役職地(正規化)</td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
@@ -149,7 +149,7 @@ footer { margin-top:32px; color:var(--muted); font-size:10.5px; }
 <tr><td class="uri"><code>epig:statusRank</code></td><td class="label">位階</td><td class="val"><code>epig:SocialStatusStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:statusReasoning</code></td><td class="label">身分判定の理由</td><td class="val"><code>epig:SocialStatusStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:subject</code></td><td class="label">主体人物言及 <span class="note">(上位: <code>hmki:references</code>)</span></td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>epig:PersonReference</code></td></tr>
-<tr><td class="uri"><code>epig:target</code></td><td class="label">関係対象言及 <span class="note">(上位: <code>hmki:references</code>)</span></td><td class="val"><code>epig:RelationshipStatement</code></td><td class="val">(<code>epig:PersonReference</code> ∪ <code>epig:CommunityReference</code>)</td></tr>
+<tr><td class="uri"><code>epig:target</code></td><td class="label">関係対象言及 <span class="note">(上位: <code>hmki:references</code>)</span></td><td class="val"><code>epig:RelationshipStatement</code></td><td class="val">(<code>epig:PersonReference</code> ∪ <code>epig:CommunityReference</code> ∪ <code>epig:DeityReference</code>)</td></tr>
 <tr><td class="uri"><code>epig:victoryTitle</code></td><td class="label">勝利称号の対象</td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
 </tbody></table>
 
