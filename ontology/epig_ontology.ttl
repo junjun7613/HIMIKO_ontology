@@ -536,7 +536,12 @@ epig:Province a owl:Class ;
 
 epig:Place a owl:Class ;
     rdfs:label "Place"@en , "地名"@ja ;
-    rdfs:comment "碑文の出土地。可能なら owl:sameAs で Pleiades に連結される。"@ja ;
+    rdfs:comment """碑文の出土地。可能なら owl:sameAs で Pleiades に連結される。
+緯度・経度は W3C Basic Geo の geo:lat / geo:long (WGS84、十進度、xsd:decimal) で記述し、
+その出どころ (地名辞典・データベース・地図など) を Darwin Core の dwciri:georeferenceSources で示す。
+位置の分からないときに入れられた仮の値とみられる座標には、dwc:georeferenceVerificationStatus "requires verification" を付け、
+理由を dwc:georeferenceRemarks に書く。これが付いていないことは、座標が正確であることを意味しない。
+座標の分からない出土地には、いずれも付けない。"""@ja ;
     rdfs:seeAlso schema:Place .
 
 epig:Position a owl:Class ;
@@ -1423,7 +1428,9 @@ epig:publication a owl:DatatypeProperty ;
 
 epig:inscriptionType a owl:DatatypeProperty ;
     rdfs:label "inscription type"@en , "碑文種別"@ja ;
-    rdfs:comment "EDCS の status 値 (墓碑・奉献等)。複数値をとりうる。"@ja ;
+    rdfs:comment """EDCS の分類 (status) の値 (例: 'tituli sepulcrales', 'tituli sacri', 'miliaria')。複数値をとりうる。
+碑文の種類のほか、人物や文字の特徴 (例: 'viri', 'litterae erasae') も含む。
+一部の碑文にしか記録がないので、値がないことは、その種類でないことを意味しない。"""@ja ;
     rdfs:domain epig:Inscription ; rdfs:range xsd:string .
 
 epig:interpretationNotes a owl:DatatypeProperty ;

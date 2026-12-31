@@ -6,6 +6,9 @@
 @prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix geo:    <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix dwc:    <http://rs.tdwg.org/dwc/terms/> .
+@prefix dwciri: <http://rs.tdwg.org/dwc/iri/> .
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:    <http://www.w3.org/2002/07/owl#> .
 
@@ -35,6 +38,22 @@ epigsh:Inscription a sh:NodeShape ;
     sh:property [ sh:path epig:datingFrom ; sh:lessThanOrEquals epig:datingTo ;
         sh:message "datingFrom は datingTo 以下" ] .
 
+# 座標は places.trig にだけある。
+epigsh:Coordinates a sh:NodeShape ;
+    sh:targetSubjectsOf geo:lat , geo:long , dwciri:georeferenceSources ,
+        dwc:georeferenceVerificationStatus , dwc:georeferenceRemarks ;
+    sh:class epig:Place ;
+    sh:property [ sh:path geo:lat ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
+        sh:minInclusive -90 ; sh:maxInclusive 90 ; sh:message "geo:lat は -90〜90 の xsd:decimal ちょうど一つ" ] ;
+    sh:property [ sh:path geo:long ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
+        sh:minInclusive -180 ; sh:maxInclusive 180 ; sh:message "geo:long は -180〜180 の xsd:decimal ちょうど一つ" ] ;
+    sh:property [ sh:path dwciri:georeferenceSources ; sh:minCount 1 ; sh:nodeKind sh:IRI ;
+        sh:message "座標は出どころ (IRI) を持つ" ] ;
+    sh:property [ sh:path dwc:georeferenceVerificationStatus ; sh:maxCount 1 ; sh:in ( "requires verification" ) ;
+        sh:message "georeferenceVerificationStatus は \"requires verification\" で高々一つ" ] ;
+    sh:property [ sh:path dwc:georeferenceRemarks ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:message "georeferenceRemarks は文字列で高々一つ" ] .
+
 # TextVersion の型は atag 側にあるので、hmkp:isReadingOf を持つことで確かめる。
 epigsh:MentionSource a sh:NodeShape ;
     sh:targetSubjectsOf hmkp:mentions ;
@@ -56,6 +75,22 @@ epigsh:AgeAtDeath a sh:NodeShape ;
         sh:message "享年は 0 以上の整数で高々一つ" ] ;
     sh:property [ sh:path epig:ageAtDeath ; sh:maxInclusive 120 ; sh:severity sh:Warning ;
         sh:message "享年が 120 を超える（欠損記号を数字に読んでいないか確認）" ] .
+
+# 神格への言及。人物の属性は付けない (epig_ontology.ttl の DeityReference)
+epigsh:DeityReference a sh:NodeShape ;
+    sh:targetClass epig:DeityReference ;
+    sh:property [ sh:path hmki:hasRole ; sh:minCount 1 ; sh:maxCount 1 ; sh:class epig:ReferenceRole ;
+        sh:message "神格言及は定義済みの ReferenceRole をちょうど一つ持つ" ] ;
+    sh:property [ sh:path hmki:normalizedForm ; sh:maxCount 1 ;
+        sh:message "神格言及の normalizedForm は高々一つ" ] ;
+    sh:property [ sh:path hmki:referencesEntity ; sh:maxCount 1 ;
+        sh:message "神格言及が指す実体は高々一つ" ] ;
+    sh:property [ sh:path epig:epithet ; sh:datatype xsd:string ;
+        sh:message "epithet は文字列" ] ;
+    sh:not [ sh:class epig:PersonReference ] ;
+    sh:property [ sh:path [ sh:alternativePath ( epig:isDivinity epig:divinityType epig:gender epig:ethnicity
+            epig:socialStatus epig:hasSocialStatusStatement epig:praenomen epig:nomen epig:cognomen epig:ageAtDeath ) ] ;
+        sh:maxCount 0 ; sh:message "神格言及に人物の属性は付けない" ] .
 
 epigsh:ReferenceTarget a sh:NodeShape ;
     sh:targetObjectsOf hmki:references ;
