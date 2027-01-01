@@ -27,18 +27,18 @@
     "baseIri": "https://epigratlas.com/ontology"
   },
   "metrics": {
-    "classCount": 26,
+    "classCount": 28,
     "datatypeCount": 68,
-    "objectPropertyCount": 25,
+    "objectPropertyCount": 26,
     "datatypePropertyCount": 68,
-    "propertyCount": 93,
-    "nodeCount": 94,
-    "axiomCount": 1625,
+    "propertyCount": 94,
+    "nodeCount": 96,
+    "axiomCount": 1636,
     "individualCount": 177
   },
   "class": [
     {
-      "id": "class7",
+      "id": "class8",
       "type": "externalclass"
     },
     {
@@ -46,55 +46,11 @@
       "type": "owl:Class"
     },
     {
-      "id": "class8",
+      "id": "class9",
       "type": "externalclass"
     },
     {
-      "id": "class6",
-      "type": "owl:Class"
-    },
-    {
-      "id": "class21",
-      "type": "owl:Class"
-    },
-    {
-      "id": "class4",
-      "type": "externalclass"
-    },
-    {
-      "id": "class12",
-      "type": "owl:Class"
-    },
-    {
-      "id": "class25",
-      "type": "externalclass"
-    },
-    {
-      "id": "class26",
-      "type": "owl:Class"
-    },
-    {
-      "id": "class19",
-      "type": "owl:Class"
-    },
-    {
-      "id": "class1",
-      "type": "owl:Class"
-    },
-    {
-      "id": "class15",
-      "type": "owl:Class"
-    },
-    {
-      "id": "class13",
-      "type": "owl:Class"
-    },
-    {
-      "id": "class20",
-      "type": "owl:Class"
-    },
-    {
-      "id": "class24",
+      "id": "class7",
       "type": "owl:Class"
     },
     {
@@ -102,27 +58,31 @@
       "type": "owl:Class"
     },
     {
-      "id": "class5",
-      "type": "owl:Class"
-    },
-    {
-      "id": "class10",
-      "type": "owl:Class"
-    },
-    {
-      "id": "class17",
-      "type": "owl:Class"
-    },
-    {
       "id": "class3",
+      "type": "externalclass"
+    },
+    {
+      "id": "class13",
       "type": "owl:Class"
     },
     {
-      "id": "class14",
+      "id": "class6",
       "type": "owl:Class"
     },
     {
-      "id": "class11",
+      "id": "class26",
+      "type": "externalclass"
+    },
+    {
+      "id": "class28",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class21",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class1",
       "type": "owl:Class"
     },
     {
@@ -130,16 +90,68 @@
       "type": "owl:Class"
     },
     {
-      "id": "class18",
-      "type": "externalclass"
-    },
-    {
-      "id": "class9",
+      "id": "class14",
       "type": "owl:Class"
     },
     {
       "id": "class22",
       "type": "owl:Class"
+    },
+    {
+      "id": "class20",
+      "type": "externalclass"
+    },
+    {
+      "id": "class27",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class25",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class5",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class11",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class18",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class4",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class15",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class12",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class17",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class19",
+      "type": "externalclass"
+    },
+    {
+      "id": "class10",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class24",
+      "type": "owl:Class"
+    },
+    {
+      "id": "thing2",
+      "type": "owl:Thing"
     },
     {
       "id": "thing1",
@@ -154,21 +166,21 @@
       "type": "owl:unionOf"
     },
     {
-      "id": "class27",
+      "id": "class31",
+      "type": "owl:unionOf"
+    },
+    {
+      "id": "class35",
       "type": "owl:unionOf"
     },
     {
       "id": "class29",
       "type": "owl:unionOf"
-    },
-    {
-      "id": "class28",
-      "type": "owl:unionOf"
     }
   ],
   "classAttribute": [
     {
-      "id": "class7",
+      "id": "class8",
       "label": {
         "ja": "エンティティ言及",
         "en": "Entity Reference"
@@ -181,9 +193,10 @@
         "external"
       ],
       "subClasses": [
-        "class12",
-        "class16",
-        "class3"
+        "class13",
+        "class17",
+        "class4",
+        "class6"
       ],
       "instances": 0
     },
@@ -199,12 +212,12 @@
         "ja": "碑文中で言及される人物間・人物-共同体間の関係。hmki:Statement のサブクラス。"
       },
       "superClasses": [
-        "class8"
+        "class9"
       ],
       "instances": 0
     },
     {
-      "id": "class8",
+      "id": "class9",
       "label": {
         "ja": "イベント言及",
         "en": "Statement"
@@ -217,20 +230,20 @@
         "external"
       ],
       "subClasses": [
-        "class24",
+        "class27",
+        "class16",
         "class15",
-        "class14",
-        "class26",
+        "class28",
         "class2",
-        "class13"
+        "class14"
       ],
       "superClasses": [
-        "class18"
+        "class19"
       ],
       "instances": 0
     },
     {
-      "id": "class6",
+      "id": "class7",
       "label": {
         "IRI-based": "CareerAttributeType",
         "ja": "経歴属性種別",
@@ -241,7 +254,7 @@
         "ja": "経歴に付く限定の種別を表すコントロールドボキャブラリ（8種）。epigp: 名前空間（https://epigratlas.com/ontology/position/）下のURIとして定義。"
       },
       "superClasses": [
-        "class25"
+        "class26"
       ],
       "instances": 8,
       "individuals": [
@@ -552,7 +565,7 @@
       ]
     },
     {
-      "id": "class21",
+      "id": "class23",
       "label": {
         "IRI-based": "PositionType",
         "ja": "役職種別",
@@ -563,7 +576,7 @@
         "ja": "官職を行政単位で区分するコントロールドボキャブラリ（11種・固定）。抽出時点から10種が使われており、2026-10-17 に title を追加した。称号（imperator, pater patriae 等）が役職に混在していた 5,693 件を分離するため。"
       },
       "superClasses": [
-        "class25"
+        "class26"
       ],
       "instances": 11,
       "individuals": [
@@ -988,19 +1001,19 @@
       ]
     },
     {
-      "id": "class4",
+      "id": "class3",
       "label": {},
       "iri": "urn:himiko:ontology:physical:Source",
       "attributes": [
         "external"
       ],
       "subClasses": [
-        "class20"
+        "class22"
       ],
       "instances": 0
     },
     {
-      "id": "class12",
+      "id": "class13",
       "label": {
         "IRI-based": "CommunityReference",
         "ja": "共同体言及",
@@ -1011,12 +1024,28 @@
         "ja": "碑文中における共同体への一回的な言及。hmki:EntityReference のサブクラス。"
       },
       "superClasses": [
-        "class7"
+        "class8"
       ],
       "instances": 0
     },
     {
-      "id": "class25",
+      "id": "class6",
+      "label": {
+        "IRI-based": "PositionReference",
+        "ja": "官職言及",
+        "en": "Position Reference"
+      },
+      "iri": "https://epigratlas.com/ontology#PositionReference",
+      "comment": {
+        "ja": "碑文中における官職への一回的な言及。hmki:EntityReference のサブクラス。\n誰がその職に就いたか、何回目の就任かは epig:CareerStatement が表し、そこから hmki:references で参照する。\n官職そのものは hmki:referencesEntity で、特定の都市・属州におけるその職は hmki:referencesEntityInContext で示す。\n後者は、都市・属州を特定できたときだけ付与する。"
+      },
+      "superClasses": [
+        "class8"
+      ],
+      "instances": 0
+    },
+    {
+      "id": "class26",
       "label": {
         "IRI-based": "Concept"
       },
@@ -1025,19 +1054,19 @@
         "external"
       ],
       "subClasses": [
-        "class6",
-        "class22",
+        "class7",
+        "class24",
         "class5",
         "class1",
-        "class17",
-        "class21",
-        "class10",
-        "class19"
+        "class18",
+        "class23",
+        "class11",
+        "class21"
       ],
       "instances": 0
     },
     {
-      "id": "class26",
+      "id": "class28",
       "label": {
         "IRI-based": "CareerStatement",
         "ja": "経歴言及",
@@ -1048,12 +1077,12 @@
         "ja": "碑文中で言及される経歴・役職保持の出来事。hmki:Statement のサブクラス。"
       },
       "superClasses": [
-        "class8"
+        "class9"
       ],
       "instances": 0
     },
     {
-      "id": "class19",
+      "id": "class21",
       "label": {
         "IRI-based": "SocialStatus",
         "ja": "社会的身分",
@@ -1064,7 +1093,7 @@
         "ja": "人物の社会的身分を表すコントロールドボキャブラリ。epigs: 名前空間（https://epigratlas.com/ontology/status/）下のURIとして定義。第1階層（6種・固定）と第2階層（拡張可能）の2階層からなり、階層関係は skos:broader で表す。epig:ObjectCategory と異なり、1人物が複数の身分を同時に持ちうるため、epig:SocialStatusStatement を介して多値で記述する。役職（aedilis, flamen 等）は本語彙では扱わず epig:CareerStatement / epig:CareerPosition に委ねる。宗教については『役職』を career_path に、『立場』（martyr, monk 等）を本語彙の epigs:religious に振り分ける。"
       },
       "superClasses": [
-        "class25"
+        "class26"
       ],
       "instances": 37,
       "individuals": [
@@ -2736,7 +2765,7 @@
         "ja": "官職・称号のコントロールドボキャブラリ。epigp: 名前空間（https://epigratlas.com/ontology/position/）下のURIとして定義。epig:ObjectCategory / epig:SocialStatus と異なり全件の統制は行わない。position は役職名そのものでありローマの官職は本来多様であるため、全659種のうち主要な52種（89.7%）のみを定義する。統制対象外は epig:positionAbstract に文字列として残る。階層は原則としてフラットで、skos:broader は pontifex_maximus → pontifex のように意味上の包含が明らかな場合にのみ用いる。"
       },
       "superClasses": [
-        "class25"
+        "class26"
       ],
       "instances": 52,
       "individuals": [
@@ -4543,7 +4572,7 @@
       ]
     },
     {
-      "id": "class15",
+      "id": "class16",
       "label": {
         "IRI-based": "BenefactionStatement",
         "ja": "寄進言及",
@@ -4554,12 +4583,12 @@
         "ja": "碑文中で言及される寄進・恩恵行為。hmki:Statement のサブクラス。"
       },
       "superClasses": [
-        "class8"
+        "class9"
       ],
       "instances": 0
     },
     {
-      "id": "class13",
+      "id": "class14",
       "label": {
         "IRI-based": "SocialStatusStatement",
         "ja": "身分言明",
@@ -4570,12 +4599,12 @@
         "ja": "碑文中で言及される人物の社会的身分の言明。hmki:Statement のサブクラス。1人物が法的身分・身分階層・職業等の複数の軸に同時に属しうるため、人物ごとに複数の言明を持つ。各言明は根拠となる原文（epig:statusEvidence）と、それが明示か推論かの区別（epig:statusCertainty）を伴う。"
       },
       "superClasses": [
-        "class8"
+        "class9"
       ],
       "instances": 0
     },
     {
-      "id": "class20",
+      "id": "class22",
       "label": {
         "IRI-based": "Inscription",
         "ja": "碑文",
@@ -4586,12 +4615,21 @@
         "ja": "EDCS 由来の 1 碑文。hmkp:Source のサブクラスとして資料テキスト層に位置付けられる。"
       },
       "superClasses": [
-        "class4"
+        "class3"
       ],
       "instances": 0
     },
     {
-      "id": "class24",
+      "id": "class20",
+      "label": {},
+      "iri": "urn:himiko:ontology:extrinsic:Entity",
+      "attributes": [
+        "external"
+      ],
+      "instances": 0
+    },
+    {
+      "id": "class27",
       "label": {
         "IRI-based": "BenefactionObjectStatement",
         "ja": "寄進対象物言明",
@@ -4602,12 +4640,12 @@
         "ja": "寄進言及が複数の対象物を挙げる場合の、対象物1件ごとの言明。hmki:Statement のサブクラス。1つの寄進が複数のカテゴリにまたがる対象物を含む場合（arcus と gymnasium 等）、カテゴリとサブタイプを epig:BenefactionStatement に直接付与すると対応関係が失われるため、対象物ごとにノードを分けて記述する。対象物が1件のみの寄進では本ノードを作らず epig:BenefactionStatement に直接付与する。旧 epig:BenefactionObject（非推奨）とは別クラスであり、Statement 層に属する。"
       },
       "superClasses": [
-        "class8"
+        "class9"
       ],
       "instances": 0
     },
     {
-      "id": "class23",
+      "id": "class25",
       "label": {
         "IRI-based": "ExternalDatabaseLink",
         "ja": "外部DBリンク",
@@ -4631,7 +4669,7 @@
         "ja": "寄進対象の抽象カテゴリを表すコントロールドボキャブラリ。epigo: 名前空間（https://epigratlas.com/ontology/object/）下のURIとして定義。第1階層（9種・固定）と第2階層（拡張可能）の2階層からなり、階層関係は skos:broader で表す。第2階層の個体はすべて第1階層のいずれかを skos:broader に持つため、第1階層への集約は skos:broader を辿ることで行える。"
       },
       "superClasses": [
-        "class25"
+        "class26"
       ],
       "instances": 54,
       "individuals": [
@@ -7050,7 +7088,7 @@
       ]
     },
     {
-      "id": "class10",
+      "id": "class11",
       "label": {
         "IRI-based": "ReferenceRole",
         "ja": "言及の役割",
@@ -7061,7 +7099,7 @@
         "ja": "言及が碑文の中で担う役割を表すコントロールドボキャブラリ。hmki:hasRole の値とする。epigr: 名前空間（https://epigratlas.com/ontology/role/）下のURIとして定義。"
       },
       "superClasses": [
-        "class25"
+        "class26"
       ],
       "instances": 2,
       "individuals": [
@@ -7144,7 +7182,7 @@
       ]
     },
     {
-      "id": "class17",
+      "id": "class18",
       "label": {
         "IRI-based": "PositionTier",
         "ja": "官職の序列",
@@ -7155,7 +7193,7 @@
         "ja": "官職の序列軸（7種）。epig:positionType（行政単位）とは直交する。同じ consul でも属州総督として記録されれば positionType は provincial-administration になるが、tier は常に senatorial である。"
       },
       "superClasses": [
-        "class25"
+        "class26"
       ],
       "instances": 7,
       "individuals": [
@@ -7428,7 +7466,7 @@
       ]
     },
     {
-      "id": "class3",
+      "id": "class4",
       "label": {
         "IRI-based": "PersonReference",
         "ja": "人物言及",
@@ -7439,12 +7477,12 @@
         "ja": "碑文中における人物への一回的な言及。hmki:EntityReference のサブクラス。"
       },
       "superClasses": [
-        "class7"
+        "class8"
       ],
       "instances": 0
     },
     {
-      "id": "class14",
+      "id": "class15",
       "label": {
         "IRI-based": "CareerAttributeStatement",
         "ja": "経歴属性言明",
@@ -7455,12 +7493,12 @@
         "ja": "経歴に付く限定（どこの・誰の・何回目の、など）1件ごとの言明。hmki:Statement のサブクラス。1つの官職に都市と祭神のように複数の限定が付きうるため、限定ごとにノードを分けて記述する。官職の名前の一部になっている語（flamen perpetuus の perpetuus、legatus Augusti pro praetore の Augusti 等）は限定とせず、epig:positionNormalized に残す。経歴の版に属し、本ノードだけの版は作らない。"
       },
       "superClasses": [
-        "class8"
+        "class9"
       ],
       "instances": 0
     },
     {
-      "id": "class11",
+      "id": "class12",
       "label": {
         "IRI-based": "Province",
         "ja": "属州",
@@ -7483,7 +7521,7 @@
       "instances": 0
     },
     {
-      "id": "class16",
+      "id": "class17",
       "label": {
         "IRI-based": "DeityReference",
         "ja": "神格言及",
@@ -7494,12 +7532,12 @@
         "ja": "碑文中における神格への一回的な言及。hmki:EntityReference のサブクラス。\n神々のほか、神として扱われる抽象概念、Genius、Numen、神なる皇帝家 (Domus divina) を含む。\nどの神かは hmki:referencesEntity で、言及の役割は hmki:hasRole (値は epig:ReferenceRole) で示す。\n神格化された皇帝・皇后 (divus / diva) は epig:PersonReference とし、epig:isDivinity で示す。\nキリスト教の神・聖人、呪文・呪詛板の名、風の名、Di Manes は対象としない。\nこれは記述の対象範囲であり、それらが神格でないと主張するものではない。"
       },
       "superClasses": [
-        "class7"
+        "class8"
       ],
       "instances": 0
     },
     {
-      "id": "class18",
+      "id": "class19",
       "label": {
         "IRI-based": "Entity"
       },
@@ -7508,12 +7546,12 @@
         "external"
       ],
       "subClasses": [
-        "class8"
+        "class9"
       ],
       "instances": 0
     },
     {
-      "id": "class9",
+      "id": "class10",
       "label": {
         "IRI-based": "Place",
         "ja": "地名",
@@ -7536,7 +7574,7 @@
       "instances": 0
     },
     {
-      "id": "class22",
+      "id": "class24",
       "label": {
         "IRI-based": "FundingType",
         "ja": "財源種別",
@@ -7547,7 +7585,7 @@
         "ja": "財源の抽象カテゴリを表すコントロールドボキャブラリ。epigf: 名前空間（https://epigratlas.com/ontology/funding/）下のURIとして定義。"
       },
       "superClasses": [
-        "class25"
+        "class26"
       ],
       "instances": 6,
       "individuals": [
@@ -7782,6 +7820,14 @@
       ]
     },
     {
+      "id": "thing2",
+      "label": {
+        "undefined": "Thing"
+      },
+      "iri": "http://www.w3.org/2002/07/owl#Thing",
+      "instances": 0
+    },
+    {
       "id": "thing1",
       "label": {
         "undefined": "Thing"
@@ -7796,9 +7842,8 @@
       },
       "instances": 0,
       "union": [
-        "class12",
-        "class3",
-        "class16"
+        "class16",
+        "class27"
       ]
     },
     {
@@ -7808,20 +7853,32 @@
       },
       "instances": 0,
       "union": [
-        "class12",
-        "class2",
-        "class3"
+        "class13",
+        "class4",
+        "class17"
       ]
     },
     {
-      "id": "class27",
+      "id": "class31",
       "label": {
         "IRI-based": "anonymous"
       },
       "instances": 0,
       "union": [
-        "class12",
-        "class3"
+        "class1",
+        "class28"
+      ]
+    },
+    {
+      "id": "class35",
+      "label": {
+        "IRI-based": "anonymous"
+      },
+      "instances": 0,
+      "union": [
+        "class13",
+        "class2",
+        "class4"
       ]
     },
     {
@@ -7831,19 +7888,8 @@
       },
       "instances": 0,
       "union": [
-        "class1",
-        "class26"
-      ]
-    },
-    {
-      "id": "class28",
-      "label": {
-        "IRI-based": "anonymous"
-      },
-      "instances": 0,
-      "union": [
-        "class15",
-        "class24"
+        "class13",
+        "class4"
       ]
     }
   ],
@@ -8314,9 +8360,9 @@
     {
       "id": "datatype11",
       "label": {
-        "IRI-based": "string"
+        "IRI-based": "integer"
       },
-      "iri": "http://www.w3.org/2001/XMLSchema#string"
+      "iri": "http://www.w3.org/2001/XMLSchema#integer"
     },
     {
       "id": "datatype55",
@@ -8328,9 +8374,9 @@
     {
       "id": "datatype12",
       "label": {
-        "IRI-based": "integer"
+        "IRI-based": "string"
       },
-      "iri": "http://www.w3.org/2001/XMLSchema#integer"
+      "iri": "http://www.w3.org/2001/XMLSchema#string"
     },
     {
       "id": "datatype56",
@@ -8601,95 +8647,19 @@
   ],
   "property": [
     {
-      "id": "property69",
+      "id": "property72",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property95",
+      "id": "property97",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property26",
+      "id": "property27",
       "type": "owl:objectProperty"
     },
     {
-      "id": "property66",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property102",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property84",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property106",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property2",
-      "type": "rdfs:SubClassOf"
-    },
-    {
-      "id": "property64",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property92",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property1",
-      "type": "rdfs:SubClassOf"
-    },
-    {
-      "id": "property100",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property4",
-      "type": "rdfs:SubClassOf"
-    },
-    {
-      "id": "property59",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property3",
-      "type": "rdfs:SubClassOf"
-    },
-    {
-      "id": "property55",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property58",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property76",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property86",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property103",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property48",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property105",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property65",
+      "id": "property68",
       "type": "owl:datatypeProperty"
     },
     {
@@ -8697,39 +8667,63 @@
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property72",
+      "id": "property86",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property83",
+      "id": "property108",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property31",
-      "type": "owl:objectProperty"
+      "id": "property2",
+      "type": "rdfs:SubClassOf"
     },
     {
-      "id": "property30",
-      "type": "owl:objectProperty"
+      "id": "property66",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property94",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property1",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "property102",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property4",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "property61",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property3",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "property58",
+      "type": "owl:datatypeProperty"
     },
     {
       "id": "property60",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property28",
-      "type": "owl:objectProperty"
+      "id": "property77",
+      "type": "owl:datatypeProperty"
     },
     {
-      "id": "property39",
-      "type": "owl:objectProperty"
+      "id": "property88",
+      "type": "owl:datatypeProperty"
     },
     {
-      "id": "property41",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property81",
+      "id": "property105",
       "type": "owl:datatypeProperty"
     },
     {
@@ -8737,59 +8731,39 @@
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property22",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property108",
+      "id": "property107",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property87",
+      "id": "property67",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property34",
-      "type": "owl:objectProperty"
+      "id": "property20",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "property106",
+      "type": "owl:datatypeProperty"
     },
     {
       "id": "property74",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property46",
+      "id": "property85",
       "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property80",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property35",
-      "type": "owl:objectProperty"
     },
     {
       "id": "property32",
       "type": "owl:objectProperty"
     },
     {
-      "id": "property56",
-      "type": "owl:datatypeProperty"
+      "id": "property31",
+      "type": "owl:objectProperty"
     },
     {
-      "id": "property101",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property45",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property70",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property78",
+      "id": "property63",
       "type": "owl:datatypeProperty"
     },
     {
@@ -8797,7 +8771,83 @@
       "type": "owl:objectProperty"
     },
     {
-      "id": "property97",
+      "id": "property40",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property42",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property84",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property52",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property23",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property110",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property89",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property35",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property76",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property48",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property82",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property36",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property33",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property57",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property103",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property47",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property73",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property80",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property30",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property99",
       "type": "owl:datatypeProperty"
     },
     {
@@ -8809,7 +8859,7 @@
       "type": "rdfs:SubClassOf"
     },
     {
-      "id": "property42",
+      "id": "property44",
       "type": "owl:objectProperty"
     },
     {
@@ -8821,7 +8871,7 @@
       "type": "rdfs:SubClassOf"
     },
     {
-      "id": "property67",
+      "id": "property69",
       "type": "owl:datatypeProperty"
     },
     {
@@ -8841,7 +8891,7 @@
       "type": "rdfs:SubClassOf"
     },
     {
-      "id": "property20",
+      "id": "property21",
       "type": "owl:objectProperty"
     },
     {
@@ -8853,75 +8903,11 @@
       "type": "rdfs:SubClassOf"
     },
     {
-      "id": "property88",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property93",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property110",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property79",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property109",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property23",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property98",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property25",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property61",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property77",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property40",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property91",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property68",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property71",
-      "type": "owl:datatypeProperty"
-    },
-    {
       "id": "property90",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property52",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property24",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property82",
+      "id": "property95",
       "type": "owl:datatypeProperty"
     },
     {
@@ -8929,63 +8915,131 @@
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property36",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property63",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property38",
-      "type": "owl:objectProperty"
-    },
-    {
-      "id": "property49",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property94",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property47",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property57",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property27",
-      "type": "owl:objectProperty"
-    },
-    {
       "id": "property43",
       "type": "owl:objectProperty"
+    },
+    {
+      "id": "property81",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property111",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property24",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property100",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property26",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property62",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property79",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property41",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property93",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property70",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property71",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property92",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property55",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property25",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property83",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property114",
+      "type": "owl:datatypeProperty"
     },
     {
       "id": "property37",
       "type": "owl:objectProperty"
     },
     {
+      "id": "property65",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property39",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property51",
+      "type": "owl:datatypeProperty"
+    },
+    {
       "id": "property96",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property85",
+      "id": "property49",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property107",
+      "id": "property59",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property75",
+      "id": "property28",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property45",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property38",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "property98",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property33",
+      "id": "property87",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property109",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property78",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "property34",
       "type": "owl:objectProperty"
     },
     {
@@ -9009,71 +9063,71 @@
       "type": "rdfs:SubClassOf"
     },
     {
-      "id": "property51",
+      "id": "property53",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property99",
+      "id": "property101",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property73",
+      "id": "property75",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property21",
+      "id": "property22",
       "type": "owl:objectProperty"
     },
     {
-      "id": "property89",
+      "id": "property91",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property111",
+      "id": "property113",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property62",
+      "id": "property64",
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property44",
+      "id": "property46",
       "type": "owl:objectProperty"
+    },
+    {
+      "id": "property56",
+      "type": "owl:datatypeProperty"
     },
     {
       "id": "property54",
-      "type": "owl:datatypeProperty"
-    },
-    {
-      "id": "property53",
       "type": "owl:datatypeProperty"
     }
   ],
   "propertyAttribute": [
     {
-      "id": "property69",
+      "id": "property72",
       "label": {
         "IRI-based": "benefactionText",
         "ja": "寄進テキスト",
         "en": "benefaction text"
       },
       "iri": "https://epigratlas.com/ontology#benefactionText",
-      "domain": "class15",
-      "range": "datatype25"
+      "domain": "class16",
+      "range": "datatype26"
     },
     {
-      "id": "property95",
+      "id": "property97",
       "label": {
         "IRI-based": "deathPlace",
         "ja": "没地",
         "en": "death place"
       },
       "iri": "https://epigratlas.com/ontology#deathPlace",
-      "domain": "class3",
+      "domain": "class4",
       "range": "datatype51"
     },
     {
-      "id": "property26",
+      "id": "property27",
       "label": {
         "ja": "参照する (エンティティ言及)",
         "en": "references (entity reference)"
@@ -9085,51 +9139,51 @@
       "attributes": [
         "external"
       ],
-      "domain": "class8",
-      "range": "class7",
+      "domain": "class9",
+      "range": "class8",
       "subproperty": [
-        "property42",
-        "property20",
-        "property32",
-        "property27",
-        "property34"
+        "property44",
+        "property21",
+        "property33",
+        "property28",
+        "property35"
       ]
     },
     {
-      "id": "property66",
+      "id": "property68",
       "label": {
         "IRI-based": "objectType",
         "ja": "対象物種別",
         "en": "object type"
       },
       "iri": "https://epigratlas.com/ontology#objectType",
-      "domain": "class28",
+      "domain": "class30",
       "range": "datatype22"
     },
     {
-      "id": "property102",
+      "id": "property104",
       "label": {
         "IRI-based": "externalId",
         "ja": "外部ID",
         "en": "external ID"
       },
       "iri": "https://epigratlas.com/ontology#externalId",
-      "domain": "class23",
+      "domain": "class25",
       "range": "datatype58"
     },
     {
-      "id": "property84",
+      "id": "property86",
       "label": {
         "IRI-based": "datingTo",
         "ja": "年代上限",
         "en": "dating to"
       },
       "iri": "https://epigratlas.com/ontology#datingTo",
-      "domain": "class20",
+      "domain": "class22",
       "range": "datatype40"
     },
     {
-      "id": "property106",
+      "id": "property108",
       "label": {
         "IRI-based": "victoryTitle",
         "ja": "勝利称号の対象",
@@ -9139,7 +9193,7 @@
       "comment": {
         "ja": "epigp:victory_title の具体的な対象地域（Germania, Parthia, Dacia 等）。勝利称号は新たな征服のたびに増えうるため個体を分けず、本プロパティで区別する。"
       },
-      "domain": "class26",
+      "domain": "class28",
       "range": "datatype62"
     },
     {
@@ -9147,29 +9201,29 @@
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class16",
-      "range": "class7"
+      "domain": "class17",
+      "range": "class8"
     },
     {
-      "id": "property64",
+      "id": "property66",
       "label": {
         "IRI-based": "praenomen",
         "ja": "プラエノーメン",
         "en": "praenomen"
       },
       "iri": "https://epigratlas.com/ontology#praenomen",
-      "domain": "class3",
+      "domain": "class4",
       "range": "datatype20"
     },
     {
-      "id": "property92",
+      "id": "property94",
       "label": {
         "IRI-based": "benefactionType",
         "ja": "寄進種別",
         "en": "benefaction type"
       },
       "iri": "https://epigratlas.com/ontology#benefactionType",
-      "domain": "class15",
+      "domain": "class16",
       "range": "datatype48"
     },
     {
@@ -9177,18 +9231,18 @@
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class12",
-      "range": "class7"
+      "domain": "class13",
+      "range": "class8"
     },
     {
-      "id": "property100",
+      "id": "property102",
       "label": {
         "IRI-based": "ageAtDeath",
         "ja": "没年齢",
         "en": "age at death"
       },
       "iri": "https://epigratlas.com/ontology#ageAtDeath",
-      "domain": "class3",
+      "domain": "class4",
       "range": "datatype56"
     },
     {
@@ -9196,11 +9250,11 @@
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class24",
+      "domain": "class6",
       "range": "class8"
     },
     {
-      "id": "property59",
+      "id": "property61",
       "label": {
         "IRI-based": "order",
         "ja": "順序",
@@ -9213,7 +9267,7 @@
       "attributes": [
         "functional"
       ],
-      "domain": "class26",
+      "domain": "class28",
       "range": "datatype15"
     },
     {
@@ -9221,11 +9275,11 @@
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class3",
-      "range": "class7"
+      "domain": "class4",
+      "range": "class8"
     },
     {
-      "id": "property55",
+      "id": "property58",
       "label": {
         "IRI-based": "positionNormalized",
         "ja": "役職名(正規化)",
@@ -9235,24 +9289,24 @@
       "comment": {
         "ja": "碑文の注記を除き主格に直した役職名。都市・祭神・回数などの限定を epig:careerAttribute に分けた経歴では、官職の名前だけを記す（flamen perpetuus）。まだ分けていない経歴では、限定を含むことがある（flamen perpetuus Ammaedarensium）。"
       },
-      "domain": "class26",
-      "range": "datatype11"
+      "domain": "class28",
+      "range": "datatype12"
     },
     {
-      "id": "property58",
+      "id": "property60",
       "label": {},
       "iri": "urn:himiko:ontology:physical:sourceId",
       "attributes": [
         "external"
       ],
-      "domain": "thing1",
+      "domain": "thing2",
       "range": "literal14",
       "subproperty": [
-        "property93"
+        "property95"
       ]
     },
     {
-      "id": "property76",
+      "id": "property77",
       "label": {
         "IRI-based": "evidence",
         "ja": "根拠テキスト",
@@ -9262,11 +9316,11 @@
       "comment": {
         "ja": "碑文中の根拠となるテキスト。"
       },
-      "domain": "class32",
-      "range": "datatype32"
+      "domain": "class35",
+      "range": "datatype31"
     },
     {
-      "id": "property86",
+      "id": "property88",
       "label": {
         "IRI-based": "datingFrom",
         "ja": "年代下限",
@@ -9276,11 +9330,11 @@
       "comment": {
         "ja": "碑文年代の始点 (年、負値で紀元前)。"
       },
-      "domain": "class20",
+      "domain": "class22",
       "range": "datatype42"
     },
     {
-      "id": "property103",
+      "id": "property105",
       "label": {
         "IRI-based": "socialStatusSource",
         "ja": "身分判定の来歴",
@@ -9290,11 +9344,11 @@
       "comment": {
         "ja": "身分カテゴリをどの経路で決定したかの識別子。'direct'（旧 social_status からの対応付け）/ 'ambiguous'（文脈依存の既知形）/ 'llm'（文脈判定）/ 'pending_llm'（未判定）のいずれか。機械的規則による分類と文脈解釈による分類を事後に区別するために付与する。"
       },
-      "domain": "class13",
+      "domain": "class14",
       "range": "datatype59"
     },
     {
-      "id": "property48",
+      "id": "property50",
       "label": {
         "IRI-based": "script",
         "ja": "スクリプト",
@@ -9304,11 +9358,11 @@
       "comment": {
         "ja": "prov:Activity / hmkia:InterpretationAct を生成したスクリプトのファイル名。"
       },
-      "domain": "thing1",
+      "domain": "thing2",
       "range": "datatype4"
     },
     {
-      "id": "property105",
+      "id": "property107",
       "label": {
         "IRI-based": "activityType",
         "ja": "アクティビティ種別",
@@ -9318,11 +9372,11 @@
       "comment": {
         "ja": "InterpretationAct の実装レベル種別ラベル。\nInterpretationCreationAct: extract, reextract_relationships など。\nInterpretationUpdateAct: enrich_cost, enrich_career_location, enrich_divinity,\nenrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix など。"
       },
-      "domain": "thing1",
+      "domain": "thing2",
       "range": "datatype61"
     },
     {
-      "id": "property65",
+      "id": "property67",
       "label": {
         "IRI-based": "statusEvidence",
         "ja": "身分の根拠(原文)",
@@ -9332,11 +9386,19 @@
       "comment": {
         "ja": "当該身分の根拠となる碑文原文の逐語引用。軸ごとに分割して記録する。推論による判定の場合、原文部分のみを本プロパティに入れ、解釈は epig:statusReasoning に分離する。"
       },
-      "domain": "class13",
+      "domain": "class14",
       "range": "datatype21"
     },
     {
-      "id": "property104",
+      "id": "property20",
+      "label": {
+        "IRI-based": "Subclass Of"
+      },
+      "domain": "class9",
+      "range": "class19"
+    },
+    {
+      "id": "property106",
       "label": {
         "IRI-based": "statusRank",
         "ja": "位階",
@@ -9346,33 +9408,33 @@
       "comment": {
         "ja": "身分階層内の位階。clarissimus, consularis, praetorius, perfectissimus, egregius 等。身分（epigs:ordo.senator 等）とは別の軸であるため分離して記述する。"
       },
-      "domain": "class13",
+      "domain": "class14",
       "range": "datatype60"
     },
     {
-      "id": "property72",
+      "id": "property74",
       "label": {
         "IRI-based": "deathPlaceSource",
         "ja": "没地の出典",
         "en": "death place source"
       },
       "iri": "https://epigratlas.com/ontology#deathPlaceSource",
-      "domain": "class3",
+      "domain": "class4",
       "range": "datatype28"
     },
     {
-      "id": "property83",
+      "id": "property85",
       "label": {
         "IRI-based": "nomen",
         "ja": "ノーメン",
         "en": "nomen"
       },
       "iri": "https://epigratlas.com/ontology#nomen",
-      "domain": "class3",
+      "domain": "class4",
       "range": "datatype39"
     },
     {
-      "id": "property31",
+      "id": "property32",
       "label": {
         "IRI-based": "positionCanonical",
         "ja": "官職(統制語彙)",
@@ -9382,11 +9444,11 @@
       "comment": {
         "ja": "官職・称号の統制語彙。値は epig:Position の個体（epigp:consul 等）。全659種のうち主要な52種のみを定義しているため、統制語彙に対応しない役職には付与しない。その場合は epig:positionAbstract のみで記述する。"
       },
-      "domain": "class26",
+      "domain": "class28",
       "range": "class1"
     },
     {
-      "id": "property30",
+      "id": "property31",
       "label": {
         "IRI-based": "careerMentionedBefore",
         "ja": "経歴中で直前に言及される",
@@ -9396,14 +9458,14 @@
       "comment": {
         "ja": "同一人物の経歴において、この役職が次の役職の直前に言及されることを示す。hmki:mentionedBefore のサブプロパティ。\n主語・目的語は同じ epig:subject を持つ CareerStatement に限る (OWL では表現できない制約のため運用で担保する)。\nepig:order で隣り合う CareerStatement 間にのみ付与し、推移的ではない。経歴中の任意の前後関係は\nSPARQL のプロパティパス (epig:careerMentionedBefore+) で、テキスト全体での言及順は hmki:mentionedBefore の推移性で導く。\n経歴の間に他の言及が挟まりうるため、テキスト全体で直前に言及されることは含意しない。"
       },
-      "domain": "class26",
-      "range": "class26",
+      "domain": "class28",
+      "range": "class28",
       "superproperty": [
-        "property25"
+        "property26"
       ]
     },
     {
-      "id": "property60",
+      "id": "property63",
       "label": {
         "IRI-based": "relationshipProperty",
         "ja": "関係プロパティ",
@@ -9411,10 +9473,10 @@
       },
       "iri": "https://epigratlas.com/ontology#relationshipProperty",
       "domain": "class2",
-      "range": "datatype16"
+      "range": "datatype17"
     },
     {
-      "id": "property28",
+      "id": "property29",
       "label": {
         "IRI-based": "positionTier",
         "ja": "官職の序列",
@@ -9424,22 +9486,22 @@
       "comment": {
         "ja": "官職の序列軸。epig:positionType とは直交する。多くの官職では epig:Position 個体に対して定義され、epig:positionCanonical を辿れば得られる。集計の便宜のため epig:CareerStatement にも直接付与しうる。序列が文脈で変わる官職（epigp:adlectus）は個体に序列を持たず、epig:CareerStatement にのみ付与する。"
       },
-      "domain": "class29",
-      "range": "class17"
+      "domain": "class31",
+      "range": "class18"
     },
     {
-      "id": "property39",
+      "id": "property40",
       "label": {
         "IRI-based": "findspot",
         "ja": "出土地",
         "en": "findspot"
       },
       "iri": "https://epigratlas.com/ontology#findspot",
-      "domain": "class20",
-      "range": "class9"
+      "domain": "class22",
+      "range": "class10"
     },
     {
-      "id": "property41",
+      "id": "property42",
       "label": {
         "IRI-based": "interpretsInscription",
         "ja": "碑文を解釈する",
@@ -9449,22 +9511,22 @@
       "comment": {
         "ja": "LLM 解釈グラフ (prov:Entity) から対象碑文へのリンク。"
       },
-      "domain": "class18",
-      "range": "class20"
+      "domain": "class19",
+      "range": "class22"
     },
     {
-      "id": "property81",
+      "id": "property84",
       "label": {
         "IRI-based": "interpretationNotes",
         "ja": "解釈注記",
         "en": "interpretation notes"
       },
       "iri": "https://epigratlas.com/ontology#interpretationNotes",
-      "domain": "class20",
-      "range": "datatype37"
+      "domain": "class22",
+      "range": "datatype38"
     },
     {
-      "id": "property50",
+      "id": "property52",
       "label": {
         "IRI-based": "statusCertainty",
         "ja": "身分判定の確信度",
@@ -9474,11 +9536,11 @@
       "comment": {
         "ja": "身分が碑文に明示されているか推論によるかの区別。'explicit'（原文に当該身分が明示）/ 'inferred'（名前・投票部族・filiation 等からの推論）のいずれか。市民権の多くは tribus 名からの推論であり、明示された身分と区別して集計できるようにするために付与する。"
       },
-      "domain": "class13",
+      "domain": "class14",
       "range": "datatype6"
     },
     {
-      "id": "property22",
+      "id": "property23",
       "label": {
         "IRI-based": "socialStatusCategory",
         "ja": "身分カテゴリ",
@@ -9488,33 +9550,33 @@
       "comment": {
         "ja": "身分の第1階層カテゴリ。値は epig:SocialStatus のうち第1階層の6個体（epigs:legal 等）を使用する。言明には必ず付与する。確定できない場合は epigs:unknown 配下の値を用い、本プロパティ自体の省略は行わない。"
       },
-      "domain": "class13",
-      "range": "class19"
+      "domain": "class14",
+      "range": "class21"
     },
     {
-      "id": "property108",
+      "id": "property110",
       "label": {
         "IRI-based": "genderEvidence",
         "ja": "性別の根拠",
         "en": "gender evidence"
       },
       "iri": "https://epigratlas.com/ontology#genderEvidence",
-      "domain": "class3",
+      "domain": "class4",
       "range": "datatype64"
     },
     {
-      "id": "property87",
+      "id": "property89",
       "label": {
         "IRI-based": "birthPlace",
         "ja": "出生地",
         "en": "birth place"
       },
       "iri": "https://epigratlas.com/ontology#birthPlace",
-      "domain": "class3",
+      "domain": "class4",
       "range": "datatype43"
     },
     {
-      "id": "property34",
+      "id": "property35",
       "label": {
         "IRI-based": "target",
         "ja": "関係対象言及",
@@ -9525,24 +9587,24 @@
         "ja": "RelationshipStatement の対象となる言及。奉献では、奉献を受ける人物または神格の言及。hmki:references のサブプロパティ。"
       },
       "domain": "class2",
-      "range": "class30",
+      "range": "class32",
       "superproperty": [
-        "property26"
+        "property27"
       ]
     },
     {
-      "id": "property74",
+      "id": "property76",
       "label": {
         "IRI-based": "ageAtDeathEvidence",
         "ja": "没年齢の根拠",
         "en": "age at death evidence"
       },
       "iri": "https://epigratlas.com/ontology#ageAtDeathEvidence",
-      "domain": "class3",
+      "domain": "class4",
       "range": "datatype30"
     },
     {
-      "id": "property46",
+      "id": "property48",
       "label": {
         "IRI-based": "positionAbstract",
         "ja": "役職(抽象化)",
@@ -9552,11 +9614,11 @@
       "comment": {
         "ja": "抽出時点の役職名（統制されていない自由文字列）。659種に及ぶ。主要な52種については epig:positionCanonical が統制語彙を与えるが、残りは本プロパティにのみ現れる。抽出の生成来歴を保持するため温存する（epig:objectType と epig:objectCategory の関係と同じ）。"
       },
-      "domain": "class26",
+      "domain": "class28",
       "range": "datatype2"
     },
     {
-      "id": "property80",
+      "id": "property82",
       "label": {
         "IRI-based": "isDivinity",
         "ja": "神格化された人物か",
@@ -9566,11 +9628,11 @@
       "comment": {
         "ja": "言及された人物が、碑文中で神格化された者 (divus / diva) として示されるか。\n神々への言及には epig:DeityReference を用いる。epig:DeityReference の導入前のデータでは、\n人物言及として抽出した神々にも true が付いている。"
       },
-      "domain": "class3",
+      "domain": "class4",
       "range": "datatype36"
     },
     {
-      "id": "property35",
+      "id": "property36",
       "label": {
         "IRI-based": "objectSubtype",
         "ja": "寄進対象サブタイプ",
@@ -9580,11 +9642,11 @@
       "comment": {
         "ja": "寄進対象の第2階層カテゴリ。値は skos:broader で第1階層に接続する個体（epigo:structure.portico 等）を使用する。原文から細分が確定できない場合は無理に付与せず省略し、第1階層のみで記述する。"
       },
-      "domain": "class28",
+      "domain": "class30",
       "range": "class5"
     },
     {
-      "id": "property32",
+      "id": "property33",
       "label": {
         "IRI-based": "source",
         "ja": "関係起点言及",
@@ -9595,13 +9657,13 @@
         "ja": "RelationshipStatement の起点となる言及。共同体が奉献者である場合は共同体言及。hmki:references のサブプロパティ。"
       },
       "domain": "class2",
-      "range": "class27",
+      "range": "class29",
       "superproperty": [
-        "property26"
+        "property27"
       ]
     },
     {
-      "id": "property56",
+      "id": "property57",
       "label": {
         "IRI-based": "costNumeric",
         "ja": "費用(数値)",
@@ -9611,22 +9673,22 @@
       "comment": {
         "ja": "enrich (cost) が付与した換算数値。"
       },
-      "domain": "class15",
-      "range": "datatype12"
+      "domain": "class16",
+      "range": "datatype11"
     },
     {
-      "id": "property101",
+      "id": "property103",
       "label": {
         "IRI-based": "socialStatusEvidence",
         "ja": "身分の根拠",
         "en": "social status evidence"
       },
       "iri": "https://epigratlas.com/ontology#socialStatusEvidence",
-      "domain": "class3",
+      "domain": "class4",
       "range": "datatype57"
     },
     {
-      "id": "property45",
+      "id": "property47",
       "label": {
         "IRI-based": "fundingEvidence",
         "ja": "財源根拠原文",
@@ -9636,22 +9698,22 @@
       "comment": {
         "ja": "財源種別の根拠となる碑文原文（ラテン語）。epig:fundingType の抽象カテゴリに対する証拠テキスト。例：'ex sua liberalitate', 'ex usuris', 'testamento'。epig:fundingType を伴う場合にのみ付与する。"
       },
-      "domain": "class15",
+      "domain": "class16",
       "range": "datatype1"
     },
     {
-      "id": "property70",
+      "id": "property73",
       "label": {
         "IRI-based": "costUnit",
         "ja": "費用単位",
         "en": "cost unit"
       },
       "iri": "https://epigratlas.com/ontology#costUnit",
-      "domain": "class15",
-      "range": "datatype26"
+      "domain": "class16",
+      "range": "datatype27"
     },
     {
-      "id": "property78",
+      "id": "property80",
       "label": {
         "IRI-based": "recurrence",
         "ja": "反復性",
@@ -9661,11 +9723,11 @@
       "comment": {
         "ja": "行為の反復性。'annual'（毎年）/ 'perpetual'（永続）のいずれか。quotannis, in perpetuum 等の定型句が碑文に認められる場合にのみ付与し、言及がない場合は一度限りと断定せず本プロパティを省略する。"
       },
-      "domain": "class15",
+      "domain": "class16",
       "range": "datatype34"
     },
     {
-      "id": "property29",
+      "id": "property30",
       "label": {
         "ja": "関連する Statement",
         "en": "related to (statement)"
@@ -9677,21 +9739,21 @@
       "attributes": [
         "external"
       ],
-      "domain": "class8",
-      "range": "class8",
+      "domain": "class9",
+      "range": "class9",
       "subproperty": [
-        "property25"
+        "property26"
       ]
     },
     {
-      "id": "property97",
+      "id": "property99",
       "label": {
         "IRI-based": "communityDescription",
         "ja": "共同体の説明",
         "en": "community description"
       },
       "iri": "https://epigratlas.com/ontology#communityDescription",
-      "domain": "class12",
+      "domain": "class13",
       "range": "datatype53"
     },
     {
@@ -9699,19 +9761,19 @@
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class8",
-      "range": "class18"
+      "domain": "class21",
+      "range": "class26"
     },
     {
       "id": "property18",
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class19",
-      "range": "class25"
+      "domain": "class11",
+      "range": "class26"
     },
     {
-      "id": "property42",
+      "id": "property44",
       "label": {
         "IRI-based": "agent",
         "ja": "恵与主体言及",
@@ -9721,10 +9783,10 @@
       "comment": {
         "ja": "BenefactionStatement の実施主体となる言及。hmki:references のサブプロパティ。"
       },
-      "domain": "class15",
-      "range": "class27",
+      "domain": "class16",
+      "range": "class29",
       "superproperty": [
-        "property26"
+        "property27"
       ]
     },
     {
@@ -9732,26 +9794,26 @@
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class17",
-      "range": "class25"
+      "domain": "class1",
+      "range": "class26"
     },
     {
       "id": "property14",
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class1",
-      "range": "class25"
+      "domain": "class5",
+      "range": "class26"
     },
     {
-      "id": "property67",
+      "id": "property69",
       "label": {
         "IRI-based": "costConversionReasoning",
         "ja": "費用換算の根拠",
         "en": "cost conversion reasoning"
       },
       "iri": "https://epigratlas.com/ontology#costConversionReasoning",
-      "domain": "class15",
+      "domain": "class16",
       "range": "datatype23"
     },
     {
@@ -9759,35 +9821,35 @@
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class10",
-      "range": "class25"
+      "domain": "class23",
+      "range": "class26"
     },
     {
       "id": "property16",
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class21",
-      "range": "class25"
+      "domain": "class18",
+      "range": "class26"
     },
     {
       "id": "property11",
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class6",
-      "range": "class25"
+      "domain": "class22",
+      "range": "class3"
     },
     {
       "id": "property10",
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class20",
-      "range": "class4"
+      "domain": "class14",
+      "range": "class9"
     },
     {
-      "id": "property20",
+      "id": "property21",
       "label": {
         "IRI-based": "recipient",
         "ja": "受益者言及",
@@ -9797,10 +9859,10 @@
       "comment": {
         "ja": "BenefactionStatement の受益者となる言及。hmki:references のサブプロパティ。"
       },
-      "domain": "class15",
-      "range": "class27",
+      "domain": "class16",
+      "range": "class29",
       "superproperty": [
-        "property26"
+        "property27"
       ]
     },
     {
@@ -9808,19 +9870,19 @@
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class5",
-      "range": "class25"
+      "domain": "class24",
+      "range": "class26"
     },
     {
       "id": "property12",
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class22",
-      "range": "class25"
+      "domain": "class7",
+      "range": "class26"
     },
     {
-      "id": "property88",
+      "id": "property90",
       "label": {
         "IRI-based": "pleiadesId",
         "ja": "Pleiades ID",
@@ -9830,11 +9892,11 @@
       "comment": {
         "ja": "出土地に対応する Pleiades 地名典拠の数値 ID (例: 315223)。対応する典拠 URI は https://pleiades.stoa.org/places/<id> で構成される。"
       },
-      "domain": "class9",
+      "domain": "class10",
       "range": "datatype44"
     },
     {
-      "id": "property93",
+      "id": "property95",
       "label": {
         "IRI-based": "edcsId",
         "ja": "EDCS ID",
@@ -9847,25 +9909,39 @@
       "attributes": [
         "functional"
       ],
-      "domain": "class20",
+      "domain": "class22",
       "range": "datatype49",
       "superproperty": [
-        "property58"
+        "property60"
       ]
     },
     {
-      "id": "property110",
+      "id": "property112",
       "label": {
         "IRI-based": "locationEvidence",
         "ja": "役職地の根拠",
         "en": "location evidence"
       },
       "iri": "https://epigratlas.com/ontology#locationEvidence",
-      "domain": "class26",
+      "domain": "class28",
       "range": "datatype66"
     },
     {
-      "id": "property79",
+      "id": "property43",
+      "label": {
+        "IRI-based": "cultOf",
+        "ja": "祭祀の対象",
+        "en": "cult of"
+      },
+      "iri": "https://epigratlas.com/ontology#cultOf",
+      "comment": {
+        "ja": "神官職の EntityInContext が、どの神格・人物の祭祀を担う職であるかを示す。碑文の Augusti のように、誰を指すか特定できないときは付与しない。"
+      },
+      "domain": "thing1",
+      "range": "class20"
+    },
+    {
+      "id": "property81",
       "label": {
         "IRI-based": "epithet",
         "ja": "形容辞",
@@ -9875,22 +9951,22 @@
       "comment": {
         "ja": "当該の言及で神格名に付された形容辞 (主格に戻した形)。例: Augustus, Optimus。複数あれば繰り返す。\nGenius や Numen の持ち主 (Genius coloniae の coloniae など) は形容辞に含めない。"
       },
-      "domain": "class16",
+      "domain": "class17",
       "range": "datatype35"
     },
     {
-      "id": "property109",
+      "id": "property111",
       "label": {
         "IRI-based": "deathPlaceNormalized",
         "ja": "没地(正規化)",
         "en": "death place (normalized)"
       },
       "iri": "https://epigratlas.com/ontology#deathPlaceNormalized",
-      "domain": "class3",
+      "domain": "class4",
       "range": "datatype65"
     },
     {
-      "id": "property23",
+      "id": "property24",
       "label": {
         "IRI-based": "objectCategory",
         "ja": "寄進対象カテゴリ",
@@ -9900,11 +9976,11 @@
       "comment": {
         "ja": "寄進対象の第1階層カテゴリ。値は epig:ObjectCategory のコントロールドボキャブラリのうち第1階層の9個体（epigo:structure 等）を使用する。分類が確定した対象には必ず付与する。カテゴリが確定できない場合は epigo:unknown 配下の値を用い、本プロパティ自体の省略は行わない。"
       },
-      "domain": "class28",
+      "domain": "class30",
       "range": "class5"
     },
     {
-      "id": "property98",
+      "id": "property100",
       "label": {
         "IRI-based": "statusReasoning",
         "ja": "身分判定の理由",
@@ -9914,11 +9990,11 @@
       "comment": {
         "ja": "epig:statusCertainty が 'inferred' の場合の推論内容。原文ではないため epig:statusEvidence とは分けて記述する。"
       },
-      "domain": "class13",
+      "domain": "class14",
       "range": "datatype54"
     },
     {
-      "id": "property25",
+      "id": "property26",
       "label": {
         "ja": "先に言及される",
         "en": "mentioned before"
@@ -9931,39 +10007,39 @@
         "external",
         "transitive"
       ],
-      "domain": "class8",
-      "range": "class8",
+      "domain": "class9",
+      "range": "class9",
       "subproperty": [
-        "property30"
+        "property31"
       ],
       "superproperty": [
-        "property29"
+        "property30"
       ]
     },
     {
-      "id": "property61",
+      "id": "property62",
       "label": {
         "IRI-based": "deathPlaceEvidence",
         "ja": "没地の根拠",
         "en": "death place evidence"
       },
       "iri": "https://epigratlas.com/ontology#deathPlaceEvidence",
-      "domain": "class3",
-      "range": "datatype17"
+      "domain": "class4",
+      "range": "datatype16"
     },
     {
-      "id": "property77",
+      "id": "property79",
       "label": {
         "IRI-based": "positionDescription",
         "ja": "役職の説明",
         "en": "position description"
       },
       "iri": "https://epigratlas.com/ontology#positionDescription",
-      "domain": "class26",
+      "domain": "class28",
       "range": "datatype33"
     },
     {
-      "id": "property40",
+      "id": "property41",
       "label": {
         "IRI-based": "hasSocialStatusStatement",
         "ja": "身分言明を持つ",
@@ -9973,22 +10049,22 @@
       "comment": {
         "ja": "人物の社会的身分の言明。1人物が法的身分・身分階層・職業等の複数の軸に同時に属しうるため多値をとる。各言明は根拠となる原文と確信度を伴う。"
       },
-      "domain": "class3",
-      "range": "class13"
+      "domain": "class4",
+      "range": "class14"
     },
     {
-      "id": "property91",
+      "id": "property93",
       "label": {
         "IRI-based": "objectDescription",
         "ja": "対象物の説明",
         "en": "object description"
       },
       "iri": "https://epigratlas.com/ontology#objectDescription",
-      "domain": "class15",
+      "domain": "class16",
       "range": "datatype47"
     },
     {
-      "id": "property68",
+      "id": "property70",
       "label": {
         "IRI-based": "objectCategorySource",
         "ja": "カテゴリ判定の来歴",
@@ -9998,7 +10074,7 @@
       "comment": {
         "ja": "epig:objectCategory / epig:objectSubtype をどの経路で決定したかの識別子。'surface:<rule_id>'（表層形ルール）/ 'ambiguous'（既知の多重割当形）/ 'direct'（旧 object_type からの対応付け）/ 'llm'（文脈判定）のいずれか。機械的規則による分類と文脈解釈による分類を事後に区別するために付与する。"
       },
-      "domain": "class28",
+      "domain": "class30",
       "range": "datatype24"
     },
     {
@@ -10009,33 +10085,33 @@
         "en": "cost original text"
       },
       "iri": "https://epigratlas.com/ontology#costOriginalText",
-      "domain": "class15",
-      "range": "datatype27"
+      "domain": "class16",
+      "range": "datatype25"
     },
     {
-      "id": "property90",
+      "id": "property92",
       "label": {
         "IRI-based": "communityType",
         "ja": "共同体種別",
         "en": "community type"
       },
       "iri": "https://epigratlas.com/ontology#communityType",
-      "domain": "class12",
+      "domain": "class13",
       "range": "datatype46"
     },
     {
-      "id": "property52",
+      "id": "property55",
       "label": {
         "IRI-based": "cognomen",
         "ja": "コグノーメン",
         "en": "cognomen"
       },
       "iri": "https://epigratlas.com/ontology#cognomen",
-      "domain": "class3",
-      "range": "datatype8"
+      "domain": "class4",
+      "range": "datatype9"
     },
     {
-      "id": "property24",
+      "id": "property25",
       "label": {
         "IRI-based": "hasObjectStatement",
         "ja": "対象物言明を持つ",
@@ -10045,22 +10121,22 @@
       "comment": {
         "ja": "寄進言及が挙げる対象物ごとの言明。対象物が複数ありカテゴリが分かれる場合にのみ用いる。"
       },
-      "domain": "class15",
-      "range": "class24"
+      "domain": "class16",
+      "range": "class27"
     },
     {
-      "id": "property82",
+      "id": "property83",
       "label": {
         "IRI-based": "ethnicity",
         "ja": "民族",
         "en": "ethnicity"
       },
       "iri": "https://epigratlas.com/ontology#ethnicity",
-      "domain": "class3",
-      "range": "datatype38"
+      "domain": "class4",
+      "range": "datatype37"
     },
     {
-      "id": "property112",
+      "id": "property114",
       "label": {
         "IRI-based": "positionCanonicalSource",
         "ja": "官職判定の来歴",
@@ -10070,33 +10146,33 @@
       "comment": {
         "ja": "epig:positionCanonical をどの経路で決定したかの識別子。'direct'（position_abstract からの対応付け）/ 'variant'（表記ゆれの統合）/ 'llm'（文脈判定）/ 'pending_llm'（未判定）のいずれか。機械的規則による分類と文脈解釈による分類を事後に区別するために付与する。"
       },
-      "domain": "class26",
+      "domain": "class28",
       "range": "datatype68"
     },
     {
-      "id": "property36",
+      "id": "property37",
       "label": {
         "IRI-based": "province",
         "ja": "属州",
         "en": "province"
       },
       "iri": "https://epigratlas.com/ontology#province",
-      "domain": "class20",
-      "range": "class11"
+      "domain": "class22",
+      "range": "class12"
     },
     {
-      "id": "property63",
+      "id": "property65",
       "label": {
         "IRI-based": "birthPlaceNormalized",
         "ja": "出生地(正規化)",
         "en": "birth place (normalized)"
       },
       "iri": "https://epigratlas.com/ontology#birthPlaceNormalized",
-      "domain": "class3",
+      "domain": "class4",
       "range": "datatype19"
     },
     {
-      "id": "property38",
+      "id": "property39",
       "label": {
         "IRI-based": "careerAttribute",
         "ja": "経歴の属性",
@@ -10106,33 +10182,33 @@
       "comment": {
         "ja": "経歴に付く限定ごとの言明。限定のない経歴には付かない。限定をまだ分けていない経歴にも付かないため、本プロパティが無いことは限定が無いことを意味しない。"
       },
-      "domain": "class26",
-      "range": "class14"
+      "domain": "class28",
+      "range": "class15"
     },
     {
-      "id": "property49",
+      "id": "property51",
       "label": {
         "IRI-based": "ethnicityEvidence",
         "ja": "民族の根拠",
         "en": "ethnicity evidence"
       },
       "iri": "https://epigratlas.com/ontology#ethnicityEvidence",
-      "domain": "class3",
+      "domain": "class4",
       "range": "datatype5"
     },
     {
-      "id": "property94",
+      "id": "property96",
       "label": {
         "IRI-based": "locationNormalized",
         "ja": "役職地(正規化)",
         "en": "location (normalized)"
       },
       "iri": "https://epigratlas.com/ontology#locationNormalized",
-      "domain": "class26",
+      "domain": "class28",
       "range": "datatype50"
     },
     {
-      "id": "property47",
+      "id": "property49",
       "label": {
         "IRI-based": "location",
         "ja": "役職地",
@@ -10142,22 +10218,22 @@
       "comment": {
         "ja": "enrich (career_location) が付与。役職を務めた場所。自動抽出の値であり、隣の官職に掛かる都市や人物の出身地が混じることがある。官職に掛かることを確かめた都市・属州は epig:careerAttribute で記述し、当面は両方を併せて出力する。"
       },
-      "domain": "class26",
+      "domain": "class28",
       "range": "datatype3"
     },
     {
-      "id": "property57",
+      "id": "property59",
       "label": {
         "IRI-based": "database",
         "ja": "データベース名",
         "en": "database"
       },
       "iri": "https://epigratlas.com/ontology#database",
-      "domain": "class23",
+      "domain": "class25",
       "range": "datatype13"
     },
     {
-      "id": "property27",
+      "id": "property28",
       "label": {
         "IRI-based": "subject",
         "ja": "主体人物言及",
@@ -10167,14 +10243,14 @@
       "comment": {
         "ja": "CareerStatement の主体となる人物言及。hmki:references のサブプロパティ。"
       },
-      "domain": "class26",
-      "range": "class3",
+      "domain": "class28",
+      "range": "class4",
       "superproperty": [
-        "property26"
+        "property27"
       ]
     },
     {
-      "id": "property43",
+      "id": "property45",
       "label": {
         "IRI-based": "positionType",
         "ja": "役職種別",
@@ -10184,22 +10260,22 @@
       "comment": {
         "ja": "官職の行政単位による区分。値は epig:PositionType の11個体（epigp:imperial_administration 等）を使用する。2026-10-17 に xsd:string から本クラスへ range を変更した。抽出時点で実質10種に統制されていたが、スキーマ上は自由文字列であり、どれが統制語彙かオントロジーから判別できなかったため。"
       },
-      "domain": "class26",
-      "range": "class21"
+      "domain": "class28",
+      "range": "class23"
     },
     {
-      "id": "property37",
+      "id": "property38",
       "label": {
         "IRI-based": "externalLink",
         "ja": "外部DBリンク",
         "en": "external link"
       },
       "iri": "https://epigratlas.com/ontology#externalLink",
-      "domain": "class20",
-      "range": "class23"
+      "domain": "class22",
+      "range": "class25"
     },
     {
-      "id": "property96",
+      "id": "property98",
       "label": {
         "IRI-based": "careerAttributeEvidence",
         "ja": "経歴の属性の根拠",
@@ -10209,11 +10285,11 @@
       "comment": {
         "ja": "限定の根拠となる碑文の引用。補いの記号も残す。"
       },
-      "domain": "class14",
+      "domain": "class15",
       "range": "datatype52"
     },
     {
-      "id": "property85",
+      "id": "property87",
       "label": {
         "IRI-based": "socialStatus",
         "ja": "社会的身分",
@@ -10223,33 +10299,33 @@
       "comment": {
         "ja": "抽出時点の社会的身分（統制されていない自由文字列）。91種に発散しており多軸を表現できないため、分類には epig:hasSocialStatusStatement を用いる。本プロパティは抽出の生成来歴を保持するために温存する（epig:objectType と epig:objectCategory の関係と同じ）。"
       },
-      "domain": "class3",
+      "domain": "class4",
       "range": "datatype41"
     },
     {
-      "id": "property107",
+      "id": "property109",
       "label": {
         "IRI-based": "positionText",
         "ja": "役職名(原文)",
         "en": "position text"
       },
       "iri": "https://epigratlas.com/ontology#positionText",
-      "domain": "class26",
+      "domain": "class28",
       "range": "datatype63"
     },
     {
-      "id": "property75",
+      "id": "property78",
       "label": {
         "IRI-based": "gender",
         "ja": "性別",
         "en": "gender"
       },
       "iri": "https://epigratlas.com/ontology#gender",
-      "domain": "class3",
-      "range": "datatype31"
+      "domain": "class4",
+      "range": "datatype32"
     },
     {
-      "id": "property33",
+      "id": "property34",
       "label": {
         "IRI-based": "fundingType",
         "ja": "財源種別",
@@ -10259,51 +10335,51 @@
       "comment": {
         "ja": "財源の抽象カテゴリ。複数値可（例：private かつ bequest）。値は epig:FundingType のコントロールドボキャブラリ（epigf:private 等）を使用。碑文に財源が明示されない場合は本プロパティを付与しない。"
       },
-      "domain": "class15",
-      "range": "class22"
+      "domain": "class16",
+      "range": "class24"
     },
     {
       "id": "property9",
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class13",
-      "range": "class8"
+      "domain": "class2",
+      "range": "class9"
     },
     {
       "id": "property6",
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class14",
-      "range": "class8"
+      "domain": "class16",
+      "range": "class9"
     },
     {
       "id": "property5",
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class15",
-      "range": "class8"
+      "domain": "class27",
+      "range": "class9"
     },
     {
       "id": "property8",
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class2",
-      "range": "class8"
+      "domain": "class28",
+      "range": "class9"
     },
     {
       "id": "property7",
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class26",
-      "range": "class8"
+      "domain": "class15",
+      "range": "class9"
     },
     {
-      "id": "property51",
+      "id": "property53",
       "label": {
         "IRI-based": "inscriptionType",
         "ja": "碑文種別",
@@ -10313,11 +10389,11 @@
       "comment": {
         "ja": "EDCS の分類 (status) の値 (例: 'tituli sepulcrales', 'tituli sacri', 'miliaria')。複数値をとりうる。\n碑文の種類のほか、人物や文字の特徴 (例: 'viri', 'litterae erasae') も含む。\n一部の碑文にしか記録がないので、値がないことは、その種類でないことを意味しない。"
       },
-      "domain": "class20",
+      "domain": "class22",
       "range": "datatype7"
     },
     {
-      "id": "property99",
+      "id": "property101",
       "label": {
         "IRI-based": "notes",
         "ja": "注記",
@@ -10327,11 +10403,11 @@
       "comment": {
         "ja": "寄進・共同体・関係などに付随する自由記述の注記。"
       },
-      "domain": "thing1",
+      "domain": "thing2",
       "range": "datatype55"
     },
     {
-      "id": "property73",
+      "id": "property75",
       "label": {
         "IRI-based": "careerAttributeNormalized",
         "ja": "経歴の属性(正規化)",
@@ -10341,11 +10417,11 @@
       "comment": {
         "ja": "限定が指すものの標準的な名前（Ammaedara）。回数は算用数字。municipii sui のように語句だけでは決まらない場合は付与しない。文字列であり、共同体や神格の実体との同定ではない。"
       },
-      "domain": "class14",
+      "domain": "class15",
       "range": "datatype29"
     },
     {
-      "id": "property21",
+      "id": "property22",
       "label": {
         "IRI-based": "socialStatusSubtype",
         "ja": "身分サブタイプ",
@@ -10355,11 +10431,11 @@
       "comment": {
         "ja": "身分の第2階層カテゴリ。値は skos:broader で第1階層に接続する個体（epigs:legal.freedman 等）を使用する。原文から細分が確定できない場合は無理に付与せず省略し、第1階層のみで記述する。"
       },
-      "domain": "class13",
-      "range": "class19"
+      "domain": "class14",
+      "range": "class21"
     },
     {
-      "id": "property89",
+      "id": "property91",
       "label": {
         "IRI-based": "relationshipType",
         "ja": "関係種別",
@@ -10370,7 +10446,7 @@
       "range": "datatype45"
     },
     {
-      "id": "property111",
+      "id": "property113",
       "label": {
         "IRI-based": "careerAttributeText",
         "ja": "経歴の属性(語句)",
@@ -10380,22 +10456,22 @@
       "comment": {
         "ja": "限定の語句。碑文の語形のまま略記を展開し、主格には直さない（Ammaedarensium）。"
       },
-      "domain": "class14",
+      "domain": "class15",
       "range": "datatype67"
     },
     {
-      "id": "property62",
+      "id": "property64",
       "label": {
         "IRI-based": "birthPlaceEvidence",
         "ja": "出生地の根拠",
         "en": "birth place evidence"
       },
       "iri": "https://epigratlas.com/ontology#birthPlaceEvidence",
-      "domain": "class3",
+      "domain": "class4",
       "range": "datatype18"
     },
     {
-      "id": "property44",
+      "id": "property46",
       "label": {
         "IRI-based": "careerAttributeType",
         "ja": "経歴の属性の種別",
@@ -10405,22 +10481,22 @@
       "comment": {
         "ja": "限定の種別。値は epig:CareerAttributeType の8個体（epigp:attribute_community 等）を使用する。"
       },
-      "domain": "class14",
-      "range": "class6"
+      "domain": "class15",
+      "range": "class7"
     },
     {
-      "id": "property54",
+      "id": "property56",
       "label": {
         "IRI-based": "objectText",
         "ja": "対象物(原文)",
         "en": "object text"
       },
       "iri": "https://epigratlas.com/ontology#objectText",
-      "domain": "class28",
+      "domain": "class30",
       "range": "datatype10"
     },
     {
-      "id": "property53",
+      "id": "property54",
       "label": {
         "IRI-based": "publication",
         "ja": "刊行情報",
@@ -10430,8 +10506,8 @@
       "comment": {
         "ja": "CIL 等の刊行参照 (例: CIL 08 23112)。"
       },
-      "domain": "class20",
-      "range": "datatype9"
+      "domain": "class22",
+      "range": "datatype8"
     }
   ]
 }

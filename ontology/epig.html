@@ -120,6 +120,7 @@ footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border
   <li class="sub"><a href="#epig-PersonReference"><code>epig:PersonReference</code></a></li>
   <li class="sub"><a href="#epig-Place"><code>epig:Place</code></a></li>
   <li class="sub"><a href="#epig-Position"><code>epig:Position</code></a></li>
+  <li class="sub"><a href="#epig-PositionReference"><code>epig:PositionReference</code></a></li>
   <li class="sub"><a href="#epig-PositionTier"><code>epig:PositionTier</code></a></li>
   <li class="sub"><a href="#epig-PositionType"><code>epig:PositionType</code></a></li>
   <li class="sub"><a href="#epig-Province"><code>epig:Province</code></a></li>
@@ -134,6 +135,7 @@ footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border
   <li class="sub"><a href="#epig-careerAttribute"><code>epig:careerAttribute</code></a></li>
   <li class="sub"><a href="#epig-careerAttributeType"><code>epig:careerAttributeType</code></a></li>
   <li class="sub"><a href="#epig-careerMentionedBefore"><code>epig:careerMentionedBefore</code></a></li>
+  <li class="sub"><a href="#epig-cultOf"><code>epig:cultOf</code></a></li>
   <li class="sub"><a href="#epig-externalLink"><code>epig:externalLink</code></a></li>
   <li class="sub"><a href="#epig-findspot"><code>epig:findspot</code></a></li>
   <li class="sub"><a href="#epig-fundingType"><code>epig:fundingType</code></a></li>
@@ -283,7 +285,7 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、資料テ�
     <section id="summary">
       <h2>Summary</h2>
       <div class="summary-row">
-        <div class="summary-card" style="background:var(--accent)"><h3>Classes</h3><div><span class="n">21</span> <span class="k">owl:Class</span></div></div><div class="summary-card" style="background:#6366f1"><h3>Object Properties</h3><div><span class="n">22</span> <span class="k">owl:ObjectProperty</span></div></div><div class="summary-card" style="background:#10b981"><h3>Datatype Properties</h3><div><span class="n">67</span> <span class="k">owl:DatatypeProperty</span></div></div><div class="summary-card" style="background:var(--hmki-color)"><h3>Related hmki</h3><div><span class="n">5</span> <span class="k">imported entities</span></div></div>
+        <div class="summary-card" style="background:var(--accent)"><h3>Classes</h3><div><span class="n">22</span> <span class="k">owl:Class</span></div></div><div class="summary-card" style="background:#6366f1"><h3>Object Properties</h3><div><span class="n">23</span> <span class="k">owl:ObjectProperty</span></div></div><div class="summary-card" style="background:#10b981"><h3>Datatype Properties</h3><div><span class="n">67</span> <span class="k">owl:DatatypeProperty</span></div></div><div class="summary-card" style="background:var(--hmki-color)"><h3>Related hmki</h3><div><span class="n">5</span> <span class="k">imported entities</span></div></div>
       </div>
     </section>
 
@@ -483,6 +485,21 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、資料テ�
   <dt>Super-class</dt><dd><a href="http://www.w3.org/2004/02/skos/core#Concept" rel="external" target="_blank">skos:Concept</a></dd>
 </dl>
 </article>
+<article class="entity class" id="epig-PositionReference" style="border-left-color:var(--accent)">
+<header>
+  <span class="kind-badge" style="background:var(--accent)">Class</span>
+  <h4><code>epig:PositionReference</code></h4>
+  <p class="label">Position Reference</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#PositionReference</code></p>
+</header>
+<p class="comment">碑文中における官職への一回的な言及。hmki:EntityReference のサブクラス。
+誰がその職に就いたか、何回目の就任かは epig:CareerStatement が表し、そこから hmki:references で参照する。
+官職そのものは hmki:referencesEntity で、特定の都市・属州におけるその職は hmki:referencesEntityInContext で示す。
+後者は、都市・属州を特定できたときだけ付与する。</p>
+<dl class="meta">
+  <dt>Super-class</dt><dd><a href="#hmki-EntityReference">hmki:EntityReference</a></dd>
+</dl>
+</article>
 <article class="entity class" id="epig-PositionTier" style="border-left-color:var(--accent)">
 <header>
   <span class="kind-badge" style="background:var(--accent)">Class</span>
@@ -628,6 +645,19 @@ SPARQL のプロパティパス (epig:careerMentionedBefore+) で、テキスト
   <dt>Domain</dt><dd><a href="#epig-CareerStatement">epig:CareerStatement</a></dd>
   <dt>Range</dt><dd><a href="#epig-CareerStatement">epig:CareerStatement</a></dd>
   <dt>Super-property</dt><dd><a href="#hmki-mentionedBefore">hmki:mentionedBefore</a></dd>
+</dl>
+</article>
+<article class="entity objectproperty" id="epig-cultOf" style="border-left-color:#6366f1">
+<header>
+  <span class="kind-badge" style="background:#6366f1">Object Property</span>
+  <h4><code>epig:cultOf</code></h4>
+  <p class="label">cult of</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#cultOf</code></p>
+</header>
+<p class="comment">神官職の EntityInContext が、どの神格・人物の祭祀を担う職であるかを示す。碑文の Augusti のように、誰を指すか特定できないときは付与しない。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="urn:himiko:ontology:extrinsic:EntityInContext" rel="external" target="_blank">hmke:EntityInContext</a></dd>
+  <dt>Range</dt><dd><a href="urn:himiko:ontology:extrinsic:Entity" rel="external" target="_blank">hmke:Entity</a></dd>
 </dl>
 </article>
 <article class="entity objectproperty" id="epig-externalLink" style="border-left-color:#6366f1">

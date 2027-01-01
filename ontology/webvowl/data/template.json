@@ -43,7 +43,7 @@
       "type": "owl:Class"
     },
     {
-      "id": "class2",
+      "id": "class1",
       "type": "owl:Class"
     },
     {
@@ -51,19 +51,19 @@
       "type": "owl:Class"
     },
     {
-      "id": "class10",
+      "id": "class9",
       "type": "externalclass"
     },
     {
-      "id": "class9",
+      "id": "class10",
       "type": "owl:Class"
     },
     {
-      "id": "class5",
+      "id": "class6",
       "type": "owl:Class"
     },
     {
-      "id": "class1",
+      "id": "class2",
       "type": "owl:Class"
     },
     {
@@ -91,11 +91,11 @@
       "type": "owl:Class"
     },
     {
-      "id": "class26",
+      "id": "class25",
       "type": "externalclass"
     },
     {
-      "id": "class25",
+      "id": "class26",
       "type": "owl:Class"
     },
     {
@@ -103,7 +103,7 @@
       "type": "owl:Class"
     },
     {
-      "id": "class6",
+      "id": "class4",
       "type": "owl:Class"
     },
     {
@@ -111,7 +111,7 @@
       "type": "externalclass"
     },
     {
-      "id": "class4",
+      "id": "class5",
       "type": "owl:Class"
     },
     {
@@ -372,7 +372,7 @@
       "instances": 0
     },
     {
-      "id": "class2",
+      "id": "class1",
       "label": {
         "IRI-based": "hmke_Event",
         "ja": "歴史的出来事 (時間基準点)",
@@ -403,7 +403,7 @@
       "instances": 0
     },
     {
-      "id": "class10",
+      "id": "class9",
       "label": {
         "IRI-based": "Activity"
       },
@@ -417,7 +417,7 @@
       "instances": 0
     },
     {
-      "id": "class9",
+      "id": "class10",
       "label": {
         "IRI-based": "hmki_Statement",
         "ja": "イベント言及",
@@ -434,7 +434,7 @@
       "instances": 0
     },
     {
-      "id": "class5",
+      "id": "class6",
       "label": {
         "IRI-based": "hmkp_Character",
         "ja": "文字",
@@ -448,7 +448,7 @@
       "instances": 0
     },
     {
-      "id": "class1",
+      "id": "class2",
       "label": {
         "IRI-based": "hmki_EntityReference",
         "ja": "エンティティ言及",
@@ -470,7 +470,7 @@
       },
       "iri": "http://purl.org/atag/himiko/ontology#hmke_EntityInContext",
       "comment": {
-        "ja": "特定の歴史的コンテキストに位置付けられた実体。単なる人物や場所ではなく、\n「ある特定の歴史的文脈における人物」「ある特定の状況下にある場所」を表現する。\n普遍的実体 (hmke:Entity) とは独立したリソースとして扱われ、一つの Entity に対して\n複数の EntityInContext を併存させることで、時期による属性の変化や複数の解釈を表現できる。\n時間的範囲は出来事基準 (eventSince / eventUntil) と絶対年代 (hasTimeSpan) の双方で記述でき、\n併用する場合は出来事基準を一次的な定位、絶対年代をそこから導かれた解釈として扱う。\n社会的地位・官職・所属集団・活動地域などの属性を保持しうる。",
+        "ja": "特定の歴史的コンテキストに位置付けられた実体。単なる人物や場所ではなく、\n「ある特定の歴史的文脈における人物」「ある特定の状況下にある場所」「特定の都市における官職」などを表現する。\n普遍的実体 (hmke:Entity) とは独立したリソースとして扱われ、一つの Entity に対して\n複数の EntityInContext を併存させることで、時期による属性の変化や複数の解釈を表現できる。\n時間的範囲は出来事基準 (eventSince / eventUntil) と絶対年代 (hasTimeSpan) の双方で記述でき、\n併用する場合は出来事基準を一次的な定位、絶対年代をそこから導かれた解釈として扱う。\n場所や集団によって限定され、時間的範囲を特定できないものでは、時間的範囲を記述しなくてよい。\n社会的地位・官職・所属集団・活動地域などの属性を保持しうる。",
         "en": "An entity placed within a specific historical context. Rather than a bare person or place, this expresses \"a person in a particular historical context\" or \"a place under a particular set of circumstances\". Treated as a resource independent of the universal entity (hmke:Entity); a single Entity may have multiple EntityInContext instances."
       },
       "instances": 0
@@ -517,8 +517,8 @@
         "class14"
       ],
       "superClasses": [
-        "class26",
-        "class10"
+        "class25",
+        "class9"
       ],
       "instances": 0
     },
@@ -834,7 +834,7 @@
       ]
     },
     {
-      "id": "class26",
+      "id": "class25",
       "label": {
         "IRI-based": "InterpretationAct"
       },
@@ -848,7 +848,7 @@
       "instances": 0
     },
     {
-      "id": "class25",
+      "id": "class26",
       "label": {
         "IRI-based": "hmkp_Text",
         "ja": "テキスト",
@@ -882,7 +882,7 @@
       "instances": 0
     },
     {
-      "id": "class6",
+      "id": "class4",
       "label": {
         "IRI-based": "hmke_Role",
         "ja": "地位・役職",
@@ -969,7 +969,7 @@
       ]
     },
     {
-      "id": "class4",
+      "id": "class5",
       "label": {
         "IRI-based": "hmke_Entity",
         "ja": "普遍的実体",
@@ -1006,8 +1006,8 @@
         "external"
       ],
       "subClasses": [
-        "class9",
-        "class25",
+        "class10",
+        "class26",
         "class3"
       ],
       "instances": 0
@@ -1054,7 +1054,7 @@
         "external"
       ],
       "subClasses": [
-        "class25"
+        "class26"
       ],
       "instances": 0
     },
@@ -1113,8 +1113,8 @@
       },
       "instances": 0,
       "union": [
-        "class1",
-        "class9"
+        "class2",
+        "class10"
       ]
     },
     {
@@ -1124,7 +1124,7 @@
       },
       "instances": 0,
       "union": [
-        "class2",
+        "class1",
         "class15"
       ]
     },
@@ -1135,7 +1135,7 @@
       },
       "instances": 0,
       "union": [
-        "class6",
+        "class4",
         "class15"
       ]
     },
@@ -1147,13 +1147,17 @@
       "instances": 0,
       "union": [
         "class22",
-        "class25"
+        "class26"
       ]
     }
   ],
   "datatype": [
     {
       "id": "literal2",
+      "type": "rdfs:Literal"
+    },
+    {
+      "id": "literal9",
       "type": "rdfs:Literal"
     },
     {
@@ -1197,16 +1201,12 @@
       "type": "rdfs:Datatype"
     },
     {
+      "id": "datatype10",
+      "type": "rdfs:Datatype"
+    },
+    {
       "id": "datatype6",
       "type": "rdfs:Datatype"
-    },
-    {
-      "id": "datatype9",
-      "type": "rdfs:Datatype"
-    },
-    {
-      "id": "literal10",
-      "type": "rdfs:Literal"
     },
     {
       "id": "datatype13",
@@ -1236,6 +1236,13 @@
   "datatypeAttribute": [
     {
       "id": "literal2",
+      "label": {
+        "IRI-based": "Literal"
+      },
+      "iri": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    {
+      "id": "literal9",
       "label": {
         "IRI-based": "Literal"
       },
@@ -1312,25 +1319,18 @@
       "iri": "http://www.w3.org/2001/XMLSchema#boolean"
     },
     {
+      "id": "datatype10",
+      "label": {
+        "IRI-based": "string"
+      },
+      "iri": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    {
       "id": "datatype6",
       "label": {
         "IRI-based": "string"
       },
       "iri": "http://www.w3.org/2001/XMLSchema#string"
-    },
-    {
-      "id": "datatype9",
-      "label": {
-        "IRI-based": "string"
-      },
-      "iri": "http://www.w3.org/2001/XMLSchema#string"
-    },
-    {
-      "id": "literal10",
-      "label": {
-        "IRI-based": "Literal"
-      },
-      "iri": "http://www.w3.org/2000/01/rdf-schema#Literal"
     },
     {
       "id": "datatype13",
@@ -1363,16 +1363,16 @@
     {
       "id": "datatype17",
       "label": {
-        "IRI-based": "anyURI"
+        "IRI-based": "string"
       },
-      "iri": "http://www.w3.org/2001/XMLSchema#anyURI"
+      "iri": "http://www.w3.org/2001/XMLSchema#string"
     },
     {
       "id": "datatype16",
       "label": {
-        "IRI-based": "string"
+        "IRI-based": "anyURI"
       },
-      "iri": "http://www.w3.org/2001/XMLSchema#string"
+      "iri": "http://www.w3.org/2001/XMLSchema#anyURI"
     }
   ],
   "property": [
@@ -1433,7 +1433,7 @@
       "type": "owl:objectProperty"
     },
     {
-      "id": "property65",
+      "id": "property66",
       "type": "owl:datatypeProperty"
     },
     {
@@ -1453,7 +1453,7 @@
       "type": "owl:objectProperty"
     },
     {
-      "id": "property57",
+      "id": "property58",
       "type": "owl:datatypeProperty"
     },
     {
@@ -1465,7 +1465,7 @@
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property58",
+      "id": "property59",
       "type": "owl:datatypeProperty"
     },
     {
@@ -1473,7 +1473,7 @@
       "type": "owl:objectProperty"
     },
     {
-      "id": "property20",
+      "id": "property19",
       "type": "owl:objectProperty"
     },
     {
@@ -1485,7 +1485,7 @@
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property32",
+      "id": "property33",
       "type": "owl:objectProperty"
     },
     {
@@ -1493,7 +1493,7 @@
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property59",
+      "id": "property57",
       "type": "owl:datatypeProperty"
     },
     {
@@ -1545,7 +1545,7 @@
       "type": "owl:datatypeProperty"
     },
     {
-      "id": "property66",
+      "id": "property65",
       "type": "owl:datatypeProperty"
     },
     {
@@ -1573,11 +1573,11 @@
       "type": "owl:objectProperty"
     },
     {
-      "id": "property19",
+      "id": "property20",
       "type": "owl:objectProperty"
     },
     {
-      "id": "property33",
+      "id": "property32",
       "type": "owl:objectProperty"
     },
     {
@@ -1706,8 +1706,8 @@
         "ja": "EntityReference が指し示す、史料外部の普遍的実体 (hmke:Entity)。従来のエンティティ・リンキングに対応する。",
         "en": "The external universal entity (hmke:Entity) that the EntityReference points to. Corresponds to conventional entity linking."
       },
-      "domain": "class1",
-      "range": "class4"
+      "domain": "class2",
+      "range": "class5"
     },
     {
       "id": "property14",
@@ -1722,10 +1722,10 @@
         "en": "The Event that marks the temporal endpoint at which the context of this EntityInContext ceases. Where the nature of the link to the referenced Event must be distinguished, use the sub-properties hmke:endsWithEvent (simultaneous with the start of the Event) or hmke:endsAtEvent (at the end of the Event)."
       },
       "domain": "class15",
-      "range": "class2",
+      "range": "class1",
       "subproperty": [
         "property44",
-        "property32"
+        "property33"
       ]
     },
     {
@@ -1820,7 +1820,7 @@
         "ja": "Statement の種別を示す。HIMIKO は概念モデルであり、具体的な種別語彙\n(例: 恵与 Benefaction、経歴 CareerEvent、奉献 Dedication、婚姻 Marriage 等) は\n個々のプロジェクトが対象史料に応じて独自に定義することを想定する。\n値には種別を示す URI (プロジェクト独自クラス、SKOS Concept、CIDOC CRM の crm:E55_Type など) を取る。\n1 つの Statement に複数の種別を多重付与することを妨げない。",
         "en": "Indicates the type of a Statement. HIMIKO is a conceptual model; concrete type vocabularies (e.g. Benefaction, CareerEvent, Dedication, Marriage, and so on) are provided by individual projects according to their target domain."
       },
-      "domain": "class9",
+      "domain": "class10",
       "range": "thing4"
     },
     {
@@ -1837,7 +1837,7 @@
         "IRI-based": "Subclass Of"
       },
       "domain": "class13",
-      "range": "class10"
+      "range": "class9"
     },
     {
       "id": "property4",
@@ -1868,14 +1868,14 @@
         "en": "The Event that marks the temporal starting point at which the context of this EntityInContext takes effect. Where the nature of the link to the referenced Event must be distinguished, use the sub-properties hmke:startsWithEvent (simultaneous with the Event) or hmke:startsAfterEvent (after the Event)."
       },
       "domain": "class15",
-      "range": "class2",
+      "range": "class1",
       "subproperty": [
-        "property20",
+        "property19",
         "property30"
       ]
     },
     {
-      "id": "property65",
+      "id": "property66",
       "label": {
         "IRI-based": "hmkp_char",
         "ja": "文字値",
@@ -1889,8 +1889,8 @@
       "attributes": [
         "functional"
       ],
-      "domain": "class5",
-      "range": "datatype16"
+      "domain": "class6",
+      "range": "datatype17"
     },
     {
       "id": "property44",
@@ -1905,7 +1905,7 @@
         "en": "States that the end of this EntityInContext coincides with the end of the referenced Event. Resolving to absolute dates takes the hmke:dateUntil of the referenced Event. For a punctual Event (dateSince = dateUntil) the result is identical to hmke:endsWithEvent, but this property is preferred where it matches the intended sense. Corresponds to time:intervalFinishes in OWL-Time."
       },
       "domain": "class15",
-      "range": "class2",
+      "range": "class1",
       "superproperty": [
         "property14",
         "property46"
@@ -1924,7 +1924,7 @@
         "en": "A social status, magistracy, or community role held by the EntityInContext. Reference a Role resource when the office is to be normalised against a controlled vocabulary or linked to an external authority. To record only the designation as given in the source or reference work, attach hmke:roleLabel directly to the EntityInContext; creating a Role resource is not required."
       },
       "domain": "class15",
-      "range": "class6"
+      "range": "class4"
     },
     {
       "id": "property68",
@@ -1953,14 +1953,14 @@
         "ja": "この Statement が時系列的に他の Statement に先立つことを示す。",
         "en": "Indicates that this Statement chronologically precedes another Statement."
       },
-      "domain": "class9",
-      "range": "class9",
+      "domain": "class10",
+      "range": "class10",
       "superproperty": [
         "property25"
       ]
     },
     {
-      "id": "property57",
+      "id": "property58",
       "label": {
         "IRI-based": "hmkia_confidence",
         "ja": "確信度",
@@ -1972,7 +1972,7 @@
         "en": "Confidence of the interpretation (a real number between 0.0 and 1.0, or a qualitative value 'high' / 'medium' / 'low')."
       },
       "domain": "class13",
-      "range": "literal8"
+      "range": "literal9"
     },
     {
       "id": "property24",
@@ -2004,11 +2004,11 @@
       "attributes": [
         "functional"
       ],
-      "domain": "class5",
+      "domain": "class6",
       "range": "datatype1"
     },
     {
-      "id": "property58",
+      "id": "property59",
       "label": {
         "IRI-based": "hmkp_origPlace",
         "ja": "出土地",
@@ -2020,7 +2020,7 @@
         "en": "The find-spot or place of origin of the source. Composite modern/ancient place names are allowed. May also be attached to Text."
       },
       "domain": "class35",
-      "range": "datatype9"
+      "range": "datatype10"
     },
     {
       "id": "property26",
@@ -2038,7 +2038,7 @@
       ]
     },
     {
-      "id": "property20",
+      "id": "property19",
       "label": {
         "IRI-based": "hmke_startsAfterEvent",
         "ja": "出来事の後に始まる",
@@ -2050,7 +2050,7 @@
         "en": "States that the beginning of this EntityInContext falls after the end of the referenced Event. Resolving to absolute dates takes the hmke:dateUntil of the referenced Event. This gives only a lower bound on the beginning, not an upper one. Corresponds to time:intervalAfter in OWL-Time."
       },
       "domain": "class15",
-      "range": "class2",
+      "range": "class1",
       "superproperty": [
         "property22",
         "property31"
@@ -2068,7 +2068,7 @@
         "ja": "EntityReference が指し示す、歴史的コンテキストを伴った実体 (hmke:EntityInContext)。\nこれにより、単なる普遍的実体への対応付けではなく、時間的・社会的・地理的文脈を伴った言及として記述される。",
         "en": "The historically contextualised entity (hmke:EntityInContext) that the EntityReference points to. Rather than a plain link to a universal entity, this expresses the mention together with its temporal, social, and geographical context."
       },
-      "domain": "class1",
+      "domain": "class2",
       "range": "class15"
     },
     {
@@ -2087,7 +2087,7 @@
       "range": "datatype20"
     },
     {
-      "id": "property32",
+      "id": "property33",
       "label": {
         "IRI-based": "hmke_endsWithEvent",
         "ja": "出来事の開始と同時に終わる",
@@ -2099,7 +2099,7 @@
         "en": "States that the end of this EntityInContext coincides with the beginning of the referenced Event. Used where the state ends because a subsequent state begins. Resolving to absolute dates takes the hmke:dateSince of the referenced Event, but that value is an exclusive upper bound: writing it out as the inclusive hmke:dateUntil requires subtracting one unit of granularity (e.g. a referenced dateSince of 0202-01-01 yields a dateUntil of 0201-12-31). This adjustment applies to this property alone. Corresponds to time:intervalMeets in OWL-Time, asserting adjacency with no gap."
       },
       "domain": "class15",
-      "range": "class2",
+      "range": "class1",
       "superproperty": [
         "property14",
         "property34"
@@ -2131,7 +2131,7 @@
       "range": "literal18"
     },
     {
-      "id": "property59",
+      "id": "property57",
       "label": {
         "IRI-based": "hmke_dateSince",
         "ja": "開始年代",
@@ -2143,7 +2143,7 @@
         "en": "Start of the TimeSpan. Written as xsd:gYear (year), xsd:gYearMonth (year and month), or xsd:date (full date), whichever matches the available precision."
       },
       "domain": "class11",
-      "range": "literal10"
+      "range": "literal8"
     },
     {
       "id": "property21",
@@ -2172,8 +2172,8 @@
         "ja": "Statement を構成する EntityReference への参照。1 つの Statement は複数の EntityReference を参照しうる。",
         "en": "Reference to an EntityReference that constitutes this Statement. A single Statement may reference multiple EntityReferences."
       },
-      "domain": "class9",
-      "range": "class1"
+      "domain": "class10",
+      "range": "class2"
     },
     {
       "id": "property61",
@@ -2187,7 +2187,7 @@
         "ja": "Entity の種別 (person / place / organization / object など)。",
         "en": "The type of the Entity (person / place / organization / object, etc.)."
       },
-      "domain": "class4",
+      "domain": "class5",
       "range": "datatype12"
     },
     {
@@ -2227,8 +2227,8 @@
         "ja": "この Statement が他の Statement を原因として発生したことを示す。",
         "en": "Indicates that this Statement was caused by another Statement."
       },
-      "domain": "class9",
-      "range": "class9",
+      "domain": "class10",
+      "range": "class10",
       "superproperty": [
         "property25"
       ]
@@ -2263,8 +2263,8 @@
         "ja": "Statement 同士の再帰的接続。時系列関係・因果関係などのより具体的な関係を表す\nサブプロパティ (precedes, causedBy 等) を将来的に追加することができる。",
         "en": "A recursive connection between Statements. Sub-properties for finer-grained relations (temporal ordering, causal relations, etc., e.g. precedes, causedBy) can be added in the future."
       },
-      "domain": "class9",
-      "range": "class9",
+      "domain": "class10",
+      "range": "class10",
       "subproperty": [
         "property27",
         "property40",
@@ -2283,8 +2283,8 @@
         "ja": "Event 同士の前後関係。この Event が他の Event よりも時系列的に先行することを示す。\n絶対年代が不明でも相対的な時間関係を記述できる。",
         "en": "Chronological ordering between Events. Indicates that this Event chronologically precedes another Event. Enables relative temporal reasoning even when the absolute dates are unknown."
       },
-      "domain": "class2",
-      "range": "class2"
+      "domain": "class1",
+      "range": "class1"
     },
     {
       "id": "property18",
@@ -2350,7 +2350,7 @@
       "range": "datatype4"
     },
     {
-      "id": "property66",
+      "id": "property65",
       "label": {
         "IRI-based": "hmke_authorityURI",
         "ja": "典拠 URI",
@@ -2361,8 +2361,8 @@
         "ja": "Entity が対応付けられる外部典拠データの URI (Wikidata Q番号、VIAF ID、GeoNames ID、Pleiades ID など)。\n複数の典拠に対応付けられる場合は複数値を持ちうる。",
         "en": "URI of the external authority record to which the Entity is linked (Wikidata Q number, VIAF ID, GeoNames ID, Pleiades ID, etc.). Multiple values are permitted when the entity is linked to several authorities."
       },
-      "domain": "class4",
-      "range": "datatype17"
+      "domain": "class5",
+      "range": "datatype16"
     },
     {
       "id": "property39",
@@ -2394,8 +2394,8 @@
       "attributes": [
         "transitive"
       ],
-      "domain": "class9",
-      "range": "class9",
+      "domain": "class10",
+      "range": "class10",
       "superproperty": [
         "property25"
       ]
@@ -2412,7 +2412,7 @@
       "domain": "thing3",
       "range": "thing3",
       "subproperty": [
-        "property32"
+        "property33"
       ]
     },
     {
@@ -2427,7 +2427,7 @@
         "ja": "EntityReference の正規化された表記 (略語展開後、標準綴りに戻したもの)。",
         "en": "The normalised form of the EntityReference (with abbreviations expanded and returned to standard spelling)."
       },
-      "domain": "class1",
+      "domain": "class2",
       "range": "datatype13"
     },
     {
@@ -2458,10 +2458,10 @@
         "en": "The Entity (community, political grouping, family, etc.) that the EntityInContext belongs to."
       },
       "domain": "class15",
-      "range": "class4"
+      "range": "class5"
     },
     {
-      "id": "property19",
+      "id": "property20",
       "label": {
         "IRI-based": "hmkp_hasAnnotation",
         "ja": "アノテーションを持つ",
@@ -2472,11 +2472,11 @@
         "ja": "テキストに属するアノテーション (oa:Annotation) への参照 (検索の便宜のため)。\nアノテーションの対象は oa:hasTarget で oa:SpecificResource を指し、その oa:hasSource にテキストの版を、\noa:hasSelector に oa:TextPositionSelector (oa:start, oa:end) と oa:TextQuoteSelector (oa:exact) を置く。\n範囲が何を指すか (エンティティ言及、イベント言及など) は oa:hasBody で示す。\n用途は oa:motivatedBy で示す: 校訂・テキスト構造は oa:describing、言及への紐付けは oa:identifying。\nアノテーション・対象・指定には空白ノードではなく、アノテーションの URI から決まる URI を与える\n(<annotation>/target, <annotation>/position, <annotation>/quote)。\nアノテーションの範囲がどの版の上の位置かは、アノテーションの対象 (oa:hasSource) が示す。",
         "en": "Reference to an annotation (oa:Annotation) belonging to this text (for convenience of retrieval). The annotation's target (oa:hasTarget) is an oa:SpecificResource whose oa:hasSource is the text version and whose oa:hasSelector are an oa:TextPositionSelector (oa:start, oa:end) and an oa:TextQuoteSelector (oa:exact). What the range stands for (an entity mention, an event mention, etc.) is given by oa:hasBody. Its purpose is given by oa:motivatedBy: oa:describing for editorial and text-structure annotations, oa:identifying for annotations linking the range to an event or entity mention. The annotation, its target and selectors receive URIs derived from the annotation URI rather than blank nodes (<annotation>/target, <annotation>/position, <annotation>/quote). Which version the annotation's positions refer to is given by the annotation's target (oa:hasSource)."
       },
-      "domain": "class25",
+      "domain": "class26",
       "range": "class23"
     },
     {
-      "id": "property33",
+      "id": "property32",
       "label": {
         "IRI-based": "hmkia_staleAssessmentStatus",
         "ja": "失効した評価状態",
@@ -2518,7 +2518,7 @@
         "en": "The Text that a Source (physical medium) bears. A subproperty of CIDOC CRM P56 bears feature, restricted to bearing a text; a shortcut for CRMtex's path through the writing field (TX4 Writing Field, TXP2 includes)."
       },
       "domain": "class22",
-      "range": "class25",
+      "range": "class26",
       "superproperty": [
         "property39"
       ]
@@ -2535,7 +2535,7 @@
         "ja": "EntityReference の史料上での表記 (綴り字そのまま)。異形・略記なども含めて記録する。",
         "en": "The form of the EntityReference as it appears in the source (verbatim spelling). Records variant forms and abbreviated forms as-is."
       },
-      "domain": "class1",
+      "domain": "class2",
       "range": "datatype6"
     },
     {
@@ -2554,7 +2554,7 @@
         "functional"
       ],
       "domain": "class3",
-      "range": "class25",
+      "range": "class26",
       "superproperty": [
         "property26"
       ]
@@ -2580,7 +2580,7 @@
         "en": "States that the beginning of this EntityInContext coincides with the beginning of the referenced Event. Resolving to absolute dates takes the hmke:dateSince of the referenced Event. Corresponds to time:intervalStarts in OWL-Time."
       },
       "domain": "class15",
-      "range": "class2",
+      "range": "class1",
       "superproperty": [
         "property22",
         "property49"
@@ -2617,7 +2617,7 @@
         "functional"
       ],
       "domain": "class15",
-      "range": "class4"
+      "range": "class5"
     },
     {
       "id": "property31",
@@ -2631,7 +2631,7 @@
       "domain": "thing3",
       "range": "thing3",
       "subproperty": [
-        "property20"
+        "property19"
       ]
     },
     {
@@ -2648,14 +2648,14 @@
         "IRI-based": "Subclass Of"
       },
       "domain": "class13",
-      "range": "class26"
+      "range": "class25"
     },
     {
       "id": "property8",
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class25",
+      "domain": "class26",
       "range": "class19"
     },
     {
@@ -2663,7 +2663,7 @@
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class9",
+      "domain": "class10",
       "range": "class19"
     },
     {
@@ -2686,7 +2686,7 @@
       "label": {
         "IRI-based": "Subclass Of"
       },
-      "domain": "class25",
+      "domain": "class26",
       "range": "class16"
     },
     {
@@ -2701,7 +2701,7 @@
         "ja": "史料中の当該言及が担う役割 (例: 恵与の主体、受益者、証人など)。\nFPO における fpo:hasRole と対応する。",
         "en": "The role played by this in-source mention (e.g. benefactor, beneficiary, witness). Corresponds to fpo:hasRole in the FPO ontology."
       },
-      "domain": "class1",
+      "domain": "class2",
       "range": "thing5"
     },
     {
@@ -2724,7 +2724,7 @@
         "ja": "EntityReference が指すエンティティの種別 (person / place / organization / object / time など)。",
         "en": "The type of entity that the EntityReference points to (person / place / organization / object / time, etc.)."
       },
-      "domain": "class1",
+      "domain": "class2",
       "range": "datatype14"
     }
   ]

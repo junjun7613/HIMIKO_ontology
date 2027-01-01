@@ -73,6 +73,20 @@ epig:DeityReference a owl:Class ;
 これは記述の対象範囲であり、それらが神格でないと主張するものではない。"""@ja ;
     rdfs:subClassOf hmki:EntityReference .
 
+epig:PositionReference a owl:Class ;
+    rdfs:label "Position Reference"@en , "官職言及"@ja ;
+    rdfs:comment """碑文中における官職への一回的な言及。hmki:EntityReference のサブクラス。
+誰がその職に就いたか、何回目の就任かは epig:CareerStatement が表し、そこから hmki:references で参照する。
+官職そのものは hmki:referencesEntity で、特定の都市・属州におけるその職は hmki:referencesEntityInContext で示す。
+後者は、都市・属州を特定できたときだけ付与する。"""@ja ;
+    rdfs:subClassOf hmki:EntityReference .
+
+epig:cultOf a owl:ObjectProperty ;
+    rdfs:label "cult of"@en , "祭祀の対象"@ja ;
+    rdfs:comment "神官職の EntityInContext が、どの神格・人物の祭祀を担う職であるかを示す。碑文の Augusti のように、誰を指すか特定できないときは付与しない。"@ja ;
+    rdfs:domain hmke:EntityInContext ;
+    rdfs:range hmke:Entity .
+
 #    ReferenceRole — コントロールドボキャブラリ
 
 epig:ReferenceRole a owl:Class ;

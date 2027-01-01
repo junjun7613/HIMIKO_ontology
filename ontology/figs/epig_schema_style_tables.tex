@@ -13,7 +13,7 @@
 
 
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth} >{\raggedright\arraybackslash}p{0.38\linewidth} >{\raggedright\arraybackslash}p{0.30\linewidth}@{}}
-\caption{epig オントロジー のクラス（21 件）}\\
+\caption{epig オントロジー のクラス（22 件）}\\
 \toprule
 \textbf{クラス URI} & \textbf{ラベル} & \textbf{上位クラス} \\
 \midrule
@@ -42,6 +42,7 @@
 \texttt{epig:\allowbreak{}Person\allowbreak{}Reference} & 人物言及 & \texttt{hmki:\allowbreak{}Entity\allowbreak{}Reference} \\
 \texttt{epig:\allowbreak{}Place} & 地名 & --- \\
 \texttt{epig:\allowbreak{}Position} & 官職 & \texttt{skos:\allowbreak{}Concept} \\
+\texttt{epig:\allowbreak{}Position\allowbreak{}Reference} & 官職言及 & \texttt{hmki:\allowbreak{}Entity\allowbreak{}Reference} \\
 \texttt{epig:\allowbreak{}Position\allowbreak{}Tier} & 官職の序列 & \texttt{skos:\allowbreak{}Concept} \\
 \texttt{epig:\allowbreak{}Position\allowbreak{}Type} & 役職種別 & \texttt{skos:\allowbreak{}Concept} \\
 \texttt{epig:\allowbreak{}Province} & 属州 & --- \\
@@ -52,7 +53,7 @@
 \end{longtable}
 
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth} >{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.20\linewidth} >{\raggedright\arraybackslash}p{0.20\linewidth}@{}}
-\caption{epig オントロジー のプロパティ（89 件）}\\
+\caption{epig オントロジー のプロパティ（90 件）}\\
 \toprule
 \textbf{プロパティ URI} & \textbf{ラベル} & \textbf{定義域} & \textbf{値域} \\
 \midrule
@@ -89,6 +90,7 @@
 \texttt{epig:\allowbreak{}cost\allowbreak{}Numeric} & 費用(数値) & \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}integer} \\
 \texttt{epig:\allowbreak{}cost\allowbreak{}Original\allowbreak{}Text} & 費用の原文 & \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}cost\allowbreak{}Unit} & 費用単位 & \texttt{epig:\allowbreak{}Benefaction\allowbreak{}Statement} & \texttt{xsd:\allowbreak{}string} \\
+\texttt{epig:\allowbreak{}cult\allowbreak{}Of} & 祭祀の対象 & \texttt{hmke:\allowbreak{}Entity\allowbreak{}In\allowbreak{}Context} & \texttt{hmke:\allowbreak{}Entity} \\
 \texttt{epig:\allowbreak{}database} & データベース名 & \texttt{epig:\allowbreak{}External\allowbreak{}Database\allowbreak{}Link} & \texttt{xsd:\allowbreak{}string} \\
 \texttt{epig:\allowbreak{}dating\allowbreak{}From} & 年代下限 & \texttt{epig:\allowbreak{}Inscription} & \texttt{xsd:\allowbreak{}integer} \\
 \texttt{epig:\allowbreak{}dating\allowbreak{}To} & 年代上限 & \texttt{epig:\allowbreak{}Inscription} & \texttt{xsd:\allowbreak{}integer} \\

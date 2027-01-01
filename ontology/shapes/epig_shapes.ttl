@@ -2,6 +2,7 @@
 @prefix epig:   <https://epigratlas.com/ontology#> .
 @prefix hmkp:   <urn:himiko:ontology:physical:> .
 @prefix hmki:   <urn:himiko:ontology:intrinsic:> .
+@prefix hmke:   <urn:himiko:ontology:extrinsic:> .
 @prefix hmkia:  <urn:himiko:ontology:interpretation:> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
@@ -91,6 +92,23 @@ epigsh:DeityReference a sh:NodeShape ;
     sh:property [ sh:path [ sh:alternativePath ( epig:isDivinity epig:divinityType epig:gender epig:ethnicity
             epig:socialStatus epig:hasSocialStatusStatement epig:praenomen epig:nomen epig:cognomen epig:ageAtDeath ) ] ;
         sh:maxCount 0 ; sh:message "神格言及に人物の属性は付けない" ] .
+
+# 官職への言及。就いた人物は経歴の言明が表す (epig_ontology.ttl の PositionReference)
+epigsh:PositionReference a sh:NodeShape ;
+    sh:targetClass epig:PositionReference ;
+    sh:property [ sh:path hmki:referencesEntity ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "官職言及が指す官職はちょうど一つ" ] ;
+    sh:property [ sh:path hmki:normalizedForm ; sh:maxCount 1 ;
+        sh:message "官職言及の normalizedForm は高々一つ" ] ;
+    sh:property [ sh:path [ sh:inversePath hmki:references ] ; sh:minCount 1 ; sh:class epig:CareerStatement ;
+        sh:message "官職言及は、経歴の言明から参照される" ] .
+
+epigsh:PositionInContext a sh:NodeShape ;
+    sh:targetSubjectsOf epig:cultOf ;
+    sh:property [ sh:path hmke:contextualAspectOf ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "祭祀の対象を持つ文脈付き実体は、ちょうど一つの官職の側面である" ] ;
+    sh:property [ sh:path hmke:hasLocation ; sh:minCount 1 ;
+        sh:message "官職の文脈付き実体は、特定できた場所を持つ" ] .
 
 epigsh:ReferenceTarget a sh:NodeShape ;
     sh:targetObjectsOf hmki:references ;

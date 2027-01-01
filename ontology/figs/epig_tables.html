@@ -127,7 +127,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
     <th>合計</th>
   </tr></thead>
   <tbody>
-<tr><td class="name"><code>epig</code> — 碑文経歴オントロジー</td><td>21</td><td>22</td><td>67</td><td><strong>110</strong></td></tr>
+<tr><td class="name"><code>epig</code> — 碑文経歴オントロジー</td><td>22</td><td>23</td><td>67</td><td><strong>112</strong></td></tr>
   </tbody>
 </table>
 
@@ -141,7 +141,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 </p>
 
 <h2>epig: 碑文経歴オントロジー <code style="background:rgba(255,255,255,0.2); color:#fff; padding:1px 6px; border-radius:2px; font-size:11px">epig:</code></h2>
-<h3>クラス (Classes) — 21 件</h3>
+<h3>クラス (Classes) — 22 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:20%">QName</th><th style="width:14%">ラベル</th><th style="width:20%">上位クラス</th><th>定義</th></tr></thead>
   <tbody>
@@ -169,6 +169,10 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 理由を dwc:georeferenceRemarks に書く。これが付いていないことは、座標が正確であることを意味しない。
 座標の分からない出土地には、いずれも付けない。</td></tr>
 <tr><td class="qname"><code>epig:Position</code></td><td>官職</td><td class="dr">skos:Concept</td><td class="def">官職・称号のコントロールドボキャブラリ。epigp: 名前空間（https://epigratlas.com/ontology/position/）下のURIとして定義。epig:ObjectCategory / epig:SocialStatus と異なり全件の統制は行わない。position は役職名そのものでありローマの官職は本来多様であるため、全659種のうち主要な52種（89.7%）のみを定義する。統制対象外は epig:positionAbstract に文字列として残る。階層は原則としてフラットで、skos:broader は pontifex_maximus → pontifex のように意味上の包含が明らかな場合にのみ用いる。</td></tr>
+<tr><td class="qname"><code>epig:PositionReference</code></td><td>官職言及</td><td class="dr">hmki:EntityReference</td><td class="def">碑文中における官職への一回的な言及。hmki:EntityReference のサブクラス。
+誰がその職に就いたか、何回目の就任かは epig:CareerStatement が表し、そこから hmki:references で参照する。
+官職そのものは hmki:referencesEntity で、特定の都市・属州におけるその職は hmki:referencesEntityInContext で示す。
+後者は、都市・属州を特定できたときだけ付与する。</td></tr>
 <tr><td class="qname"><code>epig:PositionTier</code></td><td>官職の序列</td><td class="dr">skos:Concept</td><td class="def">官職の序列軸（7種）。epig:positionType（行政単位）とは直交する。同じ consul でも属州総督として記録されれば positionType は provincial-administration になるが、tier は常に senatorial である。</td></tr>
 <tr><td class="qname"><code>epig:PositionType</code></td><td>役職種別</td><td class="dr">skos:Concept</td><td class="def">官職を行政単位で区分するコントロールドボキャブラリ（11種・固定）。抽出時点から10種が使われており、2026-10-17 に title を追加した。称号（imperator, pater patriae 等）が役職に混在していた 5,693 件を分離するため。</td></tr>
 <tr><td class="qname"><code>epig:Province</code></td><td>属州</td><td class="dr"><span class="none">—</span></td><td class="def">ローマ属州。</td></tr>
@@ -178,7 +182,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 <tr><td class="qname"><code>epig:SocialStatusStatement</code></td><td>身分言明</td><td class="dr">hmki:Statement</td><td class="def">碑文中で言及される人物の社会的身分の言明。hmki:Statement のサブクラス。1人物が法的身分・身分階層・職業等の複数の軸に同時に属しうるため、人物ごとに複数の言明を持つ。各言明は根拠となる原文（epig:statusEvidence）と、それが明示か推論かの区別（epig:statusCertainty）を伴う。</td></tr>
   </tbody>
 </table>
-<h3>オブジェクトプロパティ (Object Properties) — 22 件</h3>
+<h3>オブジェクトプロパティ (Object Properties) — 23 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:18%">QName</th><th style="width:12%">ラベル</th><th style="width:12%">ドメイン</th><th style="width:12%">レンジ</th><th style="width:12%">上位プロパティ</th><th style="width:5%">属性</th><th>定義</th></tr></thead>
   <tbody>
@@ -190,6 +194,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 epig:order で隣り合う CareerStatement 間にのみ付与し、推移的ではない。経歴中の任意の前後関係は
 SPARQL のプロパティパス (epig:careerMentionedBefore+) で、テキスト全体での言及順は hmki:mentionedBefore の推移性で導く。
 経歴の間に他の言及が挟まりうるため、テキスト全体で直前に言及されることは含意しない。</td></tr>
+<tr><td class="qname"><code>epig:cultOf</code></td><td>祭祀の対象</td><td class="dr">hmke:EntityInContext</td><td class="dr">hmke:Entity</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">神官職の EntityInContext が、どの神格・人物の祭祀を担う職であるかを示す。碑文の Augusti のように、誰を指すか特定できないときは付与しない。</td></tr>
 <tr><td class="qname"><code>epig:externalLink</code></td><td>外部DBリンク</td><td class="dr">epig:Inscription</td><td class="dr">epig:ExternalDatabaseLink</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:findspot</code></td><td>出土地</td><td class="dr">epig:Inscription</td><td class="dr">epig:Place</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:fundingType</code></td><td>財源種別</td><td class="dr">epig:BenefactionStatement</td><td class="dr">epig:FundingType</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">財源の抽象カテゴリ。複数値可（例：private かつ bequest）。値は epig:FundingType のコントロールドボキャブラリ（epigf:private 等）を使用。碑文に財源が明示されない場合は本プロパティを付与しない。</td></tr>
