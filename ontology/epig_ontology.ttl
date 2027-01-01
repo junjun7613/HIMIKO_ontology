@@ -109,6 +109,11 @@ epig:BenefactionObjectStatement a owl:Class ;
     rdfs:comment "寄進言及が複数の対象物を挙げる場合の、対象物1件ごとの言明。hmki:Statement のサブクラス。1つの寄進が複数のカテゴリにまたがる対象物を含む場合（arcus と gymnasium 等）、カテゴリとサブタイプを epig:BenefactionStatement に直接付与すると対応関係が失われるため、対象物ごとにノードを分けて記述する。対象物が1件のみの寄進では本ノードを作らず epig:BenefactionStatement に直接付与する。旧 epig:BenefactionObject（非推奨）とは別クラスであり、Statement 層に属する。"@ja ;
     rdfs:subClassOf hmki:Statement .
 
+epig:CareerAttributeStatement a owl:Class ;
+    rdfs:label "Career Attribute Statement"@en , "経歴属性言明"@ja ;
+    rdfs:comment "経歴に付く限定（どこの・誰の・何回目の、など）1件ごとの言明。hmki:Statement のサブクラス。1つの官職に都市と祭神のように複数の限定が付きうるため、限定ごとにノードを分けて記述する。官職の名前の一部になっている語（flamen perpetuus の perpetuus、legatus Augusti pro praetore の Augusti 等）は限定とせず、epig:positionNormalized に残す。経歴の版に属し、本ノードだけの版は作らない。"@ja ;
+    rdfs:subClassOf hmki:Statement .
+
 epig:SocialStatusStatement a owl:Class ;
     rdfs:label "Social Status Statement"@en , "身分言明"@ja ;
     rdfs:comment "碑文中で言及される人物の社会的身分の言明。hmki:Statement のサブクラス。1人物が法的身分・身分階層・職業等の複数の軸に同時に属しうるため、人物ごとに複数の言明を持つ。各言明は根拠となる原文（epig:statusEvidence）と、それが明示か推論かの区別（epig:statusCertainty）を伴う。"@ja ;
@@ -559,6 +564,11 @@ epig:PositionTier a owl:Class ;
     rdfs:comment "官職の序列軸（7種）。epig:positionType（行政単位）とは直交する。同じ consul でも属州総督として記録されれば positionType は provincial-administration になるが、tier は常に senatorial である。"@ja ;
     rdfs:subClassOf skos:Concept .
 
+epig:CareerAttributeType a owl:Class ;
+    rdfs:label "Career Attribute Type"@en , "経歴属性種別"@ja ;
+    rdfs:comment "経歴に付く限定の種別を表すコントロールドボキャブラリ（8種）。epigp: 名前空間（https://epigratlas.com/ontology/position/）下のURIとして定義。"@ja ;
+    rdfs:subClassOf skos:Concept .
+
 #################################################################
 #    PositionType — 第1階層（11種・固定）
 #    行政単位による区分。既存データで10種が使われており、
@@ -661,6 +671,51 @@ epigp:tier_occupation a epig:PositionTier ;
     rdfs:label "occupation"@en , "職業"@ja ;
     skos:notation "occupation" ;
     skos:definition "生業・技能に基づく職。"@ja .
+
+#################################################################
+#    CareerAttributeType — 経歴に付く限定の種別（8種）
+#    2027-01-01 に追加した。
+#################################################################
+
+epigp:attribute_community a epig:CareerAttributeType ;
+    rdfs:label "community"@en , "共同体"@ja ;
+    skos:notation "community" ;
+    skos:definition "官職の属する都市・共同体。Ammaedarensium, coloniae Iuliae Karthaginis 等。碑文で官職に直接掛かるものに限る。"@ja .
+
+epigp:attribute_region a epig:CareerAttributeType ;
+    rdfs:label "region"@en , "属州・地域"@ja ;
+    skos:notation "region" ;
+    skos:definition "官職の及ぶ属州・地域。provinciae Africae, conventus Carthaginensis 等。"@ja .
+
+epigp:attribute_unit a epig:CareerAttributeType ;
+    rdfs:label "military unit"@en , "部隊"@ja ;
+    skos:notation "unit" ;
+    skos:definition "官職の属する部隊。legionis III Augustae, cohortis I urbanae 等。"@ja .
+
+epigp:attribute_cult a epig:CareerAttributeType ;
+    rdfs:label "cult"@en , "祭祀"@ja ;
+    skos:notation "cult" ;
+    skos:definition "祭司職が仕える対象。神、皇帝、神格化された皇帝を区別しない。Saturni, Augusti, divi Augusti 等。"@ja .
+
+epigp:attribute_iteration a epig:CareerAttributeType ;
+    rdfs:label "iteration"@en , "回数"@ja ;
+    skos:notation "iteration" ;
+    skos:definition "就任の回数。III, iterum, bis 等。epig:careerAttributeNormalized には算用数字を記す。"@ja .
+
+epigp:attribute_status a epig:CareerAttributeType ;
+    rdfs:label "status of tenure"@en , "就任の状態"@ja ;
+    skos:notation "status" ;
+    skos:definition "就任の状態。designatus（就任予定）等。epig:positionNormalized には現れないので、就任済みの者だけを数えるときは本種別を見て除く。"@ja .
+
+epigp:attribute_duty a epig:CareerAttributeType ;
+    rdfs:label "duty"@en , "管轄・職掌"@ja ;
+    skos:notation "duty" ;
+    skos:definition "官職の担当の対象。viae Latinae 等。ab epistulis のように職掌が官職名そのものである場合は限定としない。"@ja .
+
+epigp:attribute_other a epig:CareerAttributeType ;
+    rdfs:label "other"@en , "その他の限定"@ja ;
+    skos:notation "other" ;
+    skos:definition "上記のいずれにも当たらず、意味や掛かり方が定まらない限定。legalis, solus 等。"@ja .
 
 #################################################################
 #    Position — 官職・称号（52種）
@@ -1289,6 +1344,18 @@ epig:hasObjectStatement a owl:ObjectProperty ;
     rdfs:domain epig:BenefactionStatement ;
     rdfs:range  epig:BenefactionObjectStatement .
 
+epig:careerAttribute a owl:ObjectProperty ;
+    rdfs:label "career attribute"@en , "経歴の属性"@ja ;
+    rdfs:comment "経歴に付く限定ごとの言明。限定のない経歴には付かない。限定をまだ分けていない経歴にも付かないため、本プロパティが無いことは限定が無いことを意味しない。"@ja ;
+    rdfs:domain epig:CareerStatement ;
+    rdfs:range  epig:CareerAttributeStatement .
+
+epig:careerAttributeType a owl:ObjectProperty ;
+    rdfs:label "career attribute type"@en , "経歴の属性の種別"@ja ;
+    rdfs:comment "限定の種別。値は epig:CareerAttributeType の8個体（epigp:attribute_community 等）を使用する。"@ja ;
+    rdfs:domain epig:CareerAttributeStatement ;
+    rdfs:range  epig:CareerAttributeType .
+
 epig:hasSocialStatusStatement a owl:ObjectProperty ;
     rdfs:label "has social status statement"@en , "身分言明を持つ"@ja ;
     rdfs:comment "人物の社会的身分の言明。1人物が法的身分・身分階層・職業等の複数の軸に同時に属しうるため多値をとる。各言明は根拠となる原文と確信度を伴う。"@ja ;
@@ -1541,6 +1608,7 @@ epig:positionText a owl:DatatypeProperty ;
 
 epig:positionNormalized a owl:DatatypeProperty ;
     rdfs:label "position (normalized)"@en , "役職名(正規化)"@ja ;
+    rdfs:comment "碑文の注記を除き主格に直した役職名。都市・祭神・回数などの限定を epig:careerAttribute に分けた経歴では、官職の名前だけを記す（flamen perpetuus）。まだ分けていない経歴では、限定を含むことがある（flamen perpetuus Ammaedarensium）。"@ja ;
     rdfs:domain epig:CareerStatement ; rdfs:range xsd:string .
 
 epig:positionAbstract a owl:DatatypeProperty ;
@@ -1587,7 +1655,7 @@ epig:order a owl:DatatypeProperty , owl:FunctionalProperty ;
 
 epig:location a owl:DatatypeProperty ;
     rdfs:label "location"@en , "役職地"@ja ;
-    rdfs:comment "enrich (career_location) が付与。役職を務めた場所。"@ja ;
+    rdfs:comment "enrich (career_location) が付与。役職を務めた場所。自動抽出の値であり、隣の官職に掛かる都市や人物の出身地が混じることがある。官職に掛かることを確かめた都市・属州は epig:careerAttribute で記述し、当面は両方を併せて出力する。"@ja ;
     rdfs:domain epig:CareerStatement ; rdfs:range xsd:string .
 
 epig:locationNormalized a owl:DatatypeProperty ;
@@ -1597,6 +1665,25 @@ epig:locationNormalized a owl:DatatypeProperty ;
 epig:locationEvidence a owl:DatatypeProperty ;
     rdfs:label "location evidence"@en , "役職地の根拠"@ja ;
     rdfs:domain epig:CareerStatement ; rdfs:range xsd:string .
+
+#################################################################
+#    Datatype Properties  —  CareerAttributeStatement
+#################################################################
+
+epig:careerAttributeText a owl:DatatypeProperty ;
+    rdfs:label "career attribute text"@en , "経歴の属性(語句)"@ja ;
+    rdfs:comment "限定の語句。碑文の語形のまま略記を展開し、主格には直さない（Ammaedarensium）。"@ja ;
+    rdfs:domain epig:CareerAttributeStatement ; rdfs:range xsd:string .
+
+epig:careerAttributeNormalized a owl:DatatypeProperty ;
+    rdfs:label "career attribute (normalized)"@en , "経歴の属性(正規化)"@ja ;
+    rdfs:comment "限定が指すものの標準的な名前（Ammaedara）。回数は算用数字。municipii sui のように語句だけでは決まらない場合は付与しない。文字列であり、共同体や神格の実体との同定ではない。"@ja ;
+    rdfs:domain epig:CareerAttributeStatement ; rdfs:range xsd:string .
+
+epig:careerAttributeEvidence a owl:DatatypeProperty ;
+    rdfs:label "career attribute evidence"@en , "経歴の属性の根拠"@ja ;
+    rdfs:comment "限定の根拠となる碑文の引用。補いの記号も残す。"@ja ;
+    rdfs:domain epig:CareerAttributeStatement ; rdfs:range xsd:string .
 
 #################################################################
 #    Datatype Properties  —  BenefactionStatement

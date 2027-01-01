@@ -117,6 +117,18 @@ epigsh:CareerStatement a sh:NodeShape ;
     sh:property [ sh:path epig:positionTier ; sh:maxCount 1 ; sh:class epig:PositionTier ;
         sh:message "positionTier は定義済みの PositionTier で高々一つ" ] .
 
+epigsh:CareerAttributeStatement a sh:NodeShape ;
+    sh:targetClass epig:CareerAttributeStatement ;
+    sh:targetObjectsOf epig:careerAttribute ;
+    sh:property [ sh:path epig:careerAttributeType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class epig:CareerAttributeType ;
+        sh:message "careerAttributeType は定義済みの CareerAttributeType ちょうど一つ" ] ;
+    sh:property [ sh:path epig:careerAttributeText ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:message "careerAttributeText は文字列ちょうど一つ" ] ;
+    sh:property [ sh:path epig:careerAttributeNormalized ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:message "careerAttributeNormalized は文字列で高々一つ" ] ;
+    sh:property [ sh:path [ sh:inversePath epig:careerAttribute ] ; sh:minCount 1 ; sh:maxCount 1 ; sh:class epig:CareerStatement ;
+        sh:message "経歴の属性は、ちょうど一つの経歴から指される" ] .
+
 # epig:careerMentionedBefore の注記にある、OWL では表現できない制約。
 epigsh:CareerMentionedBefore a sh:NodeShape ;
     sh:targetSubjectsOf epig:careerMentionedBefore ;

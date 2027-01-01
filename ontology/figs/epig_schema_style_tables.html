@@ -37,12 +37,14 @@ footer { margin-top:32px; color:var(--muted); font-size:10.5px; }
 <code>owl:deprecated</code> のエントリは除外している。
 </p>
 
-<p class="caption">表　epig オントロジー のクラス（19 件）</p>
+<p class="caption">表　epig オントロジー のクラス（21 件）</p>
 <table class="sform"><thead><tr>
 <th style="width:30%">クラス URI</th><th style="width:38%">ラベル</th><th>上位クラス</th>
 </tr></thead><tbody>
 <tr><td class="uri"><code>epig:BenefactionObjectStatement</code></td><td class="label">寄進対象物言明</td><td class="val"><code>hmki:Statement</code></td></tr>
 <tr><td class="uri"><code>epig:BenefactionStatement</code></td><td class="label">寄進言及</td><td class="val"><code>hmki:Statement</code></td></tr>
+<tr><td class="uri"><code>epig:CareerAttributeStatement</code></td><td class="label">経歴属性言明</td><td class="val"><code>hmki:Statement</code></td></tr>
+<tr><td class="uri"><code>epig:CareerAttributeType</code></td><td class="label">経歴属性種別</td><td class="val"><code>skos:Concept</code></td></tr>
 <tr><td class="uri"><code>epig:CareerStatement</code></td><td class="label">経歴言及</td><td class="val"><code>hmki:Statement</code></td></tr>
 <tr><td class="uri"><code>epig:CommunityReference</code></td><td class="label">共同体言及</td><td class="val"><code>hmki:EntityReference</code></td></tr>
 <tr><td class="uri"><code>epig:DeityReference</code></td><td class="label">神格言及</td><td class="val"><code>hmki:EntityReference</code></td></tr>
@@ -62,7 +64,7 @@ footer { margin-top:32px; color:var(--muted); font-size:10.5px; }
 <tr><td class="uri"><code>epig:SocialStatusStatement</code></td><td class="label">身分言明</td><td class="val"><code>hmki:Statement</code></td></tr>
 </tbody></table>
 
-<p class="caption">表　epig オントロジー のプロパティ（84 件）</p>
+<p class="caption">表　epig オントロジー のプロパティ（89 件）</p>
 <table class="sform"><thead><tr>
 <th style="width:22%">プロパティ URI</th><th style="width:34%">ラベル</th>
 <th style="width:22%">定義域</th><th style="width:22%">値域</th>
@@ -76,6 +78,11 @@ footer { margin-top:32px; color:var(--muted); font-size:10.5px; }
 <tr><td class="uri"><code>epig:birthPlace</code></td><td class="label">出生地</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:birthPlaceEvidence</code></td><td class="label">出生地の根拠</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:birthPlaceNormalized</code></td><td class="label">出生地(正規化)</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:careerAttribute</code></td><td class="label">経歴の属性</td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>epig:CareerAttributeStatement</code></td></tr>
+<tr><td class="uri"><code>epig:careerAttributeEvidence</code></td><td class="label">経歴の属性の根拠</td><td class="val"><code>epig:CareerAttributeStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:careerAttributeNormalized</code></td><td class="label">経歴の属性(正規化)</td><td class="val"><code>epig:CareerAttributeStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:careerAttributeText</code></td><td class="label">経歴の属性(語句)</td><td class="val"><code>epig:CareerAttributeStatement</code></td><td class="val"><code>xsd:string</code></td></tr>
+<tr><td class="uri"><code>epig:careerAttributeType</code></td><td class="label">経歴の属性の種別</td><td class="val"><code>epig:CareerAttributeStatement</code></td><td class="val"><code>epig:CareerAttributeType</code></td></tr>
 <tr><td class="uri"><code>epig:careerMentionedBefore</code></td><td class="label">経歴中で直前に言及される <span class="note">(上位: <code>hmki:mentionedBefore</code>)</span></td><td class="val"><code>epig:CareerStatement</code></td><td class="val"><code>epig:CareerStatement</code></td></tr>
 <tr><td class="uri"><code>epig:cognomen</code></td><td class="label">コグノーメン</td><td class="val"><code>epig:PersonReference</code></td><td class="val"><code>xsd:string</code></td></tr>
 <tr><td class="uri"><code>epig:communityDescription</code></td><td class="label">共同体の説明</td><td class="val"><code>epig:CommunityReference</code></td><td class="val"><code>xsd:string</code></td></tr>

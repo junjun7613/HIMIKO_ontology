@@ -108,6 +108,8 @@ footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border
 <ul>
   <li class="sub"><a href="#epig-BenefactionObjectStatement"><code>epig:BenefactionObjectStatement</code></a></li>
   <li class="sub"><a href="#epig-BenefactionStatement"><code>epig:BenefactionStatement</code></a></li>
+  <li class="sub"><a href="#epig-CareerAttributeStatement"><code>epig:CareerAttributeStatement</code></a></li>
+  <li class="sub"><a href="#epig-CareerAttributeType"><code>epig:CareerAttributeType</code></a></li>
   <li class="sub"><a href="#epig-CareerStatement"><code>epig:CareerStatement</code></a></li>
   <li class="sub"><a href="#epig-CommunityReference"><code>epig:CommunityReference</code></a></li>
   <li class="sub"><a href="#epig-DeityReference"><code>epig:DeityReference</code></a></li>
@@ -129,6 +131,8 @@ footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border
 <h2 style="color:#6366f1">epig: Object Properties</h2>
 <ul>
   <li class="sub"><a href="#epig-agent"><code>epig:agent</code></a></li>
+  <li class="sub"><a href="#epig-careerAttribute"><code>epig:careerAttribute</code></a></li>
+  <li class="sub"><a href="#epig-careerAttributeType"><code>epig:careerAttributeType</code></a></li>
   <li class="sub"><a href="#epig-careerMentionedBefore"><code>epig:careerMentionedBefore</code></a></li>
   <li class="sub"><a href="#epig-externalLink"><code>epig:externalLink</code></a></li>
   <li class="sub"><a href="#epig-findspot"><code>epig:findspot</code></a></li>
@@ -159,6 +163,9 @@ footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border
   <li class="sub"><a href="#epig-birthPlace"><code>epig:birthPlace</code></a></li>
   <li class="sub"><a href="#epig-birthPlaceEvidence"><code>epig:birthPlaceEvidence</code></a></li>
   <li class="sub"><a href="#epig-birthPlaceNormalized"><code>epig:birthPlaceNormalized</code></a></li>
+  <li class="sub"><a href="#epig-careerAttributeEvidence"><code>epig:careerAttributeEvidence</code></a></li>
+  <li class="sub"><a href="#epig-careerAttributeNormalized"><code>epig:careerAttributeNormalized</code></a></li>
+  <li class="sub"><a href="#epig-careerAttributeText"><code>epig:careerAttributeText</code></a></li>
   <li class="sub"><a href="#epig-cognomen"><code>epig:cognomen</code></a></li>
   <li class="sub"><a href="#epig-communityDescription"><code>epig:communityDescription</code></a></li>
   <li class="sub"><a href="#epig-communityType"><code>epig:communityType</code></a></li>
@@ -276,7 +283,7 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、資料テ�
     <section id="summary">
       <h2>Summary</h2>
       <div class="summary-row">
-        <div class="summary-card" style="background:var(--accent)"><h3>Classes</h3><div><span class="n">19</span> <span class="k">owl:Class</span></div></div><div class="summary-card" style="background:#6366f1"><h3>Object Properties</h3><div><span class="n">20</span> <span class="k">owl:ObjectProperty</span></div></div><div class="summary-card" style="background:#10b981"><h3>Datatype Properties</h3><div><span class="n">64</span> <span class="k">owl:DatatypeProperty</span></div></div><div class="summary-card" style="background:var(--hmki-color)"><h3>Related hmki</h3><div><span class="n">5</span> <span class="k">imported entities</span></div></div>
+        <div class="summary-card" style="background:var(--accent)"><h3>Classes</h3><div><span class="n">21</span> <span class="k">owl:Class</span></div></div><div class="summary-card" style="background:#6366f1"><h3>Object Properties</h3><div><span class="n">22</span> <span class="k">owl:ObjectProperty</span></div></div><div class="summary-card" style="background:#10b981"><h3>Datatype Properties</h3><div><span class="n">67</span> <span class="k">owl:DatatypeProperty</span></div></div><div class="summary-card" style="background:var(--hmki-color)"><h3>Related hmki</h3><div><span class="n">5</span> <span class="k">imported entities</span></div></div>
       </div>
     </section>
 
@@ -321,6 +328,30 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、資料テ�
 <p class="comment">碑文中で言及される寄進・恩恵行為。hmki:Statement のサブクラス。</p>
 <dl class="meta">
   <dt>Super-class</dt><dd><a href="#hmki-Statement">hmki:Statement</a></dd>
+</dl>
+</article>
+<article class="entity class" id="epig-CareerAttributeStatement" style="border-left-color:var(--accent)">
+<header>
+  <span class="kind-badge" style="background:var(--accent)">Class</span>
+  <h4><code>epig:CareerAttributeStatement</code></h4>
+  <p class="label">Career Attribute Statement</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#CareerAttributeStatement</code></p>
+</header>
+<p class="comment">経歴に付く限定（どこの・誰の・何回目の、など）1件ごとの言明。hmki:Statement のサブクラス。1つの官職に都市と祭神のように複数の限定が付きうるため、限定ごとにノードを分けて記述する。官職の名前の一部になっている語（flamen perpetuus の perpetuus、legatus Augusti pro praetore の Augusti 等）は限定とせず、epig:positionNormalized に残す。経歴の版に属し、本ノードだけの版は作らない。</p>
+<dl class="meta">
+  <dt>Super-class</dt><dd><a href="#hmki-Statement">hmki:Statement</a></dd>
+</dl>
+</article>
+<article class="entity class" id="epig-CareerAttributeType" style="border-left-color:var(--accent)">
+<header>
+  <span class="kind-badge" style="background:var(--accent)">Class</span>
+  <h4><code>epig:CareerAttributeType</code></h4>
+  <p class="label">Career Attribute Type</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#CareerAttributeType</code></p>
+</header>
+<p class="comment">経歴に付く限定の種別を表すコントロールドボキャブラリ（8種）。epigp: 名前空間（https://epigratlas.com/ontology/position/）下のURIとして定義。</p>
+<dl class="meta">
+  <dt>Super-class</dt><dd><a href="http://www.w3.org/2004/02/skos/core#Concept" rel="external" target="_blank">skos:Concept</a></dd>
 </dl>
 </article>
 <article class="entity class" id="epig-CareerStatement" style="border-left-color:var(--accent)">
@@ -553,6 +584,32 @@ HIMIKO 上位オントロジー (hmkp / hmki / hmkia) を参照し、資料テ�
   <dt>Domain</dt><dd><a href="#epig-BenefactionStatement">epig:BenefactionStatement</a></dd>
   <dt>Range</dt><dd>(<a href="#epig-PersonReference">epig:PersonReference</a> ∪ <a href="#epig-CommunityReference">epig:CommunityReference</a>)</dd>
   <dt>Super-property</dt><dd><a href="#hmki-references">hmki:references</a></dd>
+</dl>
+</article>
+<article class="entity objectproperty" id="epig-careerAttribute" style="border-left-color:#6366f1">
+<header>
+  <span class="kind-badge" style="background:#6366f1">Object Property</span>
+  <h4><code>epig:careerAttribute</code></h4>
+  <p class="label">career attribute</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#careerAttribute</code></p>
+</header>
+<p class="comment">経歴に付く限定ごとの言明。限定のない経歴には付かない。限定をまだ分けていない経歴にも付かないため、本プロパティが無いことは限定が無いことを意味しない。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-CareerStatement">epig:CareerStatement</a></dd>
+  <dt>Range</dt><dd><a href="#epig-CareerAttributeStatement">epig:CareerAttributeStatement</a></dd>
+</dl>
+</article>
+<article class="entity objectproperty" id="epig-careerAttributeType" style="border-left-color:#6366f1">
+<header>
+  <span class="kind-badge" style="background:#6366f1">Object Property</span>
+  <h4><code>epig:careerAttributeType</code></h4>
+  <p class="label">career attribute type</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#careerAttributeType</code></p>
+</header>
+<p class="comment">限定の種別。値は epig:CareerAttributeType の8個体（epigp:attribute_community 等）を使用する。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-CareerAttributeStatement">epig:CareerAttributeStatement</a></dd>
+  <dt>Range</dt><dd><a href="#epig-CareerAttributeType">epig:CareerAttributeType</a></dd>
 </dl>
 </article>
 <article class="entity objectproperty" id="epig-careerMentionedBefore" style="border-left-color:#6366f1">
@@ -913,6 +970,45 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
 </dl>
 </article>
+<article class="entity datatypeproperty" id="epig-careerAttributeEvidence" style="border-left-color:#10b981">
+<header>
+  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
+  <h4><code>epig:careerAttributeEvidence</code></h4>
+  <p class="label">career attribute evidence</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#careerAttributeEvidence</code></p>
+</header>
+<p class="comment">限定の根拠となる碑文の引用。補いの記号も残す。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-CareerAttributeStatement">epig:CareerAttributeStatement</a></dd>
+  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
+</dl>
+</article>
+<article class="entity datatypeproperty" id="epig-careerAttributeNormalized" style="border-left-color:#10b981">
+<header>
+  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
+  <h4><code>epig:careerAttributeNormalized</code></h4>
+  <p class="label">career attribute (normalized)</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#careerAttributeNormalized</code></p>
+</header>
+<p class="comment">限定が指すものの標準的な名前（Ammaedara）。回数は算用数字。municipii sui のように語句だけでは決まらない場合は付与しない。文字列であり、共同体や神格の実体との同定ではない。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-CareerAttributeStatement">epig:CareerAttributeStatement</a></dd>
+  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
+</dl>
+</article>
+<article class="entity datatypeproperty" id="epig-careerAttributeText" style="border-left-color:#10b981">
+<header>
+  <span class="kind-badge" style="background:#10b981">Datatype Property</span>
+  <h4><code>epig:careerAttributeText</code></h4>
+  <p class="label">career attribute text</p>
+  <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#careerAttributeText</code></p>
+</header>
+<p class="comment">限定の語句。碑文の語形のまま略記を展開し、主格には直さない（Ammaedarensium）。</p>
+<dl class="meta">
+  <dt>Domain</dt><dd><a href="#epig-CareerAttributeStatement">epig:CareerAttributeStatement</a></dd>
+  <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
+</dl>
+</article>
 <article class="entity datatypeproperty" id="epig-cognomen" style="border-left-color:#10b981">
 <header>
   <span class="kind-badge" style="background:#10b981">Datatype Property</span>
@@ -1249,7 +1345,7 @@ Genius や Numen の持ち主 (Genius coloniae の coloniae など) は形容辞
   <p class="label">location</p>
   <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#location</code></p>
 </header>
-<p class="comment">enrich (career_location) が付与。役職を務めた場所。</p>
+<p class="comment">enrich (career_location) が付与。役職を務めた場所。自動抽出の値であり、隣の官職に掛かる都市や人物の出身地が混じることがある。官職に掛かることを確かめた都市・属州は epig:careerAttribute で記述し、当面は両方を併せて出力する。</p>
 <dl class="meta">
   <dt>Domain</dt><dd><a href="#epig-CareerStatement">epig:CareerStatement</a></dd>
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>
@@ -1425,6 +1521,7 @@ Genius や Numen の持ち主 (Genius coloniae の coloniae など) は形容辞
   <p class="label">position (normalized)</p>
   <p class="iri"><span class="k">IRI:</span> <code>https://epigratlas.com/ontology#positionNormalized</code></p>
 </header>
+<p class="comment">碑文の注記を除き主格に直した役職名。都市・祭神・回数などの限定を epig:careerAttribute に分けた経歴では、官職の名前だけを記す（flamen perpetuus）。まだ分けていない経歴では、限定を含むことがある（flamen perpetuus Ammaedarensium）。</p>
 <dl class="meta">
   <dt>Domain</dt><dd><a href="#epig-CareerStatement">epig:CareerStatement</a></dd>
   <dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#string" rel="external" target="_blank">xsd:string</a></dd>

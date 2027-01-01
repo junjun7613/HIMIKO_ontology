@@ -127,7 +127,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
     <th>合計</th>
   </tr></thead>
   <tbody>
-<tr><td class="name"><code>epig</code> — 碑文経歴オントロジー</td><td>19</td><td>20</td><td>64</td><td><strong>103</strong></td></tr>
+<tr><td class="name"><code>epig</code> — 碑文経歴オントロジー</td><td>21</td><td>22</td><td>67</td><td><strong>110</strong></td></tr>
   </tbody>
 </table>
 
@@ -141,12 +141,14 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 </p>
 
 <h2>epig: 碑文経歴オントロジー <code style="background:rgba(255,255,255,0.2); color:#fff; padding:1px 6px; border-radius:2px; font-size:11px">epig:</code></h2>
-<h3>クラス (Classes) — 19 件</h3>
+<h3>クラス (Classes) — 21 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:20%">QName</th><th style="width:14%">ラベル</th><th style="width:20%">上位クラス</th><th>定義</th></tr></thead>
   <tbody>
 <tr><td class="qname"><code>epig:BenefactionObjectStatement</code></td><td>寄進対象物言明</td><td class="dr">hmki:Statement</td><td class="def">寄進言及が複数の対象物を挙げる場合の、対象物1件ごとの言明。hmki:Statement のサブクラス。1つの寄進が複数のカテゴリにまたがる対象物を含む場合（arcus と gymnasium 等）、カテゴリとサブタイプを epig:BenefactionStatement に直接付与すると対応関係が失われるため、対象物ごとにノードを分けて記述する。対象物が1件のみの寄進では本ノードを作らず epig:BenefactionStatement に直接付与する。旧 epig:BenefactionObject（非推奨）とは別クラスであり、Statement 層に属する。</td></tr>
 <tr><td class="qname"><code>epig:BenefactionStatement</code></td><td>寄進言及</td><td class="dr">hmki:Statement</td><td class="def">碑文中で言及される寄進・恩恵行為。hmki:Statement のサブクラス。</td></tr>
+<tr><td class="qname"><code>epig:CareerAttributeStatement</code></td><td>経歴属性言明</td><td class="dr">hmki:Statement</td><td class="def">経歴に付く限定（どこの・誰の・何回目の、など）1件ごとの言明。hmki:Statement のサブクラス。1つの官職に都市と祭神のように複数の限定が付きうるため、限定ごとにノードを分けて記述する。官職の名前の一部になっている語（flamen perpetuus の perpetuus、legatus Augusti pro praetore の Augusti 等）は限定とせず、epig:positionNormalized に残す。経歴の版に属し、本ノードだけの版は作らない。</td></tr>
+<tr><td class="qname"><code>epig:CareerAttributeType</code></td><td>経歴属性種別</td><td class="dr">skos:Concept</td><td class="def">経歴に付く限定の種別を表すコントロールドボキャブラリ（8種）。epigp: 名前空間（https://epigratlas.com/ontology/position/）下のURIとして定義。</td></tr>
 <tr><td class="qname"><code>epig:CareerStatement</code></td><td>経歴言及</td><td class="dr">hmki:Statement</td><td class="def">碑文中で言及される経歴・役職保持の出来事。hmki:Statement のサブクラス。</td></tr>
 <tr><td class="qname"><code>epig:CommunityReference</code></td><td>共同体言及</td><td class="dr">hmki:EntityReference</td><td class="def">碑文中における共同体への一回的な言及。hmki:EntityReference のサブクラス。</td></tr>
 <tr><td class="qname"><code>epig:DeityReference</code></td><td>神格言及</td><td class="dr">hmki:EntityReference</td><td class="def">碑文中における神格への一回的な言及。hmki:EntityReference のサブクラス。
@@ -176,11 +178,13 @@ footer { margin-top: 32px; color: var(--muted); font-size: 10.5px; }
 <tr><td class="qname"><code>epig:SocialStatusStatement</code></td><td>身分言明</td><td class="dr">hmki:Statement</td><td class="def">碑文中で言及される人物の社会的身分の言明。hmki:Statement のサブクラス。1人物が法的身分・身分階層・職業等の複数の軸に同時に属しうるため、人物ごとに複数の言明を持つ。各言明は根拠となる原文（epig:statusEvidence）と、それが明示か推論かの区別（epig:statusCertainty）を伴う。</td></tr>
   </tbody>
 </table>
-<h3>オブジェクトプロパティ (Object Properties) — 20 件</h3>
+<h3>オブジェクトプロパティ (Object Properties) — 22 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:18%">QName</th><th style="width:12%">ラベル</th><th style="width:12%">ドメイン</th><th style="width:12%">レンジ</th><th style="width:12%">上位プロパティ</th><th style="width:5%">属性</th><th>定義</th></tr></thead>
   <tbody>
 <tr><td class="qname"><code>epig:agent</code></td><td>恵与主体言及</td><td class="dr">epig:BenefactionStatement</td><td class="dr">(epig:PersonReference ∪ epig:CommunityReference)</td><td class="dr">hmki:references</td><td style="text-align:center"><span class="none">—</span></td><td class="def">BenefactionStatement の実施主体となる言及。hmki:references のサブプロパティ。</td></tr>
+<tr><td class="qname"><code>epig:careerAttribute</code></td><td>経歴の属性</td><td class="dr">epig:CareerStatement</td><td class="dr">epig:CareerAttributeStatement</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">経歴に付く限定ごとの言明。限定のない経歴には付かない。限定をまだ分けていない経歴にも付かないため、本プロパティが無いことは限定が無いことを意味しない。</td></tr>
+<tr><td class="qname"><code>epig:careerAttributeType</code></td><td>経歴の属性の種別</td><td class="dr">epig:CareerAttributeStatement</td><td class="dr">epig:CareerAttributeType</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">限定の種別。値は epig:CareerAttributeType の8個体（epigp:attribute_community 等）を使用する。</td></tr>
 <tr><td class="qname"><code>epig:careerMentionedBefore</code></td><td>経歴中で直前に言及される</td><td class="dr">epig:CareerStatement</td><td class="dr">epig:CareerStatement</td><td class="dr">hmki:mentionedBefore</td><td style="text-align:center"><span class="none">—</span></td><td class="def">同一人物の経歴において、この役職が次の役職の直前に言及されることを示す。hmki:mentionedBefore のサブプロパティ。
 主語・目的語は同じ epig:subject を持つ CareerStatement に限る (OWL では表現できない制約のため運用で担保する)。
 epig:order で隣り合う CareerStatement 間にのみ付与し、推移的ではない。経歴中の任意の前後関係は
@@ -206,7 +210,7 @@ SPARQL のプロパティパス (epig:careerMentionedBefore+) で、テキスト
 <tr><td class="qname"><code>epig:target</code></td><td>関係対象言及</td><td class="dr">epig:RelationshipStatement</td><td class="dr">(epig:PersonReference ∪ epig:CommunityReference ∪ epig:DeityReference)</td><td class="dr">hmki:references</td><td style="text-align:center"><span class="none">—</span></td><td class="def">RelationshipStatement の対象となる言及。奉献では、奉献を受ける人物または神格の言及。hmki:references のサブプロパティ。</td></tr>
   </tbody>
 </table>
-<h3>データプロパティ (Datatype Properties) — 64 件</h3>
+<h3>データプロパティ (Datatype Properties) — 67 件</h3>
 <table class="ttable">
   <thead><tr><th style="width:18%">QName</th><th style="width:12%">ラベル</th><th style="width:12%">ドメイン</th><th style="width:12%">レンジ</th><th style="width:12%">上位プロパティ</th><th style="width:5%">属性</th><th>定義</th></tr></thead>
   <tbody>
@@ -221,6 +225,9 @@ enrich_vital_events, enrich_benef_objects, enrich_benef_recipients, schema_fix �
 <tr><td class="qname"><code>epig:birthPlace</code></td><td>出生地</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:birthPlaceEvidence</code></td><td>出生地の根拠</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:birthPlaceNormalized</code></td><td>出生地(正規化)</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
+<tr><td class="qname"><code>epig:careerAttributeEvidence</code></td><td>経歴の属性の根拠</td><td class="dr">epig:CareerAttributeStatement</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">限定の根拠となる碑文の引用。補いの記号も残す。</td></tr>
+<tr><td class="qname"><code>epig:careerAttributeNormalized</code></td><td>経歴の属性(正規化)</td><td class="dr">epig:CareerAttributeStatement</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">限定が指すものの標準的な名前（Ammaedara）。回数は算用数字。municipii sui のように語句だけでは決まらない場合は付与しない。文字列であり、共同体や神格の実体との同定ではない。</td></tr>
+<tr><td class="qname"><code>epig:careerAttributeText</code></td><td>経歴の属性(語句)</td><td class="dr">epig:CareerAttributeStatement</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">限定の語句。碑文の語形のまま略記を展開し、主格には直さない（Ammaedarensium）。</td></tr>
 <tr><td class="qname"><code>epig:cognomen</code></td><td>コグノーメン</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:communityDescription</code></td><td>共同体の説明</td><td class="dr">epig:CommunityReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:communityType</code></td><td>共同体種別</td><td class="dr">epig:CommunityReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
@@ -254,7 +261,7 @@ Genius や Numen の持ち主 (Genius coloniae の coloniae など) は形容辞
 <tr><td class="qname"><code>epig:isDivinity</code></td><td>神格化された人物か</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:boolean</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">言及された人物が、碑文中で神格化された者 (divus / diva) として示されるか。
 神々への言及には epig:DeityReference を用いる。epig:DeityReference の導入前のデータでは、
 人物言及として抽出した神々にも true が付いている。</td></tr>
-<tr><td class="qname"><code>epig:location</code></td><td>役職地</td><td class="dr">epig:CareerStatement</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">enrich (career_location) が付与。役職を務めた場所。</td></tr>
+<tr><td class="qname"><code>epig:location</code></td><td>役職地</td><td class="dr">epig:CareerStatement</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">enrich (career_location) が付与。役職を務めた場所。自動抽出の値であり、隣の官職に掛かる都市や人物の出身地が混じることがある。官職に掛かることを確かめた都市・属州は epig:careerAttribute で記述し、当面は両方を併せて出力する。</td></tr>
 <tr><td class="qname"><code>epig:locationEvidence</code></td><td>役職地の根拠</td><td class="dr">epig:CareerStatement</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:locationNormalized</code></td><td>役職地(正規化)</td><td class="dr">epig:CareerStatement</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:nomen</code></td><td>ノーメン</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
@@ -268,7 +275,7 @@ Genius や Numen の持ち主 (Genius coloniae の coloniae など) は形容辞
 <tr><td class="qname"><code>epig:positionAbstract</code></td><td>役職(抽象化)</td><td class="dr">epig:CareerStatement</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">抽出時点の役職名（統制されていない自由文字列）。659種に及ぶ。主要な52種については epig:positionCanonical が統制語彙を与えるが、残りは本プロパティにのみ現れる。抽出の生成来歴を保持するため温存する（epig:objectType と epig:objectCategory の関係と同じ）。</td></tr>
 <tr><td class="qname"><code>epig:positionCanonicalSource</code></td><td>官職判定の来歴</td><td class="dr">epig:CareerStatement</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">epig:positionCanonical をどの経路で決定したかの識別子。&#x27;direct&#x27;（position_abstract からの対応付け）/ &#x27;variant&#x27;（表記ゆれの統合）/ &#x27;llm&#x27;（文脈判定）/ &#x27;pending_llm&#x27;（未判定）のいずれか。機械的規則による分類と文脈解釈による分類を事後に区別するために付与する。</td></tr>
 <tr><td class="qname"><code>epig:positionDescription</code></td><td>役職の説明</td><td class="dr">epig:CareerStatement</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
-<tr><td class="qname"><code>epig:positionNormalized</code></td><td>役職名(正規化)</td><td class="dr">epig:CareerStatement</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
+<tr><td class="qname"><code>epig:positionNormalized</code></td><td>役職名(正規化)</td><td class="dr">epig:CareerStatement</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">碑文の注記を除き主格に直した役職名。都市・祭神・回数などの限定を epig:careerAttribute に分けた経歴では、官職の名前だけを記す（flamen perpetuus）。まだ分けていない経歴では、限定を含むことがある（flamen perpetuus Ammaedarensium）。</td></tr>
 <tr><td class="qname"><code>epig:positionText</code></td><td>役職名(原文)</td><td class="dr">epig:CareerStatement</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:praenomen</code></td><td>プラエノーメン</td><td class="dr">epig:PersonReference</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def"><span class="none">—</span></td></tr>
 <tr><td class="qname"><code>epig:publication</code></td><td>刊行情報</td><td class="dr">epig:Inscription</td><td class="dr">xsd:string</td><td class="dr"><span class="none">—</span></td><td style="text-align:center"><span class="none">—</span></td><td class="def">CIL 等の刊行参照 (例: CIL 08 23112)。</td></tr>
